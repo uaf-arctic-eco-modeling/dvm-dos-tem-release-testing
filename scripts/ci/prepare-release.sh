@@ -24,6 +24,7 @@ MINIMUM_PRS="$(sed -n 's/^minimum_merged_prs: *\([0-9][0-9]*\).*/\1/p' "$POLICY"
 DEFAULT_BUMP="$(sed -n 's/^default_bump: *\([a-z]*\).*/\1/p' "$POLICY")"
 FORCE="${RELEASE_FORCE:-0}"
 REQUESTED_VERSION="${RELEASE_VERSION:-}"
+DRY_RUN="${RELEASE_DRY_RUN:-0}"
 
 if [[ -z "${GH_TOKEN:-}" && -n "${GITHUB_TOKEN:-}" ]]; then
   export GH_TOKEN="$GITHUB_TOKEN"
@@ -181,6 +182,17 @@ sed -i -E "s#(releases/tag/)v[0-9]+\.[0-9]+\.[0-9]+#\\1${version}#" \
 
 git add .github/release-manifest.yml "$notes_file" \
   docs_src/sphinx/source/conf.py CITATION.cff
+if [[ "$DRY_RUN" == 1 ]]; then
+  echo "Dry run complete; no commit, push, or pull request was created."
+  echo
+  echo "Generated release manifest:"
+  cat .github/release-manifest.yml
+  echo
+  echo "Generated release notes:"
+  cat "$notes_file"
+  exit 0
+fi
+
 if ! git diff --cached --quiet; then
   git commit -m "Prepare ${version} release"
   git push --set-upstream origin "$branch"

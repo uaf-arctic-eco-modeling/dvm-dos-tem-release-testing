@@ -20,6 +20,11 @@ on:
         required: false
         default: false
         type: boolean
+      dry_run:
+        description: 'Generate the proposal without committing, pushing, or opening a PR'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -44,4 +49,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_FORCE: ${{ inputs.force && '1' || '0' }}
+          RELEASE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: bash scripts/ci/prepare-release.sh
