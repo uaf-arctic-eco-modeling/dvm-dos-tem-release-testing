@@ -17,6 +17,8 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 
 POLICY=".github/release-policy.yml"
+REMOTE="${RELEASE_REMOTE:-origin}"
+REPOSITORY="${GITHUB_REPOSITORY:-}"
 PRODUCTION_BRANCH="${RELEASE_PRODUCTION_BRANCH:-master}"
 INTEGRATION_BRANCH="${RELEASE_INTEGRATION_BRANCH:-develop}"
 BRANCH_PREFIX="${RELEASE_BRANCH_PREFIX:-release/}"
@@ -35,6 +37,16 @@ if [[ -z "${GH_TOKEN:-}" ]]; then
   exit 2
 fi
 
+if [[ -z "$REPOSITORY" ]]; then
+  remote_url="$(git remote get-url "$REMOTE")"
+  REPOSITORY="$(printf '%s\n' "$remote_url" |
+    sed -E 's#^(git@github.com:|https://github.com/)##; s#\.git$##')"
+fi
+if [[ ! "$REPOSITORY" =~ ^[^/]+/[^/]+$ ]]; then
+  echo "Could not determine GitHub repository from origin: $REPOSITORY" >&2
+  exit 2
+fi
+
 if [[ "$FORCE" != 1 ]]; then
   month="$(date -u +%-m)"
   day="$(date -u +%-d)"
@@ -48,7 +60,9 @@ if [[ "$FORCE" != 1 ]]; then
   fi
 fi
 
-git fetch --prune origin "$INTEGRATION_BRANCH" "$PRODUCTION_BRANCH" --tags
+# The workflow checkout already has the complete tag history. Avoid fetching
+# tags from an alternate local remote, where existing tags may have diverged.
+git fetch --prune "$REMOTE" "$INTEGRATION_BRANCH" "$PRODUCTION_BRANCH"
 
 latest_tag="$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1 || true)"
 if [[ -n "$latest_tag" ]]; then
@@ -60,7 +74,7 @@ fi
 prs_json="$(mktemp)"
 trap 'rm -f "$prs_json"' EXIT
 gh pr list \
-  --repo "$GITHUB_REPOSITORY" \
+  --repo "$REPOSITORY" \
   --base "$INTEGRATION_BRANCH" \
   --state merged \
   --search "merged:>=$since" \
@@ -111,11 +125,13 @@ version="${REQUESTED_VERSION:-v${major}.${minor}.${patch}}"
 }
 
 branch="${BRANCH_PREFIX}${version}"
-if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
-  git checkout -B "$branch" "origin/$branch"
-  git merge --no-edit "origin/$INTEGRATION_BRANCH"
+if [[ "$DRY_RUN" == 1 ]]; then
+  echo "Dry run: leaving the current branch checked out."
+elif git ls-remote --exit-code --heads "$REMOTE" "$branch" >/dev/null 2>&1; then
+  git checkout -B "$branch" "$REMOTE/$branch"
+  git merge --no-edit "$REMOTE/$INTEGRATION_BRANCH"
 else
-  git checkout -B "$branch" "origin/$INTEGRATION_BRANCH"
+  git checkout -B "$branch" "$REMOTE/$INTEGRATION_BRANCH"
 fi
 
 notes_file=".github/release-notes.md"
@@ -165,7 +181,7 @@ else
   } > "$notes_file"
 fi
 
-source_commit="$(git rev-parse "origin/$INTEGRATION_BRANCH")"
+source_commit="$(git rev-parse "$REMOTE/$INTEGRATION_BRANCH")"
 release_date="$(date -u +%Y-%m-%d)"
 cat > .github/release-manifest.yml <<EOF
 version: ${version}
@@ -175,10 +191,37 @@ source_commit: ${source_commit}
 release_notes: ${notes_file}
 EOF
 
-sed -i -E "s/^release = 'v[0-9]+\.[0-9]+\.[0-9]+'/release = '${version}'/" \
-  docs_src/sphinx/source/conf.py
-sed -i -E "s#(releases/tag/)v[0-9]+\.[0-9]+\.[0-9]+#\\1${version}#" \
-  CITATION.cff
+python3 - "$version" <<'PY'
+import pathlib
+import re
+import sys
+
+version = sys.argv[1]
+conf_path = pathlib.Path("docs_src/sphinx/source/conf.py")
+conf = conf_path.read_text()
+conf = re.sub(
+    r"^release = 'v[0-9]+\.[0-9]+\.[0-9]+'",
+    f"release = '{version}'",
+    conf,
+    flags=re.MULTILINE,
+)
+conf = re.sub(
+    r"^version = 'v[0-9]+\.[0-9]+\.[0-9]+'",
+    f"version = '{version}'",
+    conf,
+    flags=re.MULTILINE,
+)
+conf_path.write_text(conf)
+
+citation_path = pathlib.Path("CITATION.cff")
+citation = citation_path.read_text()
+citation = re.sub(
+    r"(releases/tag/)v[0-9]+\.[0-9]+\.[0-9]+",
+    lambda match: match.group(1) + version,
+    citation,
+)
+citation_path.write_text(citation)
+PY
 
 git add .github/release-manifest.yml "$notes_file" \
   docs_src/sphinx/source/conf.py CITATION.cff
@@ -195,7 +238,7 @@ fi
 
 if ! git diff --cached --quiet; then
   git commit -m "Prepare ${version} release"
-  git push --set-upstream origin "$branch"
+  git push --set-upstream "$REMOTE" "$branch"
 fi
 
 body_file="$(mktemp)"
@@ -211,13 +254,13 @@ trap 'rm -f "$prs_json" "$generated_notes" "$body_file"' EXIT
   cat "$notes_file"
 } > "$body_file"
 
-existing_pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$PRODUCTION_BRANCH" \
+existing_pr="$(gh pr list --repo "$REPOSITORY" --base "$PRODUCTION_BRANCH" \
   --head "$branch" --state open --json number --jq '.[0].number // empty')"
 if [[ -n "$existing_pr" ]]; then
   gh pr edit "$existing_pr" --body-file "$body_file"
   echo "Updated release PR #${existing_pr}: ${version}"
 else
-  gh pr create --repo "$GITHUB_REPOSITORY" --base "$PRODUCTION_BRANCH" \
+  gh pr create --repo "$REPOSITORY" --base "$PRODUCTION_BRANCH" \
     --head "$branch" --title "Prepare ${version} release" --body-file "$body_file"
   echo "Created release PR for ${version}."
 fi
