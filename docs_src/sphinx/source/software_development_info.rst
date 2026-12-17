@@ -16,11 +16,11 @@ make contributions to the ``dvmdostem`` project.
 
 .. important:: 
 
-  In order to keep the base repository size from growing out of control, the
-  testing and sample data is tracked using `Git LFS <https://git-lfs.com>`_. If
-  you need to use the testing data (i.e. to run the tests, or to build the
-  documentation from source) then you should install Git LFS and run ``git lfs
-  pull`` to make sure that the actual data is downloaded.
+  Model-level tests use the immutable Test-data bundle pinned in
+  ``testing-data/bundle-lock.json``. Fetch and verify it with
+  ``PYTHONPATH=pyddt/src python -m pyddt.util.test_data
+  testing-data/bundle-lock.json``. The shared test commands perform this setup
+  automatically in CI; documentation rendering does not execute model runs.
 
 ******************************
 Languages, Software Structure
@@ -202,8 +202,52 @@ its own directory. To publish outputs, the contents are copied to the ``docs/``
 directory in the root of the repo and then pushed to the ``gh-pages`` branch of
 the upstream repo. Pushing to the ``gh-pages`` branch leverages the free
 publishing available from Github and is a simple way to make the documentation
-publicly available. See the ``publish_github_pages.sh`` for more details.
-Automated publishing (e.g. for each release) is still a work in progress. 
+publicly available. The release workflow publishes the tagged Sphinx output automatically. The
+legacy ``publish_github_pages.sh`` script remains available for local
+preview/debugging, but it is not used by CI.
+
+
+Release automation
+------------------
+
+Releases are prepared from ``develop`` and published on ``master``. The
+scheduled preparation workflow runs on the first Monday of every other month
+(January, March, May, July, September, and November). It creates no release
+unless at least five pull requests have merged into ``develop`` since the
+previous release. Maintainers can run it manually with a version override and
+the threshold override when a release is needed sooner.
+
+Preparation creates or updates a branch named
+``release/vMAJOR.MINOR.PATCH`` and opens one pull request into ``master``. The
+pull request contains ``.github/release-manifest.yml``, generated release
+notes, and synchronized version metadata in ``conf.py`` and ``CITATION.cff``.
+Every included pull request must have one of the controlled ``Added``, ``Changed``,
+``Fixed``, ``Removed``, ``Scientific``, ``Documentation``, or ``Maintenance``
+labels. Reviewers, including the scientific owners when model outputs are
+intentionally changed, edit and approve the release pull request as needed.
+
+After the release pull request merges, ``.github/workflows/release.yml``:
+
+ * validates the manifest and creates an annotated immutable
+   ``vMAJOR.MINOR.PATCH`` tag;
+ * runs the Mechanical, Integration, and Scientific-objective suites against
+   that exact tag;
+ * publishes versioned binary and Docker artifacts, release notes, and the
+   ``latest`` Docker aliases;
+ * publishes the tagged Sphinx documentation to the ``gh-pages`` branch; and
+ * opens a synchronization pull request from ``master`` back into ``develop``.
+
+Versioned tags and artifacts are never overwritten. A retry may complete
+missing assets for the same commit, but a conflicting tag or artifact fails.
+Corrections are released as a new patch version rather than moving a tag.
+Scientific-subjective comparisons remain a human review step and should be
+attached to the release pull request when intentional output changes are
+included.
+
+The policy is kept in ``.github/release-policy.yml``. The manifest is the
+reviewed release input; the finalization workflow is the only workflow that
+creates tags or publishes release artifacts. Documentation rendering itself
+does not execute model runs.
 
 Currently the Sphinx documentation is designed to be published to Github
 Pagesand the Doxygen documentation is only intended for local use.
@@ -320,7 +364,7 @@ which brings into question the provenance of the code, and makes it harder for
 people to contribute.
 
 ===========================
-Version Control and Hosting
+Source Code Hosting
 ===========================
 This project is using Git for version control and Github for hosting. The
 primary fork of the code (referred to as “upstream”) is currently hosted under
@@ -345,7 +389,6 @@ accept contributions to the code via pull request from anyone, but the pull
 request will have to be merged by a collaborator with write access to the 
 upstream repo. See the branching and workflow sections below for more details.
  
-
 
 ==================
 Branching Model
@@ -396,41 +439,54 @@ integration into the main development branches.
 * ``master``: The stable production release branch. Direct commits are disallowed.
     The ``master`` branch only receives merges from ``develop`` (via
     release Pull Requests) when cutting an official release. Every commit
-    on ``master`` represents a release candidate or official release and is
-    tagged with a version tag.
+    intended for publication on ``master`` is finalized as an official release
+    and receives an immutable version tag after the exact-tag gates pass. A
+    merge can remain temporarily untagged if finalization or its release gates
+    fail.
 
+=====================================
 Branching and Integration Lifecycle
------------------------------------
+=====================================
 
 1. **Topic branches**: When beginning work on a bugfix, feature, or
    refactoring, checkout a new topic branch from the latest
    ``upstream/develop`` (e.g., ``git checkout -b feature-foo upstream/develop``).
 2. **Pull Requests**: Once changes are committed and validated locally, push
    the topic branch to GitHub and open a Pull Request targeting the
-   ``develop`` branch. Automated GitHub Actions CI workflows (running smoke
-   tests and doctests) execute on the PR to ensure nothing is broken.
+   ``develop`` branch. Automated GitHub Actions CI workflows execute on the PR 
+   to ensure nothing is broken.
 3. **Review and Merge**: Collaborators review and discuss the code on GitHub.
    Once approved and all CI checks are green, the PR is merged into
    ``develop``.
-4. **Releases**: When accumulated changes on ``develop`` are ready for a
-   release, a release branch is cut from ``develop`` to bump version numbers in
-   ``conf.py`` and ``CITATION.cff`` and update ``changelog.txt``. A Pull
-   Request is then opened from the release branch into ``master``. Automated
-   CI verifies the PR, and once approved, it is merged into ``master``.
-5. **Tagging and Release**: The merge commit on ``master`` is tagged with an
-   annotated version tag (e.g., ``v0.8.5``). Publishing the release on GitHub
-   triggers the automated release workflow (building release Docker images,
-   compiling the binary, and attaching release assets) and mints a DOI on
-   Zenodo.
-6. **Back-merge**: The ``master`` branch is merged back into ``develop`` so
-   that the version bump and release history are synchronized across both
-   branches.
+4. **Release preparation**: On the configured schedule, or when manually
+   requested, ``release-preparation.yml`` counts merged pull requests into
+   ``develop``. If the threshold is met, it creates or updates a
+   ``release/vMAJOR.MINOR.PATCH`` branch, writes
+   ``.github/release-manifest.yml`` and ``.github/release-notes.md``, updates
+   ``conf.py`` and ``CITATION.cff``, and opens or updates a pull request into
+   ``master``. Manual preparation can select a patch, minor, or major bump;
+   the default is patch.
+5. **Release review and merge**: The release pull request is reviewed,
+   including scientific review when model outputs intentionally change.
+   Required CI runs against the release branch. Merging the pull request into
+   ``master`` creates the release commit, but does not by itself publish a
+   release until finalization succeeds.
+6. **Tagging and publication**: The push of the merged manifest to ``master``
+   starts ``release.yml``. It validates the manifest, creates an annotated
+   immutable version tag (for example ``v0.8.5``), runs the Mechanical,
+   Integration, and Scientific-objective suites against that exact tag, then
+   publishes the GitHub Release, binary assets, Docker images, and tagged
+   Sphinx documentation.
+7. **Back-merge**: After publication, ``release.yml`` opens a synchronization
+   pull request from ``master`` into ``develop`` so the release metadata and
+   history are synchronized across both branches.
 7. **Experiment branches**: Researchers may maintain experiment branches
    (e.g., ``exp-iem-0``, ``exp-akyrb-0``) to track specific simulation runs,
    custom configurations, or parameter sets.
 
+=====================================
 Branch Protection Rules
------------------------
+=====================================
 
 To protect the integrity of the codebase:
 
@@ -484,6 +540,64 @@ when necessary to keep the commit history linear and clear.
     messages, it is harder to understand the history and without a good
     understanding of the history it is easy to lose control of the project. So
     please learn to use rebase and merge appropriately!
+
+
+==================================
+Releases and Version Numbering
+==================================
+
+We use the "Releases" feature of GitHub to package and distribute official
+versions of ``dvmdostem``. Releases are made on the ``master`` branch after
+merging completed and tested changes from ``develop`` via a release Pull
+Request.
+
+The project uses a three part version number: ``vMAJOR.MINOR.PATCH``.
+
+We use the following rules for incrementing the version number:
+ * The PATCH number (farthest right) will be incremented for changes 
+   that do not affect the general scientific concepts in the 
+   software.
+ * The MINOR number (middle) will be updated when changes have been made 
+   to science concepts, major implementation changes for scientific aspects 
+   of the code calibration numbers are updated, or large new features are added.
+ * The MAJOR (left) number will be updated for major milestones. This will
+   likely be points where the model is run for "production" or major testing and
+   validation steps are completed and documented.
+
+This project is not using traditional `Semantic Versioning`_, however we have
+borrowed some concepts.
+
+Until the project reaches ``v1.0.0``, we will not make any guarantees about
+backwards compatibility. Once the project reaches ``v1.0.0``, we may decide to
+handle the rules for incrementing version numbers differently.
+
+Releases are prepared by ``.github/workflows/release-preparation.yml`` and
+finalized by ``.github/workflows/release.yml``. The preparation policy is
+stored in ``.github/release-policy.yml``. It uses the first Monday of January,
+March, May, July, September, and November as the normal cadence and requires
+five merged pull requests since the previous release. A maintainer can run
+preparation manually and override the cadence or threshold.
+
+The default bump is patch. A maintainer should select ``minor`` for scientific
+concept changes, major implementation changes, calibration changes, or large
+features, and ``major`` for major production milestones. If a version is
+provided explicitly, it must correspond to the selected bump relative to the
+latest release.
+
+Every included merged pull request must have one of the controlled release
+labels: ``Added``, ``Changed``, ``Fixed``, ``Removed``, ``Scientific``,
+``Documentation``, or ``Maintenance``. Unlabeled pull requests block
+preparation until reviewed.
+
+Finalization is idempotent for the same merge commit: it can complete missing
+release assets, but it never moves an existing tag or overwrites a conflicting
+versioned artifact. Corrections require a new patch release. Zenodo archiving
+is external to these workflows and should be verified in the repository's
+Zenodo integration separately.
+
+Published releases are visible at:
+https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases
+
 
 
 ===========
@@ -550,48 +664,6 @@ trust.
      * https://blog.sourcetreeapp.com/2012/08/21/merge-or-rebase/
 
 
-================================
-Releases and Version Numbering
-================================
-
-We use the "Releases" feature of GitHub to package and distribute official
-versions of ``dvmdostem``. Releases are cut from the ``master`` branch after
-merging completed and tested changes from ``develop`` via a release Pull
-Request.
-
-As described in the ``HOWTO_RELEASE.md`` document in the repo, the project uses
-a three part version number: ``vMAJOR.MINOR.PATCH``.
-
-We use the following rules for incrementing the version number:
- * The PATCH number (farthest right) will be incremented for changes 
-   that do not affect the general scientific concepts in the 
-   software.
- * The MINOR number (middle) will be updated when changes have been made 
-   to science concepts, major implementation changes for scientific aspects 
-   of the code calibration numbers are updated, or large new features are added.
- * The MAJOR (left) number will be updated for major milestones. This will
-   likely be points where the model is run for "production" or major testing and
-   validation steps are completed and documented.
-
-This project is not using traditional `Semantic Versioning`_, however we have
-borrowed some concepts.
-
-Until the project reaches ``v1.0.0``, we will not make any guarantees about
-backwards compatibility. Once the project reaches ``v1.0.0``, we may decide to
-handle the rules for incrementing version numbers differently.
-
-Releases are prepared by maintainers following the step-by-step instructions in
-``HOWTO_RELEASE.md``. When a release is published on GitHub:
-
-  - The automated release workflow (``.github/workflows/release.yml``) executes
-    test suites, compiles the standalone binary, uploads release tarballs and
-    checksums as GitHub Release assets, and builds/pushes release Docker images to
-    GitHub Container Registry (GHCR) tagged with the version and ``latest``.
-  - Zenodo automatically archives the release and mints a permanent DOI.
-  - Documentation is published to GitHub Pages using ``publish_github_pages.sh``.
-
-Published releases are visible at:
-https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases
 
 ================================================
 Keeping your repo up to date with ``upstream``
@@ -690,14 +762,16 @@ The project uses a composable, multi-job GitHub Actions CI/CD setup:
 - **Smoke Test** (``smoke_test.yml``): Downloads the compiled binary and dev
   container, starts the container via Docker Compose, runs ``dvmdostem``
   against demo data, and verifies model completion and output generation.
-- **Doctests** (``doctests.yml``): Executes the fast and stable Python
-  doctest suite (``pyddt/tests/doctests/``) using ``pytest`` inside the
-  running container.
-- **Release** (``release.yml``): Triggered automatically when a GitHub Release
-  is published (or via manual workflow dispatch). Runs test suites, builds
-  and packages the binary into release tarballs with SHA256 checksums,
-  uploads the assets to the GitHub Release, and tags/pushes release Docker
-  images to GHCR (tagged with the version and ``latest``).
+- **Mechanical tests** (``mechanical.yml``): Executes the shared Mechanical
+  harness inside the running container, including focused pytest utility tests
+  and the C++ build tests.
+- **Release preparation** (``release-preparation.yml``): Runs on the
+  configured bimonthly schedule or by manual dispatch. It creates or updates
+  a reviewable release pull request and never publishes artifacts.
+- **Release finalization** (``release.yml``): Runs after the release manifest
+  reaches ``master`` or by manual recovery dispatch. It creates the immutable
+  tag, runs the exact-tag release gates, publishes release assets and Docker
+  images, publishes tagged documentation, and opens the synchronization PR.
 - **Draft PDF** (``draft-joss-pdf.yml``): Compiles draft paper PDFs for JOSS
   manuscript submissions when paper sources change.
 
@@ -707,106 +781,39 @@ Branch Triggers and Automation
 CI workflows run automatically on:
 
 - **Pull Requests targeting ``develop``**: Every PR from a topic branch
-  triggers smoke tests and doctests to verify changes before merging.
+  triggers smoke tests and Mechanical tests to verify changes before merging.
 - **Pull Requests targeting ``master``**: Release candidate PRs from
   ``develop`` (or release branches) run the full test suite to guarantee
   stability before a release is merged.
 - **Pushes to ``develop`` and ``master``**: Verifies the integrated post-merge
   state on both branches.
-- **Release Publication**: Triggers the release workflow to publish release
-  Docker images and release binaries.
+- **Release preparation**: Runs on the configured schedule or by manual
+  dispatch; it creates a reviewable release pull request.
+- **Release finalization**: Runs after a release manifest reaches ``master``
+  and publishes only after exact-tag gates pass.
 
 =======
 Testing
 =======
 
-Testing is currently implemented for some of the Python scripts in the
-``pyddt/`` directory using the Python ``doctest`` module. The style and
-structure of tests reflects the challenges we have had getting testing
-integrated into this project. The ``doctest`` module has a nice feature that
-allows tests to be written in a literate fashion with much explanatory text.
-This allows us to hit several goals with one set of testing material:
- 
- - explanations and examples of code/script usage; 
- - testing across a wide range of encapsulation; for example some of the tests
-   are very granular unit tests of single functions in the script files, while
-   others test comprehensive behavior of entire modules and command line
-   interfaces;
- - basic regression testing.
+The required test workflow is organized into Mechanical, Integration,
+Scientific-objective, and Scientific-subjective tiers. Python utility behavior
+is tested with pytest; model-level scenarios run through the shared
+Docker-backed harness. The authoritative model inputs come from the immutable,
+SHA-256-pinned bundle described in ``testing-data/bundle-lock.json``.
 
-There are two primary places that the ``doctests`` will show up:
- 
- #. In the ``__docstring__`` of a given Python script or function.
- #. In a standalone markdown (.md) or reStructuredText (.rst) file with
-    specially formatted test code.
-
-The tests that are in the docstrings of a given file or function should be very
-narrow in their scope and should only check the functionality of that specific
-function, independent from everything else, whereas tests in a standalone file
-can be much broader and more flexible in their design - i.e. module level tests. 
-
-At present we have had much more luck writing the broader tests (that also serve
-as examples of usage) in stand alone files named with the following pattern:
-``pyddt/tests/doctests/doctests_*[.md | .rst]``. The files are markdown or
-reStructuredText formatted with embedded code that is executed by the
-``doctest`` module. The execution context and other ``doctest`` particulars are
-described here:
-https://docs.python.org/3/library/doctest.html#what-s-the-execution-context
-
-To run the tests that are in ``__docstring__`` s of a function or file:
-
-.. code:: shell
-
-    $ python -m doctest pyddt/src/pyddt/util/param.py   # <-- script name!
+The complete testing arrangement, including labels, suites, discovery,
+registration, data bundles, and local commands, is documented in
+``testing.rst``. The shared harness is invoked with commands such as
+``./scripts/test.sh mechanical --size fast`` and
+``./scripts/test.sh integration --size medium``. Use
+``./scripts/test.sh coverage`` for non-blocking Python coverage evidence.
 
 .. warning::
-  
-    Note that for the most part the inline docstring tests are broken!! All the
-    recent work has been on the stand alone test files. So for now please focus
-    on running the stand alone test files.
 
-To run the tests that are in an independent file, there are two options:
-
-#. Run the tests using the ``doctest`` module directly on the file.
-#. Run the tests using ``pytest`` which has built in support for running
-   ``doctest`` tests.
-
-One advantage to using ``pytest`` is that it can automatically find all the
-``doctest`` files in a given directory and run them all in one command. This is
-very convenient for running all the tests at once. This can also be achieved 
-for the ``doctest`` module directly using a loop, as shown below. ``pytest``
-can also be controlled with command line flags to selectively run certain tests
-or control verbosity, etc. See the ``pytest`` documentation for more details:
-https://docs.pytest.org/en/7.1.x/.
-
-.. note::
-
-    The tests all assume that they will be run in the context of the project's 
-    Docker container or a development environment where the necessary
-    dependencies are installed and the paths to the demo and testing data match 
-    those in the Docker container.
-
-
-To run the tests using ``pytest``:
-
-.. code:: shell
-
-    $ pytest --doctest-glob "doctests_*" pyddt/tests/doctests/pytest 
-
-To run the tests using the ``doctest`` module directly on the file:
-
-.. code:: shell
-
-    $ python -m doctest pyddt/src/pyddt/util/param.py
-
-Or to run all the tests in the ``pyddt/tests/doctests/`` directory:
-
-.. code:: shell
-
-    for i in $(ls pyddt/tests/doctests/);
-    do
-        python -m doctest pyddt/tests/doctests/$i;
-    done
+    Do not add new tests under ``pyddt/tests/doctests/`` or rely on the retired
+    in-repository test-data paths. The former doctest archives have been
+    retired; migrate useful behavior to the supported harness.
 
 
 *******************************
