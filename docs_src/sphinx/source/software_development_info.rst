@@ -439,8 +439,10 @@ integration into the main development branches.
 * ``master``: The stable production release branch. Direct commits are disallowed.
     The ``master`` branch only receives merges from ``develop`` (via
     release Pull Requests) when cutting an official release. Every commit
-    on ``master`` represents a release candidate or official release and is
-    tagged with a version tag.
+    intended for publication on ``master`` is finalized as an official release
+    and receives an immutable version tag after the exact-tag gates pass. A
+    merge can remain temporarily untagged if finalization or its release gates
+    fail.
 
 =====================================
 Branching and Integration Lifecycle
@@ -456,19 +458,28 @@ Branching and Integration Lifecycle
 3. **Review and Merge**: Collaborators review and discuss the code on GitHub.
    Once approved and all CI checks are green, the PR is merged into
    ``develop``.
-4. **Releases**: When accumulated changes on ``develop`` are ready for a
-   release, a release branch is cut from ``develop`` to bump version numbers in
-   ``conf.py`` and ``CITATION.cff`` and update ``changelog.txt``. A Pull
-   Request is then opened from the release branch into ``master``. Automated
-   CI verifies the PR, and once approved, it is merged into ``master``.
-5. **Tagging and Release**: The merge commit on ``master`` is tagged with an
-   annotated version tag (e.g., ``v0.8.5``). Publishing the release on GitHub
-   triggers the automated release workflow (building release Docker images,
-   compiling the binary, and attaching release assets) and mints a DOI on
-   Zenodo.
-6. **Back-merge**: The ``master`` branch is merged back into ``develop`` so
-   that the version bump and release history are synchronized across both
-   branches.
+4. **Release preparation**: On the configured schedule, or when manually
+   requested, ``release-preparation.yml`` counts merged pull requests into
+   ``develop``. If the threshold is met, it creates or updates a
+   ``release/vMAJOR.MINOR.PATCH`` branch, writes
+   ``.github/release-manifest.yml`` and ``.github/release-notes.md``, updates
+   ``conf.py`` and ``CITATION.cff``, and opens or updates a pull request into
+   ``master``. Manual preparation can select a patch, minor, or major bump;
+   the default is patch.
+5. **Release review and merge**: The release pull request is reviewed,
+   including scientific review when model outputs intentionally change.
+   Required CI runs against the release branch. Merging the pull request into
+   ``master`` creates the release commit, but does not by itself publish a
+   release until finalization succeeds.
+6. **Tagging and publication**: The push of the merged manifest to ``master``
+   starts ``release.yml``. It validates the manifest, creates an annotated
+   immutable version tag (for example ``v0.8.5``), runs the Mechanical,
+   Integration, and Scientific-objective suites against that exact tag, then
+   publishes the GitHub Release, binary assets, Docker images, and tagged
+   Sphinx documentation.
+7. **Back-merge**: After publication, ``release.yml`` opens a synchronization
+   pull request from ``master`` into ``develop`` so the release metadata and
+   history are synchronized across both branches.
 7. **Experiment branches**: Researchers may maintain experiment branches
    (e.g., ``exp-iem-0``, ``exp-akyrb-0``) to track specific simulation runs,
    custom configurations, or parameter sets.
@@ -536,7 +547,7 @@ Releases and Version Numbering
 ==================================
 
 We use the "Releases" feature of GitHub to package and distribute official
-versions of ``dvmdostem``. Releases are made one the ``master`` branch after
+versions of ``dvmdostem``. Releases are made on the ``master`` branch after
 merging completed and tested changes from ``develop`` via a release Pull
 Request.
 
@@ -560,15 +571,29 @@ Until the project reaches ``v1.0.0``, we will not make any guarantees about
 backwards compatibility. Once the project reaches ``v1.0.0``, we may decide to
 handle the rules for incrementing version numbers differently.
 
-Releases are prepared by maintainers following the step-by-step instructions in
-``HOWTO_RELEASE.md``. When a release is published on GitHub:
+Releases are prepared by ``.github/workflows/release-preparation.yml`` and
+finalized by ``.github/workflows/release.yml``. The preparation policy is
+stored in ``.github/release-policy.yml``. It uses the first Monday of January,
+March, May, July, September, and November as the normal cadence and requires
+five merged pull requests since the previous release. A maintainer can run
+preparation manually and override the cadence or threshold.
 
-  - The automated release workflow (``.github/workflows/release.yml``) executes
-    test suites, compiles the standalone binary, uploads release tarballs and
-    checksums as GitHub Release assets, and builds/pushes release Docker images to
-    GitHub Container Registry (GHCR) tagged with the version and ``latest``.
-  - Zenodo automatically archives the release and mints a permanent DOI.
-  - Documentation is published to GitHub Pages using ``publish_github_pages.sh``.
+The default bump is patch. A maintainer should select ``minor`` for scientific
+concept changes, major implementation changes, calibration changes, or large
+features, and ``major`` for major production milestones. If a version is
+provided explicitly, it must correspond to the selected bump relative to the
+latest release.
+
+Every included merged pull request must have one of the controlled release
+labels: ``Added``, ``Changed``, ``Fixed``, ``Removed``, ``Scientific``,
+``Documentation``, or ``Maintenance``. Unlabeled pull requests block
+preparation until reviewed.
+
+Finalization is idempotent for the same merge commit: it can complete missing
+release assets, but it never moves an existing tag or overwrites a conflicting
+versioned artifact. Corrections require a new patch release. Zenodo archiving
+is external to these workflows and should be verified in the repository's
+Zenodo integration separately.
 
 Published releases are visible at:
 https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases
@@ -740,11 +765,13 @@ The project uses a composable, multi-job GitHub Actions CI/CD setup:
 - **Mechanical tests** (``mechanical.yml``): Executes the shared Mechanical
   harness inside the running container, including focused pytest utility tests
   and the C++ build tests.
-- **Release** (``release.yml``): Triggered automatically when a GitHub Release
-  is published (or via manual workflow dispatch). Runs test suites, builds
-  and packages the binary into release tarballs with SHA256 checksums,
-  uploads the assets to the GitHub Release, and tags/pushes release Docker
-  images to GHCR (tagged with the version and ``latest``).
+- **Release preparation** (``release-preparation.yml``): Runs on the
+  configured bimonthly schedule or by manual dispatch. It creates or updates
+  a reviewable release pull request and never publishes artifacts.
+- **Release finalization** (``release.yml``): Runs after the release manifest
+  reaches ``master`` or by manual recovery dispatch. It creates the immutable
+  tag, runs the exact-tag release gates, publishes release assets and Docker
+  images, publishes tagged documentation, and opens the synchronization PR.
 - **Draft PDF** (``draft-joss-pdf.yml``): Compiles draft paper PDFs for JOSS
   manuscript submissions when paper sources change.
 
@@ -760,8 +787,10 @@ CI workflows run automatically on:
   stability before a release is merged.
 - **Pushes to ``develop`` and ``master``**: Verifies the integrated post-merge
   state on both branches.
-- **Release Publication**: Triggers the release workflow to publish release
-  Docker images and release binaries.
+- **Release preparation**: Runs on the configured schedule or by manual
+  dispatch; it creates a reviewable release pull request.
+- **Release finalization**: Runs after a release manifest reaches ``master``
+  and publishes only after exact-tag gates pass.
 
 =======
 Testing

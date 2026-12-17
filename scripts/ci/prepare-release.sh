@@ -26,6 +26,7 @@ MINIMUM_PRS="$(sed -n 's/^minimum_merged_prs: *\([0-9][0-9]*\).*/\1/p' "$POLICY"
 DEFAULT_BUMP="$(sed -n 's/^default_bump: *\([a-z]*\).*/\1/p' "$POLICY")"
 FORCE="${RELEASE_FORCE:-0}"
 REQUESTED_VERSION="${RELEASE_VERSION:-}"
+BUMP="${RELEASE_BUMP:-}"
 DRY_RUN="${RELEASE_DRY_RUN:-0}"
 
 if [[ -z "${GH_TOKEN:-}" && -n "${GITHUB_TOKEN:-}" ]]; then
@@ -112,11 +113,32 @@ fi
 
 latest_version="${latest_tag#v}"
 IFS=. read -r major minor patch <<< "${latest_version:-0.0.0}"
-case "$DEFAULT_BUMP" in
+if [[ -n "$REQUESTED_VERSION" && -n "$latest_tag" ]]; then
+  IFS=. read -r requested_major requested_minor requested_patch <<< "${REQUESTED_VERSION#v}"
+  if (( requested_major == major + 1 && requested_minor == 0 && requested_patch == 0 )); then
+    inferred_bump="major"
+  elif (( requested_major == major && requested_minor == minor + 1 && requested_patch == 0 )); then
+    inferred_bump="minor"
+  elif (( requested_major == major && requested_minor == minor && requested_patch == patch + 1 )); then
+    inferred_bump="patch"
+  else
+    echo "Could not infer a release bump from ${latest_tag} to ${REQUESTED_VERSION};" >&2
+    echo "set RELEASE_BUMP to major, minor, or patch." >&2
+    exit 2
+  fi
+  if [[ -z "$BUMP" ]]; then
+    BUMP="$inferred_bump"
+  elif [[ "$BUMP" != "$inferred_bump" ]]; then
+    echo "Release bump ${BUMP} does not match ${latest_tag} -> ${REQUESTED_VERSION} (${inferred_bump})." >&2
+    exit 2
+  fi
+fi
+BUMP="${BUMP:-$DEFAULT_BUMP}"
+case "$BUMP" in
   major) major=$((major + 1)); minor=0; patch=0 ;;
   minor) minor=$((minor + 1)); patch=0 ;;
   patch) patch=$((patch + 1)) ;;
-  *) echo "Unsupported default bump: $DEFAULT_BUMP" >&2; exit 2 ;;
+  *) echo "Unsupported release bump: $BUMP" >&2; exit 2 ;;
 esac
 version="${REQUESTED_VERSION:-v${major}.${minor}.${patch}}"
 [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
@@ -186,7 +208,7 @@ release_date="$(date -u +%Y-%m-%d)"
 cat > .github/release-manifest.yml <<EOF
 version: ${version}
 date: ${release_date}
-release_type: ${DEFAULT_BUMP}
+release_type: ${BUMP}
 source_commit: ${source_commit}
 release_notes: ${notes_file}
 EOF

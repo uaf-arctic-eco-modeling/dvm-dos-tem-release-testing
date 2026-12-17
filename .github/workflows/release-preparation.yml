@@ -15,6 +15,15 @@ on:
         description: 'Optional vMAJOR.MINOR.PATCH override'
         required: false
         type: string
+      bump:
+        description: 'Version bump when preparing a release'
+        required: false
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
       force:
         description: 'Bypass cadence and merged-PR threshold'
         required: false
@@ -48,6 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_BUMP: ${{ inputs.bump }}
           RELEASE_FORCE: ${{ inputs.force && '1' || '0' }}
           RELEASE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: bash scripts/ci/prepare-release.sh
