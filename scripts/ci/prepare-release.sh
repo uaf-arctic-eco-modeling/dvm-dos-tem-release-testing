@@ -259,6 +259,9 @@ if [[ "$DRY_RUN" == 1 ]]; then
 fi
 
 if ! git diff --cached --quiet; then
+  git config user.name "${GIT_AUTHOR_NAME:-github-actions[bot]}"
+  git config user.email \
+    "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
   git commit -m "Prepare ${version} release"
   git push --set-upstream "$REMOTE" "$branch"
 fi
