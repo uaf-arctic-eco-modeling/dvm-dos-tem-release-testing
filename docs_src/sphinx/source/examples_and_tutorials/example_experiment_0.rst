@@ -100,8 +100,7 @@ Here we have designed a small experiment with answers to the unknowns posed in
    need to test run some of the commands or make more examples. The intention is
    that generated data for the example need not be stored in the repository.
 
-   .. jupyter-execute::
-
+   .. jupyter-input::
       # import os
       # import subprocess
       # import shutil
@@ -178,7 +177,9 @@ the common setup here and not need to repeat these lines in each example. The
 paths assume that these examples will be run on the TEM Docker stack. Subsequent
 Python example solutions assume that these setup commands have been run. In
 other words if you are following along, copy the following code into your Python
-interpreter and run it before continuing. 
+interpreter and run it before continuing. The documentation uses non-executing
+``jupyter-input`` blocks so that building the documentation does not require the
+generated experiment directory or model outputs.
 
 To read more about the data loading function that is imported from
 ``util/output.py`` please see the API documentation here
@@ -190,8 +191,7 @@ differently, please adjust your paths accordingly.**
 .. collapse:: Common Python setup
    :class: working
 
-   .. jupyter-execute::
-
+   .. jupyter-input::
       import sys
       import os
 
@@ -248,8 +248,7 @@ information is used to set the number of transient and scenario years to run.
    interface of the ``input.py`` script directly from a Python interpreter.
    Neat!
 
-   .. jupyter-execute::
-
+   .. jupyter-input::
       import argparse
 
       import pyddt.util.input
@@ -275,8 +274,7 @@ ranges: [1990-1999], [2040-2049], [2090-2099].
 .. collapse:: Example Python Solution
    :class: working
 
-   .. jupyter-execute::
-
+   .. jupyter-input::
       for VAR in ['VEGC', 'SHLWC', 'DEEPC', 'MINEC']:
         TIMERES = 'yearly'
         PX_X = 0
@@ -350,8 +348,7 @@ simulations. Indicate how you formulated NEE.
   ``dvmdostem`` does not have explicit outputs for RA, ER, or NEE, so we will
   derive them from our existing outputs (GPP, RHSOM, RM, RG).
 
-  .. jupyter-execute::
-
+  .. jupyter-input::
     X = 0
     Y = 0
 
@@ -371,8 +368,7 @@ simulations. Indicate how you formulated NEE.
 
   .. collapse:: matplotlib
 
-    .. jupyter-execute::
-
+    .. jupyter-input::
       fig, axes = plt.subplots(2,1)
 
       axes[0].plot(nee, color='black', label='NEE')
@@ -390,8 +386,7 @@ simulations. Indicate how you formulated NEE.
       machine, but for some reason when embedded in the Sphinx documentation, it
       doesn't behave. 
 
-    .. jupyter-execute::
-
+    .. jupyter-input::
       import bokeh.plotting as bkp
       import bokeh.resources as bkr
       import bokeh.io as bkio
@@ -474,8 +469,7 @@ following time ranges: [1990-1999], [2040-2049], [2090-2099].
       .. collapse:: Example Python Solution for Finding Units
          :class: working
 
-         .. jupyter-execute:: 
-
+         .. jupyter-input::
             print('{:>10} {:>12} {:>12}'.format('varible', 'tr', 'sc'))
             for v in ['GPP', 'RHSOM', 'RM','RG',]:
                 trds = nc.Dataset(f'output/{v}_monthly_tr.nc')
@@ -489,8 +483,7 @@ following time ranges: [1990-1999], [2040-2049], [2090-2099].
 .. collapse:: Example Python Solution for Computing Means
    :class: working
 
-   .. jupyter-execute:: 
-
+   .. jupyter-input::
       # Using the variables loaded above when we computed NEE
 
       for d in ['1990-1999','2040-2049','2090-2099']:
@@ -518,8 +511,7 @@ Plot the active layer depth from 1950 to 2100.
    :class: working
    :name: customName
 
-   .. jupyter-execute:: 
-
+   .. jupyter-input::
     df, meta = load_trsc_dataframe(var='ALD', timeres='yearly', 
                                    px_y=0, px_x=0, fileprefix='output')
 
@@ -546,8 +538,7 @@ envelopes.
 .. collapse:: Example Python Solution
    :class: working
 
-   .. jupyter-execute::
-
+   .. jupyter-input::
       df, meta = load_trsc_dataframe(var='GPP', timeres='monthly',
                                      px_y=0, px_x=0, fileprefix='output')
 
