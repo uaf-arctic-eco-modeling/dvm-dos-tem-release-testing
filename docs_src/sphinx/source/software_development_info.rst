@@ -364,7 +364,7 @@ which brings into question the provenance of the code, and makes it harder for
 people to contribute.
 
 ===========================
-Version Control and Hosting
+Source Code Hosting
 ===========================
 This project is using Git for version control and Github for hosting. The
 primary fork of the code (referred to as “upstream”) is currently hosted under
@@ -389,7 +389,6 @@ accept contributions to the code via pull request from anyone, but the pull
 request will have to be merged by a collaborator with write access to the 
 upstream repo. See the branching and workflow sections below for more details.
  
-
 
 ==================
 Branching Model
@@ -443,17 +442,17 @@ integration into the main development branches.
     on ``master`` represents a release candidate or official release and is
     tagged with a version tag.
 
+=====================================
 Branching and Integration Lifecycle
------------------------------------
+=====================================
 
 1. **Topic branches**: When beginning work on a bugfix, feature, or
    refactoring, checkout a new topic branch from the latest
    ``upstream/develop`` (e.g., ``git checkout -b feature-foo upstream/develop``).
 2. **Pull Requests**: Once changes are committed and validated locally, push
    the topic branch to GitHub and open a Pull Request targeting the
-   ``develop`` branch. Automated GitHub Actions CI workflows (running smoke,
-   Mechanical, and Integration tests) execute on the PR to ensure nothing is
-   broken.
+   ``develop`` branch. Automated GitHub Actions CI workflows execute on the PR 
+   to ensure nothing is broken.
 3. **Review and Merge**: Collaborators review and discuss the code on GitHub.
    Once approved and all CI checks are green, the PR is merged into
    ``develop``.
@@ -474,8 +473,9 @@ Branching and Integration Lifecycle
    (e.g., ``exp-iem-0``, ``exp-akyrb-0``) to track specific simulation runs,
    custom configurations, or parameter sets.
 
+=====================================
 Branch Protection Rules
------------------------
+=====================================
 
 To protect the integrity of the codebase:
 
@@ -529,6 +529,50 @@ when necessary to keep the commit history linear and clear.
     messages, it is harder to understand the history and without a good
     understanding of the history it is easy to lose control of the project. So
     please learn to use rebase and merge appropriately!
+
+
+==================================
+Releases and Version Numbering
+==================================
+
+We use the "Releases" feature of GitHub to package and distribute official
+versions of ``dvmdostem``. Releases are made one the ``master`` branch after
+merging completed and tested changes from ``develop`` via a release Pull
+Request.
+
+The project uses a three part version number: ``vMAJOR.MINOR.PATCH``.
+
+We use the following rules for incrementing the version number:
+ * The PATCH number (farthest right) will be incremented for changes 
+   that do not affect the general scientific concepts in the 
+   software.
+ * The MINOR number (middle) will be updated when changes have been made 
+   to science concepts, major implementation changes for scientific aspects 
+   of the code calibration numbers are updated, or large new features are added.
+ * The MAJOR (left) number will be updated for major milestones. This will
+   likely be points where the model is run for "production" or major testing and
+   validation steps are completed and documented.
+
+This project is not using traditional `Semantic Versioning`_, however we have
+borrowed some concepts.
+
+Until the project reaches ``v1.0.0``, we will not make any guarantees about
+backwards compatibility. Once the project reaches ``v1.0.0``, we may decide to
+handle the rules for incrementing version numbers differently.
+
+Releases are prepared by maintainers following the step-by-step instructions in
+``HOWTO_RELEASE.md``. When a release is published on GitHub:
+
+  - The automated release workflow (``.github/workflows/release.yml``) executes
+    test suites, compiles the standalone binary, uploads release tarballs and
+    checksums as GitHub Release assets, and builds/pushes release Docker images to
+    GitHub Container Registry (GHCR) tagged with the version and ``latest``.
+  - Zenodo automatically archives the release and mints a permanent DOI.
+  - Documentation is published to GitHub Pages using ``publish_github_pages.sh``.
+
+Published releases are visible at:
+https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases
+
 
 
 ===========
@@ -595,48 +639,6 @@ trust.
      * https://blog.sourcetreeapp.com/2012/08/21/merge-or-rebase/
 
 
-================================
-Releases and Version Numbering
-================================
-
-We use the "Releases" feature of GitHub to package and distribute official
-versions of ``dvmdostem``. Releases are cut from the ``master`` branch after
-merging completed and tested changes from ``develop`` via a release Pull
-Request.
-
-As described in the ``HOWTO_RELEASE.md`` document in the repo, the project uses
-a three part version number: ``vMAJOR.MINOR.PATCH``.
-
-We use the following rules for incrementing the version number:
- * The PATCH number (farthest right) will be incremented for changes 
-   that do not affect the general scientific concepts in the 
-   software.
- * The MINOR number (middle) will be updated when changes have been made 
-   to science concepts, major implementation changes for scientific aspects 
-   of the code calibration numbers are updated, or large new features are added.
- * The MAJOR (left) number will be updated for major milestones. This will
-   likely be points where the model is run for "production" or major testing and
-   validation steps are completed and documented.
-
-This project is not using traditional `Semantic Versioning`_, however we have
-borrowed some concepts.
-
-Until the project reaches ``v1.0.0``, we will not make any guarantees about
-backwards compatibility. Once the project reaches ``v1.0.0``, we may decide to
-handle the rules for incrementing version numbers differently.
-
-Releases are prepared by maintainers following the step-by-step instructions in
-``HOWTO_RELEASE.md``. When a release is published on GitHub:
-
-  - The automated release workflow (``.github/workflows/release.yml``) executes
-    test suites, compiles the standalone binary, uploads release tarballs and
-    checksums as GitHub Release assets, and builds/pushes release Docker images to
-    GitHub Container Registry (GHCR) tagged with the version and ``latest``.
-  - Zenodo automatically archives the release and mints a permanent DOI.
-  - Documentation is published to GitHub Pages using ``publish_github_pages.sh``.
-
-Published releases are visible at:
-https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases
 
 ================================================
 Keeping your repo up to date with ``upstream``
