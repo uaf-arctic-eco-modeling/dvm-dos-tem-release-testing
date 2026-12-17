@@ -165,10 +165,10 @@ trap 'rm -f "$prs_json" "$generated_notes"' EXIT
   echo "Included pull requests:"
   echo
   for category in Added Changed Fixed Removed Scientific Documentation Maintenance; do
-    label="$(sed -n "s/^  ${category}: *//p" "$POLICY")"
-    entries="$(jq -r --arg label "$label" '
+    release_label="$(sed -n "s/^  ${category}: *//p" "$POLICY")"
+    entries="$(jq -r --arg release_label "$release_label" '
       .[]
-      | select(any(.labels[]?; .name == $label))
+      | select(any(.labels[]?; .name == $release_label))
       | "- [#\(.number)](\(.url)) \(.title)"
     ' "$prs_json")"
     if [[ -n "$entries" ]]; then
