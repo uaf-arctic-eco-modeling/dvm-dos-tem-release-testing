@@ -165,10 +165,10 @@ trap 'rm -f "$prs_json" "$generated_notes"' EXIT
   echo "Included pull requests:"
   echo
   for category in Added Changed Fixed Removed Scientific Documentation Maintenance; do
-    label="$(sed -n "s/^  ${category}: *//p" "$POLICY")"
-    entries="$(jq -r --arg label "$label" '
+    release_label="$(sed -n "s/^  ${category}: *//p" "$POLICY")"
+    entries="$(jq -r --arg release_label "$release_label" '
       .[]
-      | select(any(.labels[]?; .name == $label))
+      | select(any(.labels[]?; .name == $release_label))
       | "- [#\(.number)](\(.url)) \(.title)"
     ' "$prs_json")"
     if [[ -n "$entries" ]]; then
@@ -259,6 +259,9 @@ if [[ "$DRY_RUN" == 1 ]]; then
 fi
 
 if ! git diff --cached --quiet; then
+  git config user.name "${GIT_AUTHOR_NAME:-github-actions[bot]}"
+  git config user.email \
+    "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
   git commit -m "Prepare ${version} release"
   git push --set-upstream "$REMOTE" "$branch"
 fi
