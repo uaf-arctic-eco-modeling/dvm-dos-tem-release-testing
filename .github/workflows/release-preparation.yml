@@ -1,0 +1,63 @@
+# Scheduled release preparation is a reviewable proposal.
+#
+# It never tags or publishes anything. It counts merged PRs into develop,
+# prepares a release branch and manifest, and opens or updates one PR into
+# master. The release is published only by release.yml after that PR merges.
+
+name: Prepare scheduled release
+
+on:
+  schedule:
+    - cron: '0 16 * 1,3,5,7,9,11 1'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Optional vMAJOR.MINOR.PATCH override'
+        required: false
+        type: string
+      bump:
+        description: 'Version bump when preparing a release'
+        required: false
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      force:
+        description: 'Bypass cadence and merged-PR threshold'
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: 'Generate the proposal without committing, pushing, or opening a PR'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-preparation
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout develop
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: develop
+
+      - name: Prepare or update release PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_BUMP: ${{ inputs.bump }}
+          RELEASE_FORCE: ${{ inputs.force && '1' || '0' }}
+          RELEASE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: bash scripts/ci/prepare-release.sh
