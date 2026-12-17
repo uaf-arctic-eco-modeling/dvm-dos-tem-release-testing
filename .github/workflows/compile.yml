@@ -86,7 +86,7 @@ jobs:
           # image action, then compile against the checked-out source tree.
           docker compose up -d dvmdostem-dev
 
-          docker compose exec dvmdostem-dev make
+          docker compose exec dvmdostem-dev make -j4
 
           # Do not leave the service running on the GitHub-hosted runner.
           docker compose stop dvmdostem-dev
