@@ -8,7 +8,7 @@ pyddt-input
    :prog: pyddt-input
 
 Counting cells by community type
-===============================
+====================================
 
 To print cell counts for each community type (CMT), provide the vegetation
 file and, optionally, the run mask::

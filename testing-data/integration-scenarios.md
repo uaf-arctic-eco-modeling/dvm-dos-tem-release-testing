@@ -50,3 +50,24 @@ Run the scenario directly inside the development container with:
 ```bash
 pytest -q pyddt/tests/test_sensitivity_example.py
 ```
+
+## Example Experiment 0
+
+- **Scenario:** `pyddt/tests/test_example_experiment_0.py`
+- **Harness command:** `./scripts/test.sh integration --size medium`
+- **Owner:** `@model-maintainers`
+- **Purpose:** Run the documented Example Experiment 0 setup path and verify
+  its working directory, run mask, and output specification.
+- **Bundle:** `dvmdostem-standard` release `v0.1.0`
+- **Bundle digest:**
+  `baf24a515e432f9eb6b9c133a04be893487f1018ab8272be056597d8f9628f64`
+- **Input path inside the bundle:** `data/apex_2km_buffer`
+
+This scenario intentionally stops after setup. The full Example Experiment 0
+model run is opt-in because it uses a long multi-stage simulation.
+
+Run the scenario directly inside the development container with:
+
+```bash
+pytest -q pyddt/tests/test_example_experiment_0.py
+```
