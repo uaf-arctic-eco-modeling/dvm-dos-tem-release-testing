@@ -97,7 +97,11 @@ def test_example_experiment_0_can_plot_bundle_outputs(tmp_path, monkeypatch):
   bundle_directory = tmp_path / 'bundle'
   (bundle_directory / 'data' / 'apex_2km_buffer').mkdir(parents=True)
   bundle_output_directory = (
-      bundle_directory / 'examples' / 'example_experiment_0' / 'output'
+      bundle_directory
+      / 'data'
+      / 'examples'
+      / 'example_experiment_0'
+      / 'output'
   )
   bundle_output_directory.mkdir(parents=True)
   plot_directory = tmp_path / 'plots'

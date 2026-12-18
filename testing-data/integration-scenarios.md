@@ -11,9 +11,8 @@ Test-data bundle locally and in CI.
 - **Owner:** `@model-maintainers`
 - **Purpose:** Set up one enabled pixel, run all model stages for one year,
   force community type 5, and verify that the executable completes the run.
-- **Bundle:** `dvmdostem-standard` release `v0.1.0`
-- **Bundle digest:**
-  `baf24a515e432f9eb6b9c133a04be893487f1018ab8272be056597d8f9628f64`
+- **Bundle:** `dvmdostem-standard`
+- **Bundle lock:** `testing-data/bundle-lock.json`
 - **Input path inside the bundle:** `data/apex_2km_buffer`
 
 The scenario is intentionally shorter than the full tutorial in
@@ -36,9 +35,8 @@ pytest -q pyddt/tests/test_runnable_example.py
 - **Purpose:** Execute the documented Sensitivity example with one sample and
   verify that its setup artifacts and sample-specific run directory are
   created.
-- **Bundle:** `dvmdostem-standard` release `v0.1.0`
-- **Bundle digest:**
-  `baf24a515e432f9eb6b9c133a04be893487f1018ab8272be056597d8f9628f64`
+- **Bundle:** `dvmdostem-standard`
+- **Bundle lock:** `testing-data/bundle-lock.json`
 - **Input path inside the bundle:** `data/apex_2km_buffer`
 
 This scenario intentionally runs the example in setup-only mode. Model
@@ -58,10 +56,9 @@ pytest -q pyddt/tests/test_sensitivity_example.py
 - **Owner:** `@model-maintainers`
 - **Purpose:** Run the documented Example Experiment 0 setup path and verify
   its working directory, run mask, and output specification.
-- **Bundle:** `dvmdostem-standard` release `v0.1.0`
-- **Bundle digest:**
-  `baf24a515e432f9eb6b9c133a04be893487f1018ab8272be056597d8f9628f64`
-- **Input path inside the bundle:** `data/apex_2km_buffer`
+- **Bundle:** `dvmdostem-standard`
+- **Bundle lock:** `testing-data/bundle-lock.json`
+- **Input path inside the bundle:** `data/examples/example_experiment_0/`
 
 This scenario intentionally stops after setup. The full Example Experiment 0
 model run is opt-in because it uses a long multi-stage simulation.

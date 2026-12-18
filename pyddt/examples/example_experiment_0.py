@@ -353,6 +353,7 @@ def cmdline_run(args):
     input_directory = bundle_directory / 'data' / 'apex_2km_buffer'
     bundle_output_directory = (
         bundle_directory
+        / 'data'
         / 'examples'
         / 'example_experiment_0'
         / 'output'

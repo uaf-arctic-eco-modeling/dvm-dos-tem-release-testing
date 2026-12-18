@@ -20,8 +20,7 @@ class ExamplePlot(Directive):
 
   def run(self):
     env = self.state.document.settings.env
-    build_directory = Path(env.app.outdir).parent
-    asset = build_directory / self.arguments[0]
+    asset = Path(env.app.outdir) / self.arguments[0]
     if not asset.is_file():
       paragraph = nodes.paragraph()
       paragraph += nodes.emphasis(
