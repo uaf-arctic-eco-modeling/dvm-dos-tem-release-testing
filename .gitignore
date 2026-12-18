@@ -23,6 +23,7 @@ libTEM.so
 docs/*
 
 docs_src/sphinx/build/*
+docs_src/sphinx/source/_generated/*
 docs_src/doxygen/doxygen_build/*
 
 # from profile testing

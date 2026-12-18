@@ -13,6 +13,14 @@ import pyddt.util.outspec as outspec
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 EXAMPLE = REPO_ROOT / 'pyddt' / 'examples' / 'example_experiment_0.py'
 BUNDLE_LOCK = REPO_ROOT / 'testing-data' / 'bundle-lock.json'
+INPUT_DIRECTORY = (
+    REPO_ROOT
+    / 'demo-data'
+    / 'cru-ts40_ar5_rcp85_ncar-ccsm4_toolik_field_station_10x10'
+)
+
+sys.path.insert(0, str(EXAMPLE.parent))
+import example_experiment_0 as example_experiment_0
 
 
 def test_example_experiment_0_prepares_experiment(tmp_path):
@@ -55,3 +63,30 @@ def test_example_experiment_0_prepares_experiment(tmp_path):
     run_mask = dataset.variables['run'][:]
     assert run_mask[0, 0] == 1
     assert run_mask.sum() == 1
+
+
+def test_example_experiment_0_can_plot_an_existing_experiment(
+    tmp_path, monkeypatch
+):
+  '''Plotting an existing experiment must not recreate its parameters.'''
+  work_directory = tmp_path / 'example-experiment-0'
+  (work_directory / 'parameters').mkdir(parents=True)
+  plot_directory = tmp_path / 'plots'
+  calls = []
+
+  def record_plot(output_directory, generated_plot_directory):
+    calls.append((output_directory, generated_plot_directory))
+    return []
+
+  monkeypatch.setattr(example_experiment_0, 'plot_experiment', record_plot)
+  args = example_experiment_0.cmdline_parse([
+      '--input-data-path',
+      str(INPUT_DIRECTORY),
+      '--work-dir',
+      str(work_directory),
+      '--plot-dir',
+      str(plot_directory),
+  ])
+
+  assert example_experiment_0.cmdline_run(args) == 0
+  assert calls == [(work_directory / 'output', plot_directory)]
