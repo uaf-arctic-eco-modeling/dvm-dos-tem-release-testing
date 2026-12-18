@@ -346,17 +346,36 @@ def cmdline_parse(argv=None):
 def cmdline_run(args):
   '''Prepare the example experiment and optionally run the model.'''
   input_directory = args.input_data_path
+  output_directory = args.work_dir / 'output'
+  bundle_output_directory = None
   if args.bundle_lock is not None:
     bundle_directory = ensure_bundle(args.bundle_lock)
     input_directory = bundle_directory / 'data' / 'apex_2km_buffer'
+    bundle_output_directory = (
+        bundle_directory
+        / 'examples'
+        / 'example_experiment_0'
+        / 'output'
+    )
+    if args.plot_dir is not None and bundle_output_directory.is_dir():
+      output_directory = bundle_output_directory
   plotting_existing_experiment = (
       args.plot_dir is not None
       and not args.run
-      and args.work_dir.exists()
+      and (
+          args.work_dir.exists()
+          or (
+              bundle_output_directory is not None
+              and bundle_output_directory.is_dir()
+          )
+      )
       and not args.force
   )
   if plotting_existing_experiment:
-    print(f'Using existing experiment directory: {args.work_dir}')
+    if output_directory == bundle_output_directory:
+      print(f'Using bundled experiment output: {output_directory}')
+    else:
+      print(f'Using existing experiment directory: {args.work_dir}')
   else:
     prepare_experiment(
         input_directory,
@@ -370,7 +389,7 @@ def cmdline_run(args):
   else:
     print('Model execution skipped; rerun with --run to execute the experiment.')
   if args.plot_dir is not None:
-    plot_experiment(args.work_dir / 'output', args.plot_dir)
+    plot_experiment(output_directory, args.plot_dir)
     print(f'Plots written to: {args.plot_dir}')
   return 0
 

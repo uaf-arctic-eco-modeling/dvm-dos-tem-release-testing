@@ -101,7 +101,7 @@ To generate the plots from an existing run, pass ``--plot-dir``:
 
    $ docker compose exec -T dvmdostem-dev \
        python pyddt/examples/example_experiment_0.py \
-       --plot-dir /work/docs_src/sphinx/source/_generated/example_experiment_0
+       --plot-dir /work/docs_src/sphinx/build/_generated/example_experiment_0
 
 Use ``--work-dir`` to choose another location, ``--force`` to replace an
 existing experiment, and ``--input-data-path`` to use another compatible input
@@ -142,13 +142,22 @@ Example Experiment 0 output snapshot:
 .. code-block:: shell
 
    $ PYTHONPATH=pyddt/src \
-       python scripts/ci/generate-example-experiment-0-assets.py \
-       --output-directory /data/workflows/docs/example_experiment_0/output
+       python pyddt/examples/example_experiment_0.py \
+       --plot-dir /work/docs_src/sphinx/build/_generated/example_experiment_0
 
-The output snapshot is expected at
-``examples/example_experiment_0/output`` inside the immutable test-data bundle.
-This keeps model execution out of the documentation build while allowing the
-plots to be regenerated whenever the example or plotting code changes.
+To plot directly from an output snapshot in the immutable test-data bundle,
+pass its lock file:
+
+.. code-block:: shell
+
+   $ python pyddt/examples/example_experiment_0.py \
+       --bundle-lock testing-data/bundle-lock.json \
+       --plot-dir /work/docs_src/sphinx/build/_generated/example_experiment_0
+
+The bundle snapshot is expected at
+``examples/example_experiment_0/output``. This keeps model execution out of
+the documentation build while allowing the plots to be regenerated whenever
+the example or plotting code changes.
 
 ************************
 Runnable source

@@ -90,3 +90,32 @@ def test_example_experiment_0_can_plot_an_existing_experiment(
 
   assert example_experiment_0.cmdline_run(args) == 0
   assert calls == [(work_directory / 'output', plot_directory)]
+
+
+def test_example_experiment_0_can_plot_bundle_outputs(tmp_path, monkeypatch):
+  '''Plotting can use an output snapshot from the pinned data bundle.'''
+  bundle_directory = tmp_path / 'bundle'
+  (bundle_directory / 'data' / 'apex_2km_buffer').mkdir(parents=True)
+  bundle_output_directory = (
+      bundle_directory / 'examples' / 'example_experiment_0' / 'output'
+  )
+  bundle_output_directory.mkdir(parents=True)
+  plot_directory = tmp_path / 'plots'
+  calls = []
+
+  def record_plot(output_directory, generated_plot_directory):
+    calls.append((output_directory, generated_plot_directory))
+    return []
+
+  monkeypatch.setattr(example_experiment_0, 'ensure_bundle',
+                      lambda lock_file: bundle_directory)
+  monkeypatch.setattr(example_experiment_0, 'plot_experiment', record_plot)
+  args = example_experiment_0.cmdline_parse([
+      '--bundle-lock',
+      str(tmp_path / 'bundle-lock.json'),
+      '--plot-dir',
+      str(plot_directory),
+  ])
+
+  assert example_experiment_0.cmdline_run(args) == 0
+  assert calls == [(bundle_output_directory, plot_directory)]
