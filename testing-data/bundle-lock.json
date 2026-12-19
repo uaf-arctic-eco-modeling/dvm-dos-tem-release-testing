@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "bundle": {
     "id": "dvmdostem-standard",
-    "release": "v0.1.1",
-    "asset_name": "dvmdostem-standard-v0.1.1.tar.gz",
-    "url": "https://github.com/uaf-arctic-eco-modeling/dvmdostem-test-data/releases/download/v0.1.1/dvmdostem-standard-0.1.1.tar.gz",
-    "sha256": "5a879bf60d21d3d512d2fc4e564a0e739a6c729b11926c75f2e5c6e886b5b348",
-    "size_bytes": 1682795,
+    "release": "v0.1.2",
+    "asset_name": "dvmdostem-standard-v0.1.2.tar.gz",
+    "url": "https://github.com/uaf-arctic-eco-modeling/dvmdostem-test-data/releases/download/v0.1.2/dvmdostem-standard-v0.1.2.tar.gz",
+    "sha256": "0e3d02bc0a60cbf143e678624edc5c3baeea1b378c1ebb02ee40027ba54e78fb",
+    "size_bytes": 1682963,
     "owners": {
       "code_maintainer": "@model-maintainers"
     }
