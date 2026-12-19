@@ -33,6 +33,10 @@ if [[ -z "${GH_TOKEN:-}" && -n "${GITHUB_TOKEN:-}" ]]; then
   export GH_TOKEN="$GITHUB_TOKEN"
 fi
 
+git config user.name "${GIT_AUTHOR_NAME:-github-actions[bot]}"
+git config user.email \
+  "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
+
 if [[ -z "${GH_TOKEN:-}" ]]; then
   echo "GH_TOKEN or GITHUB_TOKEN is required." >&2
   exit 2
@@ -259,9 +263,6 @@ if [[ "$DRY_RUN" == 1 ]]; then
 fi
 
 if ! git diff --cached --quiet; then
-  git config user.name "${GIT_AUTHOR_NAME:-github-actions[bot]}"
-  git config user.email \
-    "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
   git commit -m "Prepare ${version} release"
   git push --set-upstream "$REMOTE" "$branch"
 fi
