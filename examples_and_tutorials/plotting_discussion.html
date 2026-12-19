@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Plotting &mdash; dvmdostem v0.8.6 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/jupyter-sphinx.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/thebelab.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/custom_styles.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/thebelab-helper.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. Manual Calibration" href="manual_calibration.html" />
+    <link rel="prev" title="5. Data Summary and Processing" href="data_summary_processing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> dvmdostem
+          </a>
+              <div class="version">
+                v0.8.6
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../model_overview.html">1. Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_dvmdostem.html">2. Running</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software_development_info.html">3. Dev Info</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">4. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SA_UQ.html">5. SA and UQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_cheat_sheet.html">6. Command Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../common_acronyms.html">7. Common Project Acronyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../calibration.html">8. Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">9. References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../prelude.html">1. Prelude</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_model_run.html">2. Basic Model Setup and Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example_experiment_0.html">3. EE 0 - Single Site Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sensitivity_analysis.html">4. Sensitivity Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_summary_processing.html">5. Data Summary and Processing</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Plotting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#existing-tools-and-patterns">6.1. Existing Tools and Patterns</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#details">6.1.1. Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#off-the-shelf-tools">6.1.2. Off the Shelf Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#general-process">6.2. General Process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-plots">6.3. Example Plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basic-1-pixel-time-series">6.3.1. Basic 1 pixel time-series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interactive-map-of-inputs-using-bokeh">6.3.2. Interactive map of inputs using Bokeh</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#starting-the-server">Starting the server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#view-in-your-browser">View in your browser</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-driving-inputs">6.3.3. Plot Driving Inputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="manual_calibration.html">7. Manual Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mads_assisted_calibration.html">8. MADS Assisted Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="make_contribution.html">9. Contributing to the Codebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="using_github_features.html">10. Using Github’s Features</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Line Interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/SA_setup_and_run.html">SA_setup_and_run.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/param.html">pyddt-param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/runmask.html">pyddt-runmask</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/input.html">pyddt-input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/qcal.html">pyddt-qcal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/outspec.html">pyddt-outspec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/output.html">pyddt-output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/netcdf.html">NetCDF utilities</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python Scripts API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html">drivers.basedriver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.drivers.sensitivity">drivers.sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.drivers.madstem">drivers.madstem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-SA_post_hoc_analysis">mads_calibration.SA_post_hoc_analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.param">util.param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.output">util.output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.input">util.input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.metrics">util.metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.general">util.general</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">dvmdostem</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Plotting</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/examples_and_tutorials/plotting_discussion.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="plotting">
+<h1><span class="section-number">6. </span>Plotting<a class="headerlink" href="#plotting" title="Permalink to this heading"></a></h1>
+<p>Plotting is a natural and essential step in the modeling process. The use-cases
+and limitations are numerous and there is not a single silver bullet plotting
+solution that is sure to work for you.</p>
+<p>For more general information on the different approaches to plotting, please see
+the <a class="reference internal" href="../prelude.html#plotting-and-graphical-outputs"><span class="std std-ref">Prelude - Plotting and Graphical Outputs</span></a> section.</p>
+<section id="existing-tools-and-patterns">
+<h2><span class="section-number">6.1. </span>Existing Tools and Patterns<a class="headerlink" href="#existing-tools-and-patterns" title="Permalink to this heading"></a></h2>
+<p>(As of Jan 2023)</p>
+<blockquote>
+<div><ul>
+<li><p>There is lots of existing code in the project’s <code class="docutils literal notranslate"><span class="pre">scripts/</span></code> directory.</p>
+<ul class="simple">
+<li><p>The assumption is generally that you are able to display interactive
+windows (Xquartz, X11, Xwindows, native windowing environment, etc).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">scripts/</span></code> directory is getting messy; we are planning to re-factor
+and re-organize soon!</p></li>
+</ul>
+</li>
+<li><p>By default it is difficult to display the traditional <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>
+interactive window from inside a Docker container, see warning here: <a class="reference internal" href="#docker-interactive-plotting">docker
+interactive plotting</a> .</p>
+<ul>
+<li><p>Many of the existing scripts have command line options allowing you to
+save to static files.</p>
+<ul>
+<li><p>When these options are not present, it is usually easy to adjust the
+code slightly to achieve this (i.e. <code class="docutils literal notranslate"><span class="pre">plt.show(...)</span></code> -&gt;
+<code class="docutils literal notranslate"><span class="pre">plt.savefig(..)</span></code>)</p>
+<p>Frequently the largest inconveniene here is that it creates friction
+with the version control as you have to maintain a growing list of small
+changes to paths, file names, etc.</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>There are several IPython (Jupyter) Notebooks lingering in the <code class="docutils literal notranslate"><span class="pre">scripts/</span></code>
+directory. While the project has used Notebooks on occasion, in general we
+prefer to avoid them for the following reasons:</p>
+<ul class="simple">
+<li><p>The notebook format is very challenging to work with in a version
+controlled environment.</p></li>
+<li><p>Notebooks can produce ambiguous or unrepeatable outputs due to the ability
+to execute cells out of order.</p></li>
+</ul>
+</li>
+</ul>
+</div></blockquote>
+<section id="details">
+<h3><span class="section-number">6.1.1. </span>Details<a class="headerlink" href="#details" title="Permalink to this heading"></a></h3>
+<p>There are several plotting tools buried in the <code class="docutils literal notranslate"><span class="pre">scripts/</span></code> directory but none
+of them are particularly polished or fine tuned. Many, but not all, of the
+scripts have decent info with the <code class="docutils literal notranslate"><span class="pre">--help</span></code> flag. There is not a consistent
+pattern for whether plots are saved or shown in an interactive window, and in
+the cases where the plots are saved, the file names are not standardized. In
+other words, as a user, you will likely need to look at the script code to
+determine whether your plot will be displayed or saved. For example, looking at
+script <code class="docutils literal notranslate"><span class="pre">plot_output_var.py</span></code> with a text editor, approximately lines 250-252,
+we can see that in fact both <code class="docutils literal notranslate"><span class="pre">plt.savefig()</span></code> and <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> are being
+called.</p>
+<a class="reference internal image-reference" href="../_images/plot_output_var.png"><img alt="plot_output_var script" src="../_images/plot_output_var.png" style="width: 600px;" /></a>
+<p>This actually works nicely because when the command is run on the Docker
+container, the <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> call is essentially ignored and the resulting plot
+is saved to a file. The name of the saved plot is not currently configurable, so
+it would be up to the user to rename the file and move it somewhere appropriate.</p>
+<p>Also note that there is a script, <code class="docutils literal notranslate"><span class="pre">util/output.py</span></code>, that is designed to be
+imported into other Python scripts and has a bunch of functions for summarizing
+variables over various dimensions (layers, pfts, etc).</p>
+<p>The existing plotting tools rely on a variety of specific Python libraries, and
+not everything has been tested with the versions specified in the
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> file, so you might encounter small issues with the scripts
+that have to be resolved before they will run. Frequently this is just a matter
+of updating deprecated function calls for libraries like <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> or
+<code class="docutils literal notranslate"><span class="pre">pandas</span></code> that have been changed since we first wrote the plotting tools.
+Please submit a Github pull request if you encounter and fix any of these
+issues!</p>
+<p>While all of the existing plotting tools are written in Python, users are free
+(and encouraged!) to write their own plotting tools using whatever language they
+prefer. We have made a lot of effort to make our outputs conform to the <a class="reference external" href="https://cfconventions.org/">CF
+Conventions</a>, especially with respect to the time dimensions, data units, and
+geo-referencing. The output files are generally viewable at a basic level using
+standard tools like <a class="reference external" href="https://cirrus.ucsd.edu/ncview/">ncview</a> as well.</p>
+<div class="admonition warning" id="docker-interactive-plotting">
+<p class="admonition-title">Warning</p>
+<p>Working with Docker provides advantages for standardizing the Python
+environment and folder structure amongst developers, but provides one
+significant hurdle for plotting: it is difficult to display the standard
+Matplotlib interactive plotting window due to the need for the XWindows system
+to be installed on your host computer and the <code class="docutils literal notranslate"><span class="pre">DISPLAY</span></code> environment variable
+to be set correctly. Typically when plotting with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> natively on
+your computer, when you run <code class="docutils literal notranslate"><span class="pre">plt.show(...)</span></code> you are presented with a window
+showing the plot and including some panning and zooming controls. From inside
+a Docker container this will not work - nothing will show up and you may get
+error messages.</p>
+<p>There several possible solutions/workarounds we have discovered:</p>
+<ol class="arabic simple">
+<li><p>Avoid using <code class="docutils literal notranslate"><span class="pre">plt.show(...)</span></code> and instead modify plotting scripts to use
+<code class="docutils literal notranslate"><span class="pre">plt.savefig(...)</span></code>.</p></li>
+<li><p>Install XWindows on the host system, Python TKinter inside Docker container
+and set the <code class="docutils literal notranslate"><span class="pre">DISPLAY</span></code> environment variable appropriately when executing
+commands in Docker container. See more info here:
+<a class="reference external" href="https://stackoverflow.com/questions/46018102/how-can-i-use-matplotlib-pyplot-in-a-docker-container">https://stackoverflow.com/questions/46018102/how-can-i-use-matplotlib-pyplot-in-a-docker-container</a>.</p></li>
+<li><p>Run a Jupyter Notebook Server inside the Docker container and do plotting
+inline in Jupyter Notebook.</p></li>
+<li><p>Run a Bokeh Server inside the Docker container and do plotting with Bokeh.</p></li>
+<li><p>Perform plotting and analysis on your host system.</p></li>
+</ol>
+<p>Plotting using the Docker runtime is helpful because you are saved from having
+to setup and manage the requsite Python environment. On the flip side,
+plotting directly on your host sytem allows you to create exactly the
+environment you need (but you will have to maintain it as well).</p>
+</div>
+</section>
+<section id="off-the-shelf-tools">
+<h3><span class="section-number">6.1.2. </span>Off the Shelf Tools<a class="headerlink" href="#off-the-shelf-tools" title="Permalink to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ncview</span></code> <a class="reference external" href="https://cirrus.ucsd.edu/ncview/">https://cirrus.ucsd.edu/ncview/</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">panlopy</span></code> <a class="reference external" href="https://www.giss.nasa.gov/tools/panoply/">https://www.giss.nasa.gov/tools/panoply/</a></p></li>
+<li><p>Paraview ??</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="general-process">
+<h2><span class="section-number">6.2. </span>General Process<a class="headerlink" href="#general-process" title="Permalink to this heading"></a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p>Difficult to write re-usable code, sometimes even for yourself…always
+starts simple, then you end up</p></li>
+</ul>
+<ul class="simple">
+<li><p>start in REPL</p></li>
+<li><p>move to notebook</p></li>
+<li><p>Factor code out to script</p></li>
+<li><p>go back to REPL, but using script/functions you just made</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="example-plots">
+<h2><span class="section-number">6.3. </span>Example Plots<a class="headerlink" href="#example-plots" title="Permalink to this heading"></a></h2>
+<p>Following are bunch of examples showing how you might plot and interact with
+<code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> related data.</p>
+<section id="basic-1-pixel-time-series">
+<h3><span class="section-number">6.3.1. </span>Basic 1 pixel time-series<a class="headerlink" href="#basic-1-pixel-time-series" title="Permalink to this heading"></a></h3>
+<p>One of the easiest things we might want to look at is a time series plot of GPP
+for a single pixel in a run. This can easily be done with <code class="docutils literal notranslate"><span class="pre">ncview</span></code>, but you
+will almost certainly encounter the problems described in the note about Docker
+and interactive plotting <a class="reference internal" href="#docker-interactive-plotting">docker interactive plotting</a>. If you run <code class="docutils literal notranslate"><span class="pre">ncview</span></code>
+on your host machine (from which the output files should be accessible thanks to
+the Docker volume), you will see something like this:</p>
+<a class="reference internal image-reference" href="../_images/ncview.png"><img alt="example ncview" src="../_images/ncview.png" style="width: 600px;" /></a>
+<p>Note that while the <code class="docutils literal notranslate"><span class="pre">ncview</span></code> interface appears a bit antiquated, it is an
+extremely functional program that allows exploration of NetCDF files.</p>
+<p>We can create a very similar plot to the <code class="docutils literal notranslate"><span class="pre">ncview</span></code> plot using our
+<code class="docutils literal notranslate"><span class="pre">plot_output_var.py</span></code> script, for example. Notice that we have used the Docker
+one-off style of command here, and that we are viewing the saved file after the
+script has exited. For more info on the different ways to interact with Docker,
+see <a class="reference internal" href="basic_model_run.html#two-ways-to-run-docker-commands"><span class="std std-ref">Note on Docker commands</span></a> and the
+<a class="reference internal" href="../prelude.html#docker"><span class="std std-ref">Prelude - Docker</span></a> sections.</p>
+<a class="reference internal image-reference" href="../_images/plot_output_var_example.png"><img alt="example output plot" src="../_images/plot_output_var_example.png" style="width: 600px;" /></a>
+</section>
+<section id="interactive-map-of-inputs-using-bokeh">
+<h3><span class="section-number">6.3.2. </span>Interactive map of inputs using Bokeh<a class="headerlink" href="#interactive-map-of-inputs-using-bokeh" title="Permalink to this heading"></a></h3>
+<p>The most robust example of using the web server and interactive browser plotting
+is in the <code class="docutils literal notranslate"><span class="pre">io_view.py</span></code> script.</p>
+<p>As the tooling has become more robust for this approach, it is becoming more
+attractive. Some of the advantages are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>interactivity,</p></li>
+<li><p>rich javascript front-end tools,</p></li>
+<li><p>ubiquity of web browsers, and</p></li>
+<li><p>decoupling of plot generation computing environment and display environment.</p></li>
+</ul>
+</div></blockquote>
+<p>The final point is particularly helpful in a Docker environment or when working
+on a remote computer via only the console. It is even possible, using an <code class="docutils literal notranslate"><span class="pre">ssh</span>
+<span class="pre">tunnel</span></code> to view pages that are generated on a computer behind a firewall that
+are not typically web-accessible.</p>
+<p>The concept is as follows:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>On the computing environment where you have the data and can generate plots,
+start a web-server that is running your plotting application.</p></li>
+<li><p>From the computing environment where you have a web-browser, make requests to
+the server application started above.</p></li>
+</ul>
+</div></blockquote>
+<p>Then access the web browser which should display the plots.</p>
+<p>The challenge to this approach mainly lie in debugging and understanding the
+source of errors when things don’t work. Not only do you have the plotting code
+to think about, but you also must be cognizant of the networking and the
+web-server.</p>
+<section id="starting-the-server">
+<h4>Starting the server<a class="headerlink" href="#starting-the-server" title="Permalink to this heading"></a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose exec dvmdostem-mapping-support bash
+
+$ develop@0c903d0c11e8:/work$ bokeh serve scripts/io_view.py --port 7003
+2023-02-08 01:29:58,134 Starting Bokeh server version 3.0.3 (running on Tornado 6.1)
+2023-02-08 01:29:58,333 User authentication hooks NOT provided (default user enabled)
+2023-02-08 01:29:58,336 Bokeh app running at: http://localhost:7003/io_view
+2023-02-08 01:29:58,336 Starting Bokeh server with process id: 283
+BokehDeprecationWarning: tile_providers module was deprecated in Bokeh 3.0.0 and will be removed, use add_tile directly instead.
+Looking in the following folders for datasets to map:
+[]
+feature_collection: &lt;class &#39;dict&#39;&gt;
+feature collecton bounds in wgs84:  [0. 0. 0. 0.]
+feature collection bounds in web mercator:  [0. 0. 0. 0.]
+2023-02-08 01:30:01,012 W-1005 (FIXED_SIZING_MODE): &#39;fixed&#39; sizing mode requires width and height to be set: Row(id=&#39;p1111&#39;, ...)
+2023-02-08 01:30:01,013 W-1005 (FIXED_SIZING_MODE): &#39;fixed&#39; sizing mode requires width and height to be set: TextInput(id=&#39;p1062&#39;, ...)
+...
+...
+</pre></div>
+</div>
+</section>
+<section id="view-in-your-browser">
+<h4>View in your browser<a class="headerlink" href="#view-in-your-browser" title="Permalink to this heading"></a></h4>
+<p>This application is designed to plot <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> input datasets on a map so
+that you can see where a given site is. This is useful for deciding what input
+set to use as well as double checking the input preparation process. There are
+some additional helper features:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Input boxes where you can enter coordinates and display a mark on the map.</p></li>
+<li><p>Crosshairs and coordinate display in WGS84 and Web Mercator coordinate
+systems.</p></li>
+<li><p>A table that shows the names of all the displayed input datasets.</p></li>
+</ul>
+</div></blockquote>
+<a class="reference internal image-reference" href="../_images/io_view_example.png"><img alt="example of Bokeh application" src="../_images/io_view_example.png" style="width: 800px;" /></a>
+</section>
+</section>
+<section id="plot-driving-inputs">
+<h3><span class="section-number">6.3.3. </span>Plot Driving Inputs<a class="headerlink" href="#plot-driving-inputs" title="Permalink to this heading"></a></h3>
+<p>This plot shows the data for an input dataset, summarized over the spatial
+dimensions and for the full time-series. In this example, the historic and
+projected time-series are stitched together.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">scripts</span><span class="o">/</span><span class="n">util</span><span class="o">/</span><span class="nb">input</span><span class="o">.</span><span class="n">py</span> <span class="n">climate</span><span class="o">-</span><span class="n">ts</span><span class="o">-</span><span class="n">plot</span> \
+  <span class="o">--</span><span class="nb">type</span> <span class="n">spatial</span><span class="o">-</span><span class="n">temporal</span><span class="o">-</span><span class="n">summary</span> \
+  <span class="o">--</span><span class="n">yx</span> <span class="mi">0</span> <span class="mi">0</span> <span class="o">--</span><span class="n">stitch</span> \
+  <span class="o">../</span><span class="n">dvmdostem</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">catalog</span><span class="o">/</span><span class="n">cru</span><span class="o">-</span><span class="n">ts40_ar5_rcp85_ncar</span><span class="o">-</span><span class="n">ccsm4_bonanzacreeklter_10x10</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/input_spatial_summary_timeseries.png"><img alt="example of util/input spatial summary timeseries plot" src="../_images/input_spatial_summary_timeseries.png" style="width: 800px;" /></a>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="data_summary_processing.html" class="btn btn-neutral float-left" title="5. Data Summary and Processing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="manual_calibration.html" class="btn btn-neutral float-right" title="7. Manual Calibration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

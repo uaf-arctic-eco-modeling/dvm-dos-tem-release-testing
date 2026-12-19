@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Sensitivity Analysis &mdash; dvmdostem v0.8.6 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/jupyter-sphinx.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/thebelab.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/custom_styles.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/thebelab-helper.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. Data Summary and Processing" href="data_summary_processing.html" />
+    <link rel="prev" title="3. EE 0 - Single Site Run" href="example_experiment_0.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> dvmdostem
+          </a>
+              <div class="version">
+                v0.8.6
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../model_overview.html">1. Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_dvmdostem.html">2. Running</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software_development_info.html">3. Dev Info</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">4. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SA_UQ.html">5. SA and UQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_cheat_sheet.html">6. Command Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../common_acronyms.html">7. Common Project Acronyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../calibration.html">8. Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">9. References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../prelude.html">1. Prelude</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_model_run.html">2. Basic Model Setup and Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example_experiment_0.html">3. EE 0 - Single Site Run</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Sensitivity Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#run-the-example">4.1. Run the example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-the-example-does">4.2. What the example does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-this-is-tested">4.3. How this is tested</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="data_summary_processing.html">5. Data Summary and Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting_discussion.html">6. Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="manual_calibration.html">7. Manual Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mads_assisted_calibration.html">8. MADS Assisted Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="make_contribution.html">9. Contributing to the Codebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="using_github_features.html">10. Using Github’s Features</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Line Interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/SA_setup_and_run.html">SA_setup_and_run.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/param.html">pyddt-param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/runmask.html">pyddt-runmask</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/input.html">pyddt-input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/qcal.html">pyddt-qcal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/outspec.html">pyddt-outspec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/output.html">pyddt-output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CLI_tools/netcdf.html">NetCDF utilities</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python Scripts API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html">drivers.basedriver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.drivers.sensitivity">drivers.sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.drivers.madstem">drivers.madstem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-SA_post_hoc_analysis">mads_calibration.SA_post_hoc_analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.param">util.param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.output">util.output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.input">util.input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.metrics">util.metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.general">util.general</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">dvmdostem</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>Sensitivity Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/examples_and_tutorials/sensitivity_analysis.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sensitivity-analysis">
+<span id="sensitivity-analysis-tutorial"></span><h1><span class="section-number">4. </span>Sensitivity Analysis<a class="headerlink" href="#sensitivity-analysis" title="Permalink to this heading"></a></h1>
+<p>This tutorial demonstrates the basic workflow for using the
+<code class="docutils literal notranslate"><span class="pre">pyddt.drivers.sensitivity.Sensitivity</span></code> module. The example creates a small
+experiment in which two parameters are varied:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cmax</span></code> for PFT 1;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">micbnup</span></code> as a soil parameter.</p></li>
+</ul>
+<p>The workflow creates one initial-parameter run and one sample-specific run for
+each row in the sample matrix. Model execution is deliberately optional:
+designing an experiment is useful on its own, while running every sample
+requires the <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> executable and can take considerably longer.</p>
+<p>For the broader calibration workflow, including how Sensitivity Analysis can
+constrain a subsequent MADS optimization, see
+<a class="reference internal" href="mads_assisted_calibration.html#mads-assisted-calibration"><span class="std std-ref">MADS Assisted Calibration</span></a>.
+This page focuses on the current Python interface for creating and running a
+Sensitivity experiment.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This example is intended for the <code class="docutils literal notranslate"><span class="pre">dvmdostem-dev</span></code> Docker service. It uses
+the immutable, SHA-256-pinned test-data bundle from
+<code class="docutils literal notranslate"><span class="pre">testing-data/bundle-lock.json</span></code>. It does not use the retired
+<code class="docutils literal notranslate"><span class="pre">testing-data/standard</span></code> or <code class="docutils literal notranslate"><span class="pre">testing-data/minimal</span></code> directories.</p>
+</div>
+<section id="run-the-example">
+<h2><span class="section-number">4.1. </span>Run the example<a class="headerlink" href="#run-the-example" title="Permalink to this heading"></a></h2>
+<p>From the repository root, start the development container and run the example
+with the package source on <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>dvmdostem-dev
+$<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>dvmdostem-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python<span class="w"> </span>pyddt/examples/sensitivity_analysis.py
+</pre></div>
+</div>
+<p>By default, this creates three samples under
+<code class="docutils literal notranslate"><span class="pre">/data/workflows/sensitivity-example</span></code> and prints the generated sample matrix.
+The setup-only invocation creates:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initial_params_run_dir/</span></code> for the seed parameter values;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sample_000000000/</span></code> and subsequent sample directories;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sample_matrix.csv</span></code> with the sampled values;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">param_props.csv</span></code> with parameter names, bounds, and initial values;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">info.txt</span></code> with experiment metadata;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sample_matrix_distributions.png</span></code> with a distribution plot.</p></li>
+</ul>
+<p>To run the model after preparing all sample directories, pass <code class="docutils literal notranslate"><span class="pre">--run</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>dvmdostem-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python<span class="w"> </span>pyddt/examples/sensitivity_analysis.py<span class="w"> </span>--run
+</pre></div>
+</div>
+<p>Completed samples contain <code class="docutils literal notranslate"><span class="pre">results.csv</span></code> and equilibrium-quality CSV files for
+the configured outputs. Use <code class="docutils literal notranslate"><span class="pre">--work-dir</span></code> to choose another output directory
+and <code class="docutils literal notranslate"><span class="pre">--samples</span></code> to change the number of sampled parameter sets:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>dvmdostem-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python<span class="w"> </span>pyddt/examples/sensitivity_analysis.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--work-dir<span class="w"> </span>/data/workflows/my-sensitivity<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--samples<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<p>The example refuses to overwrite a non-empty experiment directory. Remove the
+old directory or choose a new one before starting another experiment.</p>
+</section>
+<section id="what-the-example-does">
+<h2><span class="section-number">4.2. </span>What the example does<a class="headerlink" href="#what-the-example-does" title="Permalink to this heading"></a></h2>
+<p>The complete executable source is included below. Keeping the documented
+example and the runnable program in one file makes the usage instructions
+copyable without making the documentation build execute a model run.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="ch">#!/usr/bin/env python</span>
+<span class="linenos">  2</span><span class="sd">&#39;&#39;&#39;Set up and optionally run a small Sensitivity experiment.</span>
+<span class="linenos">  3</span>
+<span class="linenos">  4</span><span class="sd">This example is intended to run inside the ``dvmdostem-dev`` container. It</span>
+<span class="linenos">  5</span><span class="sd">uses the repository&#39;s pinned test-data bundle by default, prepares a small</span>
+<span class="linenos">  6</span><span class="sd">experiment, and leaves model execution opt-in because it is more expensive</span>
+<span class="linenos">  7</span><span class="sd">than experiment design.</span>
+<span class="linenos">  8</span><span class="sd">&#39;&#39;&#39;</span>
+<span class="linenos">  9</span>
+<span class="linenos"> 10</span><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="linenos"> 11</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="linenos"> 12</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 13</span><span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
+<span class="linenos"> 14</span>
+<span class="linenos"> 15</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyddt.drivers.sensitivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sensitivity</span>
+<span class="linenos"> 16</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyddt.util.test_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">ensure_bundle</span>
+<span class="linenos"> 17</span>
+<span class="linenos"> 18</span>
+<span class="linenos"> 19</span><span class="n">REPO_ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="linenos"> 20</span><span class="n">BUNDLE_LOCK</span> <span class="o">=</span> <span class="n">REPO_ROOT</span> <span class="o">/</span> <span class="s1">&#39;testing-data&#39;</span> <span class="o">/</span> <span class="s1">&#39;bundle-lock.json&#39;</span>
+<span class="linenos"> 21</span><span class="n">SEED_PATH</span> <span class="o">=</span> <span class="n">REPO_ROOT</span> <span class="o">/</span> <span class="s1">&#39;parameters&#39;</span>
+<span class="linenos"> 22</span><span class="n">TARGET_PATH</span> <span class="o">=</span> <span class="n">REPO_ROOT</span> <span class="o">/</span> <span class="s1">&#39;pyddt&#39;</span> <span class="o">/</span> <span class="s1">&#39;src&#39;</span> <span class="o">/</span> <span class="s1">&#39;pyddt&#39;</span> <span class="o">/</span> <span class="s1">&#39;calibration&#39;</span>
+<span class="linenos"> 23</span>
+<span class="linenos"> 24</span>
+<span class="linenos"> 25</span><span class="k">def</span><span class="w"> </span><span class="nf">build_driver</span><span class="p">(</span><span class="n">input_directory</span><span class="p">,</span> <span class="n">work_directory</span><span class="p">,</span> <span class="n">sample_count</span><span class="p">):</span>
+<span class="linenos"> 26</span><span class="w">  </span><span class="sd">&#39;&#39;&#39;Create a Sensitivity driver for the example experiment.</span>
+<span class="linenos"> 27</span>
+<span class="linenos"> 28</span><span class="sd">  Parameters</span>
+<span class="linenos"> 29</span><span class="sd">  ----------</span>
+<span class="linenos"> 30</span><span class="sd">  input_directory : pathlib.Path</span>
+<span class="linenos"> 31</span><span class="sd">    Directory containing the model input NetCDF files.</span>
+<span class="linenos"> 32</span><span class="sd">  work_directory : pathlib.Path</span>
+<span class="linenos"> 33</span><span class="sd">    Directory where the experiment and sample runs will be created.</span>
+<span class="linenos"> 34</span><span class="sd">  sample_count : int</span>
+<span class="linenos"> 35</span><span class="sd">    Number of sampled parameter sets to create.</span>
+<span class="linenos"> 36</span>
+<span class="linenos"> 37</span><span class="sd">  Returns</span>
+<span class="linenos"> 38</span><span class="sd">  -------</span>
+<span class="linenos"> 39</span><span class="sd">  Sensitivity</span>
+<span class="linenos"> 40</span><span class="sd">    A configured driver ready for ``setup_multi()``.</span>
+<span class="linenos"> 41</span><span class="sd">  &#39;&#39;&#39;</span>
+<span class="linenos"> 42</span>  <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 43</span>      <span class="s1">&#39;site&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">input_directory</span><span class="p">),</span>
+<span class="linenos"> 44</span>      <span class="s1">&#39;work_dir&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">work_directory</span><span class="p">),</span>
+<span class="linenos"> 45</span>      <span class="s1">&#39;PXx&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<span class="linenos"> 46</span>      <span class="s1">&#39;PXy&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<span class="linenos"> 47</span>      <span class="s1">&#39;params&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;cmax&#39;</span><span class="p">,</span> <span class="s1">&#39;micbnup&#39;</span><span class="p">],</span>
+<span class="linenos"> 48</span>      <span class="s1">&#39;pftnums&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+<span class="linenos"> 49</span>      <span class="s1">&#39;sampling_method&#39;</span><span class="p">:</span> <span class="s1">&#39;uniform&#39;</span><span class="p">,</span>
+<span class="linenos"> 50</span>      <span class="s1">&#39;seed_path&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">SEED_PATH</span><span class="p">),</span>
+<span class="linenos"> 51</span>      <span class="s1">&#39;cmtnum&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+<span class="linenos"> 52</span>      <span class="s1">&#39;N_samples&#39;</span><span class="p">:</span> <span class="n">sample_count</span><span class="p">,</span>
+<span class="linenos"> 53</span>  <span class="p">}</span>
+<span class="linenos"> 54</span>  <span class="n">driver</span> <span class="o">=</span> <span class="n">Sensitivity</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+<span class="linenos"> 55</span>  <span class="n">driver</span><span class="o">.</span><span class="n">load_target_data</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">TARGET_PATH</span><span class="p">))</span>
+<span class="linenos"> 56</span>  <span class="n">driver</span><span class="o">.</span><span class="n">setup_outputs</span><span class="p">([</span><span class="s1">&#39;GPPAllIgnoringNitrogen&#39;</span><span class="p">,</span> <span class="s1">&#39;VegCarbon&#39;</span><span class="p">])</span>
+<span class="linenos"> 57</span>  <span class="k">return</span> <span class="n">driver</span>
+<span class="linenos"> 58</span>
+<span class="linenos"> 59</span>
+<span class="linenos"> 60</span><span class="k">def</span><span class="w"> </span><span class="nf">prepare_experiment</span><span class="p">(</span><span class="n">input_directory</span><span class="p">,</span> <span class="n">work_directory</span><span class="p">,</span> <span class="n">sample_count</span><span class="p">):</span>
+<span class="linenos"> 61</span><span class="w">  </span><span class="sd">&#39;&#39;&#39;Create the initial and sampled model-run directories.&#39;&#39;&#39;</span>
+<span class="linenos"> 62</span>  <span class="n">driver</span> <span class="o">=</span> <span class="n">build_driver</span><span class="p">(</span><span class="n">input_directory</span><span class="p">,</span> <span class="n">work_directory</span><span class="p">,</span> <span class="n">sample_count</span><span class="p">)</span>
+<span class="linenos"> 63</span>  <span class="n">driver</span><span class="o">.</span><span class="n">setup_multi</span><span class="p">()</span>
+<span class="linenos"> 64</span>  <span class="k">return</span> <span class="n">driver</span>
+<span class="linenos"> 65</span>
+<span class="linenos"> 66</span>
+<span class="linenos"> 67</span><span class="k">def</span><span class="w"> </span><span class="nf">cmdline_define</span><span class="p">():</span>
+<span class="linenos"> 68</span><span class="w">  </span><span class="sd">&#39;&#39;&#39;Define the command-line interface for the example.&#39;&#39;&#39;</span>
+<span class="linenos"> 69</span>  <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+<span class="linenos"> 70</span>      <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span><span class="p">,</span>
+<span class="linenos"> 71</span>      <span class="n">description</span><span class="o">=</span><span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;</span>
+<span class="linenos"> 72</span><span class="s1">        Prepare a small Sensitivity experiment using the pinned</span>
+<span class="linenos"> 73</span><span class="s1">        dvmdostem test-data bundle.</span>
+<span class="linenos"> 74</span><span class="s1">      &#39;&#39;&#39;</span><span class="p">),</span>
+<span class="linenos"> 75</span>  <span class="p">)</span>
+<span class="linenos"> 76</span>  <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+<span class="linenos"> 77</span>      <span class="s1">&#39;--work-dir&#39;</span><span class="p">,</span>
+<span class="linenos"> 78</span>      <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span>
+<span class="linenos"> 79</span>      <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;/data/workflows/sensitivity-example&#39;</span><span class="p">),</span>
+<span class="linenos"> 80</span>      <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Directory where experiment files and model runs will be created.&#39;</span><span class="p">,</span>
+<span class="linenos"> 81</span>  <span class="p">)</span>
+<span class="linenos"> 82</span>  <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+<span class="linenos"> 83</span>      <span class="s1">&#39;--bundle-lock&#39;</span><span class="p">,</span>
+<span class="linenos"> 84</span>      <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span>
+<span class="linenos"> 85</span>      <span class="n">default</span><span class="o">=</span><span class="n">BUNDLE_LOCK</span><span class="p">,</span>
+<span class="linenos"> 86</span>      <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Path to the pinned test-data bundle lock file.&#39;</span><span class="p">,</span>
+<span class="linenos"> 87</span>  <span class="p">)</span>
+<span class="linenos"> 88</span>  <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+<span class="linenos"> 89</span>      <span class="s1">&#39;--samples&#39;</span><span class="p">,</span>
+<span class="linenos"> 90</span>      <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+<span class="linenos"> 91</span>      <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="linenos"> 92</span>      <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Number of sampled parameter sets to create.&#39;</span><span class="p">,</span>
+<span class="linenos"> 93</span>  <span class="p">)</span>
+<span class="linenos"> 94</span>  <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+<span class="linenos"> 95</span>      <span class="s1">&#39;--run&#39;</span><span class="p">,</span>
+<span class="linenos"> 96</span>      <span class="n">action</span><span class="o">=</span><span class="s1">&#39;store_true&#39;</span><span class="p">,</span>
+<span class="linenos"> 97</span>      <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Run the model in every prepared sample directory.&#39;</span><span class="p">,</span>
+<span class="linenos"> 98</span>  <span class="p">)</span>
+<span class="linenos"> 99</span>  <span class="k">return</span> <span class="n">parser</span>
+<span class="linenos">100</span>
+<span class="linenos">101</span>
+<span class="linenos">102</span><span class="k">def</span><span class="w"> </span><span class="nf">cmdline_parse</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="linenos">103</span><span class="w">  </span><span class="sd">&#39;&#39;&#39;Parse command-line arguments for the example.&#39;&#39;&#39;</span>
+<span class="linenos">104</span>  <span class="n">parser</span> <span class="o">=</span> <span class="n">cmdline_define</span><span class="p">()</span>
+<span class="linenos">105</span>  <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+<span class="linenos">106</span>  <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">samples</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">107</span>    <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">&#39;--samples must be at least 1&#39;</span><span class="p">)</span>
+<span class="linenos">108</span>  <span class="k">return</span> <span class="n">args</span>
+<span class="linenos">109</span>
+<span class="linenos">110</span>
+<span class="linenos">111</span><span class="k">def</span><span class="w"> </span><span class="nf">cmdline_run</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
+<span class="linenos">112</span><span class="w">  </span><span class="sd">&#39;&#39;&#39;Prepare the example experiment and optionally run its samples.&#39;&#39;&#39;</span>
+<span class="linenos">113</span>  <span class="n">bundle_directory</span> <span class="o">=</span> <span class="n">ensure_bundle</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">bundle_lock</span><span class="p">)</span>
+<span class="linenos">114</span>  <span class="n">input_directory</span> <span class="o">=</span> <span class="n">bundle_directory</span> <span class="o">/</span> <span class="s1">&#39;data&#39;</span> <span class="o">/</span> <span class="s1">&#39;apex_2km_buffer&#39;</span>
+<span class="linenos">115</span>  <span class="n">driver</span> <span class="o">=</span> <span class="n">prepare_experiment</span><span class="p">(</span>
+<span class="linenos">116</span>      <span class="n">input_directory</span><span class="p">,</span>
+<span class="linenos">117</span>      <span class="n">args</span><span class="o">.</span><span class="n">work_dir</span><span class="p">,</span>
+<span class="linenos">118</span>      <span class="n">args</span><span class="o">.</span><span class="n">samples</span><span class="p">,</span>
+<span class="linenos">119</span>  <span class="p">)</span>
+<span class="linenos">120</span>
+<span class="linenos">121</span>  <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">run</span><span class="p">:</span>
+<span class="linenos">122</span>    <span class="n">driver</span><span class="o">.</span><span class="n">run_all_samples</span><span class="p">()</span>
+<span class="linenos">123</span>
+<span class="linenos">124</span>  <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Experiment directory: </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">work_dir</span><span class="p">))</span>
+<span class="linenos">125</span>  <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Sample matrix:&#39;</span><span class="p">)</span>
+<span class="linenos">126</span>  <span class="nb">print</span><span class="p">(</span><span class="n">driver</span><span class="o">.</span><span class="n">sample_matrix</span><span class="p">)</span>
+<span class="linenos">127</span>  <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">run</span><span class="p">:</span>
+<span class="linenos">128</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Model samples completed.&#39;</span><span class="p">)</span>
+<span class="linenos">129</span>  <span class="k">else</span><span class="p">:</span>
+<span class="linenos">130</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Model execution skipped; rerun with --run to execute samples.&#39;</span><span class="p">)</span>
+<span class="linenos">131</span>  <span class="k">return</span> <span class="mi">0</span>
+<span class="linenos">132</span>
+<span class="linenos">133</span>
+<span class="linenos">134</span><span class="k">def</span><span class="w"> </span><span class="nf">cmdline_entry</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="linenos">135</span><span class="w">  </span><span class="sd">&#39;&#39;&#39;Parse arguments and run the example.&#39;&#39;&#39;</span>
+<span class="linenos">136</span>  <span class="n">args</span> <span class="o">=</span> <span class="n">cmdline_parse</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+<span class="linenos">137</span>  <span class="k">return</span> <span class="n">cmdline_run</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+<span class="linenos">138</span>
+<span class="linenos">139</span>
+<span class="linenos">140</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="linenos">141</span><span class="w">  </span><span class="sd">&#39;&#39;&#39;Run the Sensitivity example from the command line.&#39;&#39;&#39;</span>
+<span class="linenos">142</span>  <span class="k">return</span> <span class="n">cmdline_entry</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="n">argv</span><span class="p">)</span>
+<span class="linenos">143</span>
+<span class="linenos">144</span>
+<span class="linenos">145</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="linenos">146</span>  <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">cmdline_entry</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>The important public steps are:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">driver</span> <span class="o">=</span> <span class="n">build_driver</span><span class="p">(</span><span class="n">input_directory</span><span class="p">,</span> <span class="n">work_directory</span><span class="p">,</span> <span class="n">sample_count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">driver</span><span class="o">.</span><span class="n">setup_multi</span><span class="p">()</span>
+<span class="n">driver</span><span class="o">.</span><span class="n">run_all_samples</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">build_driver</span></code> configures the input data, seed parameters, CMT, pixel,
+parameters, and requested outputs. <code class="docutils literal notranslate"><span class="pre">setup_multi</span></code> turns that configuration
+into independent run directories. <code class="docutils literal notranslate"><span class="pre">run_all_samples</span></code> invokes the model in
+each sample directory and writes the result summaries.</p>
+</section>
+<section id="how-this-is-tested">
+<h2><span class="section-number">4.3. </span>How this is tested<a class="headerlink" href="#how-this-is-tested" title="Permalink to this heading"></a></h2>
+<p>This page is a usage guide, not the source of regression assertions.
+Mechanical Sensitivity behavior is tested in
+<code class="docutils literal notranslate"><span class="pre">pyddt/tests/test_sensitivity.py</span></code>. Preparation of model-run directories and
+sample execution are covered by the Integration suite:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>./scripts/test.sh<span class="w"> </span>integration<span class="w"> </span>--size<span class="w"> </span>medium
+</pre></div>
+</div>
+<p>The documentation build does not execute this example. That keeps ordinary
+documentation builds independent of Docker, model runtime, and downloaded
+model outputs while preserving a single runnable source file for users and
+developers.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="example_experiment_0.html" class="btn btn-neutral float-left" title="3. EE 0 - Single Site Run" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="data_summary_processing.html" class="btn btn-neutral float-right" title="5. Data Summary and Processing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

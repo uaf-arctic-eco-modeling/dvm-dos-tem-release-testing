@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Testing &mdash; dvmdostem v0.8.6 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/jupyter-sphinx.css" type="text/css" />
+      <link rel="stylesheet" href="_static/thebelab.css" type="text/css" />
+      <link rel="stylesheet" href="_static/custom_styles.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/thebelab-helper.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. SA and UQ" href="SA_UQ.html" />
+    <link rel="prev" title="3. Dev Info" href="software_development_info.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> dvmdostem
+          </a>
+              <div class="version">
+                v0.8.6
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="model_overview.html">1. Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_dvmdostem.html">2. Running</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_info.html">3. Dev Info</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Testing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#test-organization">4.1. Test organization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-the-harness">4.2. Running the harness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#discovery-and-registration">4.3. Discovery and registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-data-and-scientific-checks">4.4. Test data and scientific checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#former-doctests">4.5. Former doctests</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SA_UQ.html">5. SA and UQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="command_cheat_sheet.html">6. Command Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="common_acronyms.html">7. Common Project Acronyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">8. Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">9. References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="prelude.html">1. Prelude</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/basic_model_run.html">2. Basic Model Setup and Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/example_experiment_0.html">3. EE 0 - Single Site Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/sensitivity_analysis.html">4. Sensitivity Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/data_summary_processing.html">5. Data Summary and Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/plotting_discussion.html">6. Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/manual_calibration.html">7. Manual Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/mads_assisted_calibration.html">8. MADS Assisted Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/make_contribution.html">9. Contributing to the Codebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/using_github_features.html">10. Using Github’s Features</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Line Interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/SA_setup_and_run.html">SA_setup_and_run.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/param.html">pyddt-param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/runmask.html">pyddt-runmask</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/input.html">pyddt-input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/qcal.html">pyddt-qcal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/outspec.html">pyddt-outspec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/output.html">pyddt-output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/netcdf.html">NetCDF utilities</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python Scripts API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html">drivers.basedriver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.drivers.sensitivity">drivers.sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.drivers.madstem">drivers.madstem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-SA_post_hoc_analysis">mads_calibration.SA_post_hoc_analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.param">util.param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.output">util.output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.input">util.input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.metrics">util.metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.general">util.general</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">dvmdostem</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>Testing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/testing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="testing">
+<h1><span class="section-number">4. </span>Testing<a class="headerlink" href="#testing" title="Permalink to this heading"></a></h1>
+<p>The repository uses a Docker-backed test harness for local development and
+continuous integration. The harness combines Python tests run by <code class="docutils literal notranslate"><span class="pre">pytest</span></code>,
+C++ tests run by GoogleTest, executable model workflows, and scientific output
+evaluation. Documentation rendering does not execute model examples.</p>
+<section id="test-organization">
+<h2><span class="section-number">4.1. </span>Test organization<a class="headerlink" href="#test-organization" title="Permalink to this heading"></a></h2>
+<p>Every registered test has three independent labels:</p>
+<ul class="simple">
+<li><p><strong>Category</strong> describes the purpose of the assertion:
+<code class="docutils literal notranslate"><span class="pre">mechanical</span></code>, <code class="docutils literal notranslate"><span class="pre">scientific-objective</span></code>, or <code class="docutils literal notranslate"><span class="pre">scientific-subjective</span></code>.</p></li>
+<li><p><strong>Scope</strong> describes the breadth of execution: <code class="docutils literal notranslate"><span class="pre">unit</span></code>, <code class="docutils literal notranslate"><span class="pre">component</span></code>,
+<code class="docutils literal notranslate"><span class="pre">model</span></code>, or <code class="docutils literal notranslate"><span class="pre">workflow</span></code>.</p></li>
+<li><p><strong>Size</strong> describes approximate execution cost: <code class="docutils literal notranslate"><span class="pre">fast</span></code>, <code class="docutils literal notranslate"><span class="pre">medium</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">slow</span></code>. Size is currently advisory.</p></li>
+</ul>
+<p>Named suites are views over the inventory and may overlap:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mechanical</span></code> checks operational contracts without judging scientific
+acceptability. It includes Python utility tests and C++ GoogleTests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">integration</span></code> runs executable multi-component or multi-stage workflows,
+such as restart and runnable-example scenarios.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">objective</span></code> checks approved numerical expectations. Scenarios are added as
+expectation manifests become available.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">comparison</span></code> produces reviewer-facing evidence for intentional scientific
+changes. It does not update approved expectations automatically.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">full</span></code> runs all registered tests.</p></li>
+</ul>
+<p>The category, scope, and size labels are independent from suite membership.
+For example, a restart scenario can be both <code class="docutils literal notranslate"><span class="pre">mechanical</span></code> and
+<code class="docutils literal notranslate"><span class="pre">integration</span></code> while having <code class="docutils literal notranslate"><span class="pre">mechanical</span></code> category, <code class="docutils literal notranslate"><span class="pre">workflow</span></code> scope, and
+<code class="docutils literal notranslate"><span class="pre">medium</span></code> size.</p>
+</section>
+<section id="running-the-harness">
+<h2><span class="section-number">4.2. </span>Running the harness<a class="headerlink" href="#running-the-harness" title="Permalink to this heading"></a></h2>
+<p>Start the development service, then run commands from the repository root:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>dvmdostem-dev
+$<span class="w"> </span>./scripts/test.sh<span class="w"> </span>mechanical<span class="w"> </span>--size<span class="w"> </span>fast<span class="w"> </span>--size<span class="w"> </span>medium
+$<span class="w"> </span>./scripts/test.sh<span class="w"> </span>integration<span class="w"> </span>--size<span class="w"> </span>medium
+</pre></div>
+</div>
+<p>The same commands are used by CI. Use <code class="docutils literal notranslate"><span class="pre">--help</span></code> for the complete interface.
+Filters combine across axes with AND; repeating a filter within one axis means
+OR:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>./scripts/test.sh<span class="w"> </span>mechanical<span class="w"> </span>--category<span class="w"> </span>mechanical<span class="w"> </span>--size<span class="w"> </span>fast
+$<span class="w"> </span>./scripts/test.sh<span class="w"> </span>list<span class="w"> </span>mechanical<span class="w"> </span>--scope<span class="w"> </span>component<span class="w"> </span>--size<span class="w"> </span>fast
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">list</span></code> command shows the selected tests before execution. A selector
+that matches no tests fails rather than silently succeeding. <code class="docutils literal notranslate"><span class="pre">coverage</span></code> is a
+diagnostic command, not a suite; it runs the Python Mechanical tests under
+coverage and writes <code class="docutils literal notranslate"><span class="pre">coverage.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">coverage.xml</span></code> without enforcing a
+percentage threshold.</p>
+</section>
+<section id="discovery-and-registration">
+<h2><span class="section-number">4.3. </span>Discovery and registration<a class="headerlink" href="#discovery-and-registration" title="Permalink to this heading"></a></h2>
+<p>The authoritative inventory is
+<code class="docutils literal notranslate"><span class="pre">testing-data/test-inventory.json</span></code>. Each entry names a pytest file or an
+external target and records its suites, category, scope, and size.</p>
+<p>When adding tests:</p>
+<ol class="arabic simple">
+<li><p>Add focused Python tests to <code class="docutils literal notranslate"><span class="pre">pyddt/tests/</span></code> or add a GoogleTest to the C++
+test target.</p></li>
+<li><p>Add one inventory entry for a new pytest file or external target. Tests
+added to an already registered pytest file do not need another entry.</p></li>
+<li><p>Assign the test’s suite membership and all three labels.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">./scripts/test.sh</span> <span class="pre">list</span> <span class="pre">&lt;suite&gt;</span></code> to verify discovery, then run the
+smallest applicable suite.</p></li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">pyddt/tests/conftest.py</span></code> collection hook applies inventory labels to
+pytest items. The root <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code> registers the marker names. C++ and other
+non-Python targets are selected directly from the inventory by
+<code class="docutils literal notranslate"><span class="pre">scripts/test_inventory.py</span></code>.</p>
+</section>
+<section id="test-data-and-scientific-checks">
+<h2><span class="section-number">4.4. </span>Test data and scientific checks<a class="headerlink" href="#test-data-and-scientific-checks" title="Permalink to this heading"></a></h2>
+<p>Small deterministic fixtures belong under <code class="docutils literal notranslate"><span class="pre">pyddt/tests/fixtures/</span></code>. Model
+workflows use immutable releases from
+<code class="docutils literal notranslate"><span class="pre">uaf-arctic-eco-modeling/dvmdostem-test-data</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">testing-data/bundle-lock.json</span></code> file pins the release URL, archive digest,
+and size; it is the reproducibility boundary for model inputs.</p>
+<p>Scientific-objective tests use expectation manifests to declare approved
+values, selected outputs, tolerances, missing-value policy, provenance, and
+owners. Scientific-subjective comparisons produce reviewable JSON, Markdown,
+and plot artifacts; they do not change expectation manifests as a side effect.
+See <code class="docutils literal notranslate"><span class="pre">testing-data/README.md</span></code>, <code class="docutils literal notranslate"><span class="pre">testing-data/expectation-manifest.md</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">testing-data/integration-scenarios.md</span></code> for the detailed contracts.</p>
+</section>
+<section id="former-doctests">
+<h2><span class="section-number">4.5. </span>Former doctests<a class="headerlink" href="#former-doctests" title="Permalink to this heading"></a></h2>
+<p>Do not add new tests under <code class="docutils literal notranslate"><span class="pre">pyddt/tests/doctests/</span></code> or depend on the retired
+<code class="docutils literal notranslate"><span class="pre">testing-data/minimal</span></code> and <code class="docutils literal notranslate"><span class="pre">testing-data/standard</span></code> directories. The former
+doctest archives have been removed. Migrate useful behavior to pytest,
+GoogleTest, or an owned executable scenario and register the replacement in
+the inventory.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="software_development_info.html" class="btn btn-neutral float-left" title="3. Dev Info" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="SA_UQ.html" class="btn btn-neutral float-right" title="5. SA and UQ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

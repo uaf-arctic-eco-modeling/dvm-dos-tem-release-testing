@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Model Overview &mdash; dvmdostem v0.8.6 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/jupyter-sphinx.css" type="text/css" />
+      <link rel="stylesheet" href="_static/thebelab.css" type="text/css" />
+      <link rel="stylesheet" href="_static/custom_styles.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/thebelab-helper.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Running" href="running_dvmdostem.html" />
+    <link rel="prev" title="Welcome to dvmdostem’s documentation!" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> dvmdostem
+          </a>
+              <div class="version">
+                v0.8.6
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Model Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#structure">1.1. Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spatial">1.1.1. Spatial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#temporal">1.1.2. Temporal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#community-types-cmts">1.1.3. Community Types (CMTs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vegetation-types-pfts">1.1.4. Vegetation Types (PFTs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#soil-and-snow-layers">1.1.5. Soil and Snow (Layers)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#inputs-outputs-io">1.2. Inputs/Outputs (IO)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#inputs">1.2.1. Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#outputs">1.2.2. Outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#parameterization">1.3. Parameterization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#software-design">1.4. Software Design</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="running_dvmdostem.html">2. Running</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_development_info.html">3. Dev Info</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">4. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SA_UQ.html">5. SA and UQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="command_cheat_sheet.html">6. Command Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="common_acronyms.html">7. Common Project Acronyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">8. Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">9. References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="prelude.html">1. Prelude</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/basic_model_run.html">2. Basic Model Setup and Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/example_experiment_0.html">3. EE 0 - Single Site Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/sensitivity_analysis.html">4. Sensitivity Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/data_summary_processing.html">5. Data Summary and Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/plotting_discussion.html">6. Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/manual_calibration.html">7. Manual Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/mads_assisted_calibration.html">8. MADS Assisted Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/make_contribution.html">9. Contributing to the Codebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/using_github_features.html">10. Using Github’s Features</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Line Interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/SA_setup_and_run.html">SA_setup_and_run.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/param.html">pyddt-param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/runmask.html">pyddt-runmask</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/input.html">pyddt-input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/qcal.html">pyddt-qcal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/outspec.html">pyddt-outspec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/output.html">pyddt-output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/netcdf.html">NetCDF utilities</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python Scripts API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html">drivers.basedriver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.drivers.sensitivity">drivers.sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.drivers.madstem">drivers.madstem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-SA_post_hoc_analysis">mads_calibration.SA_post_hoc_analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.param">util.param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.output">util.output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.input">util.input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.metrics">util.metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.general">util.general</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">dvmdostem</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Model Overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/model_overview.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="model-overview">
+<h1><span class="section-number">1. </span>Model Overview<a class="headerlink" href="#model-overview" title="Permalink to this heading"></a></h1>
+<p><cite>DVMDOSTEM</cite> is designed to simulate the key biophysical and biogeochemical
+processes between the soil, the vegetation and the atmosphere. The evolution and
+refinement of <cite>DVMDOSTEM</cite> have been shaped by extensive research programs and
+applications both in permafrost and non-permafrost regions
+(<span id="id1">[<a class="reference internal" href="references.html#id15" title="H. Genet, A. D. McGuire, K. Barrett, A. Breen, E. S. Euskirchen, J. F. Johnstone, E. S. Kasischke, A. M. Melvin, A. Bennett, M. C. Mack, T. S. Rupp, A. E.G. Schuur, M. R. Turetsky, and F. Yuan. Modeling the effects of fire severity and climate warming on active layer thickness and soil carbon storage of black spruce forests across the landscape in interior Alaska. Environmental Research Letters, 2013. doi:10.1088/1748-9326/8/4/045016.">Genet <em>et al.</em>, 2013</a>]</span>; <span id="id2">[<a class="reference internal" href="references.html#id16" title="Hélène Genet, Yujie He, Zhou Lyu, A. David McGuire, Qianlai Zhuang, Joy Clein, David D'Amore, Alec Bennett, Amy Breen, Frances Biles, Eugénie S. Euskirchen, Kristofer Johnson, Tom Kurkowski, Svetlana Kushch Schroder, Neal Pastick, T. Scott Rupp, Bruce Wylie, Yujin Zhang, Xiaoping Zhou, and Zhiliang Zhu. The role of driving factors in historical and projected carbon dynamics of upland ecosystems in Alaska. Ecological Applications, 28:5–27, 1 2018. doi:10.1002/EAP.1641.">Genet <em>et al.</em>, 2018</a>]</span>;
+<span id="id3">[<a class="reference internal" href="references.html#id20" title="E. E. Jafarov, V. E. Romanovsky, H. Genet, A. D. McGuire, and S. S. Marchenko. The effects of fire on the thermal stability of permafrost in lowland and upland black spruce forests of interior Alaska in a changing climate. Environmental Research Letters, 2013. doi:10.1088/1748-9326/8/3/035030.">Jafarov <em>et al.</em>, 2013</a>]</span>; <span id="id4">[<a class="reference internal" href="references.html#id39" title="Shuhua Yi, A. David McGuire, Eric Kasischke, Jennifer Harden, Kristen Manies, Michelle MacK, and Merritt Turetsky. A dynamic organic soil biogeochemical model for simulating the effects of wildfire on soil environmental conditions and carbon dynamics of black spruce forests. Journal of Geophysical Research: Biogeosciences, 12 2010. doi:10.1029/2010JG001302.">Yi <em>et al.</em>, 2010</a>]</span>;
+<span id="id5">[<a class="reference internal" href="references.html#id38" title="Shuhua Yi, A. David McGuire, Jennifer Harden, Eric Kasischke, Kristen Manies, Larry Hinzman, Anna Liljedahl, Jim Randerson, Heping Liu, Vladimir Romanovsky, Sergei Marchenko, and Yongwon Kim. Interactions between soil thermal and hydrological dynamics in the response of Alaska ecosystems to fire disturbance. Journal of Geophysical Research: Biogeosciences, 6 2009. doi:10.1029/2008JG000841.">Yi <em>et al.</em>, 2009</a>]</span>; <span id="id6">[<a class="reference internal" href="references.html#id13" title="Eugénie S. Euskirchen, Shawn P. Serbin, Tobey B. Carman, Jennifer M. Fraterrigo, Hélène Genet, Colleen M. Iversen, Verity Salmon, and A. David McGuire. Assessing dynamic vegetation model parameter uncertainty across Alaskan arctic tundra plant communities. Ecological Applications, 3 2022. doi:10.1002/EAP.2499.">Euskirchen <em>et al.</em>, 2022</a>]</span>;
+<span id="id7">[<a class="reference internal" href="references.html#id6" title="Valeria Briones, Elchin E Jafarov, Hélène Genet, Brendan M Rogers, Ruth M Rutter, Tobey B Carman, Joy Clein, Eugénie S Euschkirchen, Edward AG Schuur, Jennifer D Watts, and Susan M Natali. Exploring the interplay between soil thermal and hydrological changes and their impact on carbon fluxes in permafrost ecosystems. Environmental Research Letters, 19:074003, 7 2024. doi:10.1088/1748-9326/ad50ed.">Briones <em>et al.</em>, 2024</a>]</span>). The model is spatially explicit and represents
+ecosystem response to climate and disturbances at seasonal (i.e. monthly) to
+centennial scales. The snow and soil columns are split into a dynamic number of
+layers to represent their impact on thermal and hydrological dynamics and the
+consequences for soil C and N dynamics. Vegetation composition is modeled using
+community types (CMTs), each of which consists of multiple plant functional
+types (PFTs - groups of species sharing similar ecological traits). This
+structure allows the model to represent the effect of competition for light,
+water and nutrients on vegetation composition <span id="id8">[<a class="reference internal" href="references.html#id10" title="E. S. Euskirchen, A. D. Mcguire, F. S. Chapin, S. Yi, and C. C. Thompson. Changes in vegetation in northern Alaska under scenarios of climate change, 2003-2100: implications for climate feedbacks. Ecological Applications, 19:1022–1043, 7 2009. doi:10.1890/08-0806.1.">Euskirchen <em>et al.</em>, 2009</a>]</span>,
+as well as the role of nutrient limitation on permafrost ecosystem dynamics,
+with coupling between C and N cycles (<span id="id9">[<a class="reference internal" href="references.html#id27" title="A. D. McGuire, J. M. Melillo, L. A. Joyce, D. W. Kicklighter, A. L. Grace, B. Moore, and C. J. Vorosmarty. Interactions between carbon and nitrogen dynamics in estimating net primary productivity for potential vegetation in North America. Global Biogeochemical Cycles, 6:101–124, 1992. doi:10.1029/92GB00219.">McGuire <em>et al.</em>, 1992</a>]</span>;
+<span id="id10">[<a class="reference internal" href="references.html#id10" title="E. S. Euskirchen, A. D. Mcguire, F. S. Chapin, S. Yi, and C. C. Thompson. Changes in vegetation in northern Alaska under scenarios of climate change, 2003-2100: implications for climate feedbacks. Ecological Applications, 19:1022–1043, 7 2009. doi:10.1890/08-0806.1.">Euskirchen <em>et al.</em>, 2009</a>]</span>). Finally, the model represents the effects of
+wildfire in order to evaluate the role of climate-driven fire intensification on
+ecosystem structure and function(<span id="id11">[<a class="reference internal" href="references.html#id39" title="Shuhua Yi, A. David McGuire, Eric Kasischke, Jennifer Harden, Kristen Manies, Michelle MacK, and Merritt Turetsky. A dynamic organic soil biogeochemical model for simulating the effects of wildfire on soil environmental conditions and carbon dynamics of black spruce forests. Journal of Geophysical Research: Biogeosciences, 12 2010. doi:10.1029/2010JG001302.">Yi <em>et al.</em>, 2010</a>]</span>;
+<span id="id12">[<a class="reference internal" href="references.html#id15" title="H. Genet, A. D. McGuire, K. Barrett, A. Breen, E. S. Euskirchen, J. F. Johnstone, E. S. Kasischke, A. M. Melvin, A. Bennett, M. C. Mack, T. S. Rupp, A. E.G. Schuur, M. R. Turetsky, and F. Yuan. Modeling the effects of fire severity and climate warming on active layer thickness and soil carbon storage of black spruce forests across the landscape in interior Alaska. Environmental Research Letters, 2013. doi:10.1088/1748-9326/8/4/045016.">Genet <em>et al.</em>, 2013</a>]</span>). The structure of <cite>DVMDOSTEM</cite> is represented
+visually in <a class="reference internal" href="#modeloverview"><span class="std std-numref">Fig. 1.1</span></a> .</p>
+<figure class="align-default" id="modeloverview">
+<img alt="Visual overview of DVMDOSTEM." src="_images/dvmdostem-overview-export_2024-08-19.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.1 </span><span class="caption-text">Overview of <cite>DVMDOSTEM</cite> soil and vegetation structure. On the left is the
+soil structure showing the layers and different properties that are tracked
+(purple bubble: carbon (C), nitrogen (N), temperature (T), volumetric water
+content (VWC), ice). Each of the layers with properties described above is
+also categorized as organic (fibric or humic) or mineral. Additionally, the
+model simulates snow layers and the removal of soil organic layers due to
+fire. On the right is the vegetation structure showing plant functional
+types (PFTs) within a community type (CMT) and the associated pools and
+fluxes of C and N. Each PFT is split into compartments (leaf, stem and root)
+which track their own C and N content and associated fluxes. The fluxes are
+represented with red text while the pools are black. In addition, there is
+competition among the PFTs for light, water, and available N, shown with the
+purple arrow in the top center.</span><a class="headerlink" href="#modeloverview" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<section id="structure">
+<h2><span class="section-number">1.1. </span>Structure<a class="headerlink" href="#structure" title="Permalink to this heading"></a></h2>
+<p><cite>DVMDOSTEM</cite> is multi-dimensional. It operates across spatial and temporal
+dimensions, soil layers, and plant functional types.</p>
+<figure class="align-default" id="dvmdostem-pixel-overview">
+<img alt="Visual overview of DVMDOSTEM pixel" src="_images/dvmdostem-general-pixel_export_2024-15-11.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.2 </span><span class="caption-text">DVMDOSTEM is a spatially explicit. The base unit of computation is a pixel.
+There pixels are laid out in a grid. Each pixel is run based on the status
+of a run mask, which is one of the required input files. Each pixel is
+parameterized for both soil and vegetation properties. Together the
+parameterizaton values define a Community Type (CMT). Each pixel is modeled
+using Plant Functional Types (PFTs) and a layer stack for soil and snow.</span><a class="headerlink" href="#dvmdostem-pixel-overview" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<section id="spatial">
+<h3><span class="section-number">1.1.1. </span>Spatial<a class="headerlink" href="#spatial" title="Permalink to this heading"></a></h3>
+<p><cite>DVMDOSTEM</cite> can be applied at the site level or across large regions. Spatially,
+<cite>DVMDOSTEM</cite> breaks up the landscape into grid cells, each of which is
+characterized by a set of input forcing and parameterization values. Gridded
+parameterization values describe soil and vegetation characteristics associated
+with each Community Type (CMT). <cite>DVMDOSTEM</cite> does not include the lateral
+transfer of information between grid cells. The CMT classification for each grid
+cell is static across the time dimension of a model simulation. These two
+factors limit the ability of the model to represent climate-driven biome shifts
+or succession trajectories from disturbances such as wildfire
+<span id="id13">[<a class="reference internal" href="references.html#id21" title="Jill F. Johnstone, Teresa N. Hollingsworth, F. Stuart Chapin, and Michelle C. Mack. Changes in fire regime break the legacy lock on successional trajectories in Alaskan boreal forest. Global Change Biology, 2010. doi:10.1111/j.1365-2486.2009.02051.x.">Johnstone <em>et al.</em>, 2010</a>]</span>. Design discussions are in progress for adding
+these capabilities to <cite>DVMDOSTEM</cite>.</p>
+<p><cite>DVMDOSTEM</cite> itself is agnostic to the spatial resolution - the resolution is
+controlled by the input files provided. Recent work has been done with 1km
+spatial resolution.</p>
+</section>
+<section id="temporal">
+<h3><span class="section-number">1.1.2. </span>Temporal<a class="headerlink" href="#temporal" title="Permalink to this heading"></a></h3>
+<p><cite>DVMDOSTEM</cite> is a temporal model: a run consists of executing the ecologic
+processes through consecutive time-steps. Much of the modeling is occurring at
+a monthly time step, although some process execute at a daily resolution and
+some processes are yearly.</p>
+<p>To initialize historical or future simulations, <cite>DVMDOSTEM</cite> needs to compute a
+quasi steady-state (QSS) solution. This solution is forced by using averaged
+historical atmospheric and ecosystem properties (e.g. soil texture) to drive the
+model. QSS of physical processes (e.g. soil temperature and water content) are
+usually achieved in less than 100 years, while QSS of biogeochemical processes
+(e.g. soil and vegetation <span class="math notranslate nohighlight">\(C\)</span> and <span class="math notranslate nohighlight">\(N\)</span> stocks) are achieved in 1,000
+to &gt;10,000 years. However, to decrease overall run-times, <cite>DVMDOSTEM</cite> uses two
+QSS stages: “Pre-run” and “Equilibrium”. The list of all <cite>DVMDOSTEM</cite> run stages
+is as follows:</p>
+<ul class="simple">
+<li><p>Pre-run (pr): QSS computation for the physical state variables.</p></li>
+<li><p>Equilibrium (eq): QSS computation for the biogeochemical state variables.</p></li>
+<li><p>Spinup (sp): introduction of pre-industrial climate variability and fire
+regime.</p></li>
+<li><p>Transient (tr): historical simulation.</p></li>
+<li><p>Scenario (sc): future simulation.</p></li>
+</ul>
+<p>Model simulation requires advancing the model consecutively through all of the
+run stages as needed (<code class="docutils literal notranslate"><span class="pre">pr</span> <span class="pre">-&gt;</span> <span class="pre">eq</span> <span class="pre">-&gt;</span> <span class="pre">sp</span> <span class="pre">-&gt;</span> <span class="pre">tr</span> <span class="pre">-&gt;</span></code>). It is possible to work with
+any subset of the stages using the <code class="docutils literal notranslate"><span class="pre">restart_from</span></code> setting in the config file.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Automatic equilibrium (QSS) detection.</p>
+<p><cite>DVMDOSTEM</cite> does not have an internal test for whether or not equilibrium
+(quasi steady state; QSS) has been reached. In other words, if you specify
+<code class="docutils literal notranslate"><span class="pre">--max-eq=20000</span></code>, the model will run for 20,000 years no matter what
+internal state it reached. It appears that some of the variable and constant
+names and the command line flag <code class="docutils literal notranslate"><span class="pre">--max-eq</span></code> are vestigial remains of an
+attempt at “automatic equilibrium detection”.</p>
+</div>
+<details class="summary-pre-run-pr">
+<summary>pre-run (pr)</summary><p>The pre-run is an equilibrium run for the physical variables of the model.
+It is typically 100 years, uses constant climate (typically monthly average
+computed from the [1901-1930] period).</p>
+</details><details class="summary-equilibrium-eq">
+<summary>equilibrium (eq)</summary><p>In the equilibrium stage, the climate is fixed. That is, the climate does
+not vary from year to year. There will be intra-annual variability to
+represent the seasons, but from year to year the calculations will be
+carried out using the same annual cycles. Equilibrium run stage is used in
+the calibration mode, and is typically the first stage run for any complete
+simulation. During the eq stage, the annual climate inputs used are actually
+calculated as the mean of the first 30 years of the historic climate dataset
+(specified in the config file), so the mean of the values from 1901-1930.</p>
+</details><details class="summary-spinup-sp">
+<summary>spinup (sp)</summary><p>In the spinup stage, the climate is not fixed: the driving climate is used
+from the first 30 years of the historic climate dataset. Should the spstage
+be set to run longer than 30 years, the 30 year climate period is re-used.
+In the sp stage the fire date is fixed, occuring at an interval equal to the
+Fire Recurrence Interval (FRI).</p>
+</details><details class="summary-transient-tr">
+<summary>transient (tr)</summary><p>In the transient stage, the climate varies from year to year. The tr stage
+is used to run the model over the period of historical record. The input
+climate data for the tr stage should be the historic climate. This is
+typically the climate data for the 20th century, so roughly 1901-2009.</p>
+</details><details class="summary-scenario-sc">
+<summary>scenario (sc)</summary><p>In the scenario stage, the climate also varies from year to year, but rather
+than observed variability, a predicted climate scenario is used.</p>
+</details></section>
+<section id="community-types-cmts">
+<h3><span class="section-number">1.1.3. </span>Community Types (CMTs)<a class="headerlink" href="#community-types-cmts" title="Permalink to this heading"></a></h3>
+<p>Each <cite>DVMDOSTEM</cite> grid cell can be assigned one “community type” (CMT). A
+community type is essentially a parameterization that specifies many properties
+for vegetation, and soil.</p>
+</section>
+<section id="vegetation-types-pfts">
+<h3><span class="section-number">1.1.4. </span>Vegetation Types (PFTs)<a class="headerlink" href="#vegetation-types-pfts" title="Permalink to this heading"></a></h3>
+<p>Each vegetation CMT (e.g. “wet-sedge tundra”, “white spruce forest”, etc.), is
+modeled with up to ten PFTs (e.g., “deciduous shrubs”, “sedges”, “mosses”), each
+of which may have up to three compartments: leaf, stem, and root. Vegetation
+<span class="math notranslate nohighlight">\(C\)</span> and <span class="math notranslate nohighlight">\(N\)</span> fluxes are calculated at each time step based on
+environmental factors and soil properties. Assimilation of atmospheric
+<span class="math notranslate nohighlight">\(CO_2\)</span> by the vegetation is estimated by computing gross primary
+productivity (GPP) for each PFT. GPP is a function of foliage development
+(seasonal and successional patterns), air and soil temperature, water and
+nutrient availability, photosynthetically active radiation, and maximum
+assimilation rate (a calibrated parameter) (<span id="id14">[<a class="reference internal" href="references.html#id27" title="A. D. McGuire, J. M. Melillo, L. A. Joyce, D. W. Kicklighter, A. L. Grace, B. Moore, and C. J. Vorosmarty. Interactions between carbon and nitrogen dynamics in estimating net primary productivity for potential vegetation in North America. Global Biogeochemical Cycles, 6:101–124, 1992. doi:10.1029/92GB00219.">McGuire <em>et al.</em>, 1992</a>]</span>;
+<span id="id15">[<a class="reference internal" href="references.html#id10" title="E. S. Euskirchen, A. D. Mcguire, F. S. Chapin, S. Yi, and C. C. Thompson. Changes in vegetation in northern Alaska under scenarios of climate change, 2003-2100: implications for climate feedbacks. Ecological Applications, 19:1022–1043, 7 2009. doi:10.1890/08-0806.1.">Euskirchen <em>et al.</em>, 2009</a>]</span>). Changes in vegetation <span class="math notranslate nohighlight">\(C\)</span> stocks are
+calculated using GPP, autotrophic respiration (Ra), and litter-fall (transfer
+from vegetation to soil). Vegetation <span class="math notranslate nohighlight">\(N\)</span> stocks are calculated using plant
+<span class="math notranslate nohighlight">\(N\)</span> uptake and litter-fall. Vegetation <span class="math notranslate nohighlight">\(C\)</span> and <span class="math notranslate nohighlight">\(N\)</span> stocks may
+also be modified as a result of wildfire burn.</p>
+<!-- From Tobey Carman's google drawing "dvmdostem-general-idea-pft"-->
+<img src="https://docs.google.com/drawings/d/14vNsPCuorCy3PuE6ucgAmerAks42SxZCtWr4vV5p4Pg/pub?w=960&amp;h=720"></section>
+<section id="soil-and-snow-layers">
+<h3><span class="section-number">1.1.5. </span>Soil and Snow (Layers)<a class="headerlink" href="#soil-and-snow-layers" title="Permalink to this heading"></a></h3>
+<p>The soil column is structured as a sequence of layers organized by soil horizons
+(i.e. fibric, humic, mineral, and parent material). The number and physical
+properties of layers may change throughout the simulation based on vegetation,
+thermal, hydrologic, and seasonal properties that are calculated at each time
+step (<span id="id16">[<a class="reference internal" href="references.html#id42" title="Q. Zhuang, A. D. McGuire, K. P. O'Neill, J. W. Harden, V. E. Romanovsky, and J. Yarie. Modeling soil thermal and carbon dynamics of a fire chronosequence in interior Alaska. Journal of Geophysical Research: Atmospheres, 1 2003. doi:10.1029/2001JD001244.">Zhuang <em>et al.</em>, 2003</a>]</span>; <span id="id17">[<a class="reference internal" href="references.html#id11" title="Eugénie S. Euskirchen, Tobey B. Carman, and A. David Mcguire. Changes in the structure and function of northern Alaskan ecosystems when considering variable leaf-out times across groupings of species in a dynamic vegetation model. Global Change Biology, 20:963–978, 3 2014. doi:10.1111/GCB.12392.">Euskirchen <em>et al.</em>, 2014</a>]</span>;
+<span id="id18">[<a class="reference internal" href="references.html#id38" title="Shuhua Yi, A. David McGuire, Jennifer Harden, Eric Kasischke, Kristen Manies, Larry Hinzman, Anna Liljedahl, Jim Randerson, Heping Liu, Vladimir Romanovsky, Sergei Marchenko, and Yongwon Kim. Interactions between soil thermal and hydrological dynamics in the response of Alaska ecosystems to fire disturbance. Journal of Geophysical Research: Biogeosciences, 6 2009. doi:10.1029/2008JG000841.">Yi <em>et al.</em>, 2009</a>]</span>; <span id="id19">[<a class="reference internal" href="references.html#id28" title="A. David McGuire, Hélène Genet, Zhou Lyu, Neal Pastick, Sarah Stackpoole, Richard Birdsey, David D'Amore, Yujie He, T. Scott Rupp, Robert Striegl, Bruce K. Wylie, Xiaoping Zhou, Qianlai Zhuang, and Zhiliang Zhu. Assessing historical and projected carbon balance of Alaska: a synthesis of results and policy/management implications. Ecological Applications, 28:1396–1412, 9 2018. doi:10.1002/EAP.1768.">McGuire <em>et al.</em>, 2018</a>]</span>). The model uses
+the two-directional Stefan algorithm to predict freezing/thawing fronts and the
+Richards equation to predict soil moisture dynamics in the unfrozen layers
+(<span id="id20">[<a class="reference internal" href="references.html#id38" title="Shuhua Yi, A. David McGuire, Jennifer Harden, Eric Kasischke, Kristen Manies, Larry Hinzman, Anna Liljedahl, Jim Randerson, Heping Liu, Vladimir Romanovsky, Sergei Marchenko, and Yongwon Kim. Interactions between soil thermal and hydrological dynamics in the response of Alaska ecosystems to fire disturbance. Journal of Geophysical Research: Biogeosciences, 6 2009. doi:10.1029/2008JG000841.">Yi <em>et al.</em>, 2009</a>]</span>; <span id="id21">[<a class="reference internal" href="references.html#id39" title="Shuhua Yi, A. David McGuire, Eric Kasischke, Jennifer Harden, Kristen Manies, Michelle MacK, and Merritt Turetsky. A dynamic organic soil biogeochemical model for simulating the effects of wildfire on soil environmental conditions and carbon dynamics of black spruce forests. Journal of Geophysical Research: Biogeosciences, 12 2010. doi:10.1029/2010JG001302.">Yi <em>et al.</em>, 2010</a>]</span>;
+<span id="id22">[<a class="reference internal" href="references.html#id42" title="Q. Zhuang, A. D. McGuire, K. P. O'Neill, J. W. Harden, V. E. Romanovsky, and J. Yarie. Modeling soil thermal and carbon dynamics of a fire chronosequence in interior Alaska. Journal of Geophysical Research: Atmospheres, 1 2003. doi:10.1029/2001JD001244.">Zhuang <em>et al.</em>, 2003</a>]</span>). Snow is also represented with a dynamic stack of
+layers. The physical properties of the snowpack (density, thickness, and
+temperature) are calculated from snowfall, sublimation and snowmelt. Snow cover
+influences soil-thermal and hydrological seasonal dynamics. Changes in soil
+<span class="math notranslate nohighlight">\(C\)</span> stocks are a result of litter-fall from the vegetation and
+decomposition of soil <span class="math notranslate nohighlight">\(C\)</span> stocks by microbes (heterotrophic respiration or
+Rh). Changes in soil organic and available <span class="math notranslate nohighlight">\(N\)</span> stocks are a result of
+litter-fall, net mineralization of organic <span class="math notranslate nohighlight">\(N\)</span> , and plant <span class="math notranslate nohighlight">\(N\)</span>
+uptake. Soil organic layers and soil <span class="math notranslate nohighlight">\(C\)</span> and <span class="math notranslate nohighlight">\(N\)</span> stocks may also be
+modified due to wildfire.</p>
+<!-- From Tobey Carman's google drawing "dvmdostem-general-idea-soil"-->
+<img src="https://docs.google.com/drawings/d/1cGr4b90CHsh98TxpB5_ymMaft1wJ62t1gsWGdBVy6QM/pub?w=820&amp;h=884">
+
+<!-- From Tobey Carman's google drawing "dvmdostem-soil-detail" -->
+<img src="https://docs.google.com/drawings/d/1TPZNC_DazpOpkxSKkTJ3oMQlLvzBjUaY6DmBW9LR9cY/pub?w=1005&amp;h=746"></section>
+</section>
+<section id="inputs-outputs-io">
+<h2><span class="section-number">1.2. </span>Inputs/Outputs (IO)<a class="headerlink" href="#inputs-outputs-io" title="Permalink to this heading"></a></h2>
+<p>NetCDF files <span id="id23">[<a class="reference internal" href="references.html#id33" title="Russ Rew and Glenn Davis. Netcdf: an interface for scientific data access. IEEE Computer Graphics and Applications, 1990. doi:10.1109/38.56302.">Rew and Davis, 1990</a>]</span> are used as model inputs and outputs,
+conforming to the CF Conventions v1.11 <span id="id24">[<a class="reference internal" href="references.html#id8" title="B. Eaton, J. Gregory, B. Drach, K. Taylor, S. Hankin, J. Caron, R. Signell, P. Bentley, G. Rappa, H. Höck, A. Pamment, and M. Juckes. Netcdf climate and forecast (CF) metadata conventions. 2011. URL: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html.">Eaton <em>et al.</em>, 2011</a>]</span> where possible.</p>
+<section id="inputs">
+<h3><span class="section-number">1.2.1. </span>Inputs<a class="headerlink" href="#inputs" title="Permalink to this heading"></a></h3>
+<p>The input variables used to drive <cite>DVMDOSTEM</cite> include: drainage classification
+(upland or lowland), CMT classification, topography (slope, aspect, elevation),
+soil texture (percent sand, silt, and clay), climate (air temperature,
+precipitation, vapor pressure, incoming shortwave radiation), atmospheric
+<span class="math notranslate nohighlight">\(CO_2\)</span> concentration, and fire occurrence (date and severity). All input
+datasets are spatially explicit, except the time series of atmospheric
+<span class="math notranslate nohighlight">\(CO_2\)</span>.</p>
+<p>Generally TEM requires several types of inputs:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Spatially explicit - varies over spatial dimensions.</dt><dd><p>Examples are the topography variables, slope, aspect and elevation, which
+change for geographic location, but are fixed through time.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Temporally explicit - varies over time dimension.</dt><dd><p>An example (and in fact the only such input for TEM) is atmospheric CO2
+concentration, which is roughly the same across the globe, but varies
+over time.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Temporally and spatially explicit - varies over time and spatial dimensions.</dt><dd><p>Examples are climate variables like air temperature and precipitation.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<!-- From Shared Drives/DVM-DOS-TEM Documentation/drawings/input -->
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRErkgxPAPvzMTDOM-sOOQ3fPjmU4itFQvmklp1Q3-qcdFUnrYkl1B3pqSAtMT2Ze57yKq_IYXy9hTN/pub?w=960&amp;h=720"><p>The <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> code is neither particularly smart nor picky about the input
+files. There is minimal built-in error or validity checking and the program will
+happily run with garbage input data or fail to run because of an invalid
+attribute or missing input data value. It is up to the user to properly prepare
+and validate their input data. There is a <a class="reference internal" href="running_dvmdostem.html#from-era5"><span class="std std-ref">helper
+program</span></a> specifically for generating inputs from
+data provided by <a class="reference external" href="http://snap.uaf.edu">SNAP</a>. This data was prepared as part
+of the <a class="reference external" href="https://akcasc.org/project/iem-project/">Alaska IEM</a> project (more
+info <a class="reference external" href="https://uaf-snap.org/project/iem-an-integrated-ecosystem-model-for-alaska-and-northwest-canada/">here</a>).
+It remains an open project to generate input data from another source, e.g.
+<a class="reference external" href="https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5">ERA5</a>
+or a different soil database, etc.</p>
+<p>Here some things that are generally <strong>assumed</strong> (program will likely run; results will
+likely be invalid) or <strong>expected</strong> (program unlikely to run if condition not met) of
+dvmdostem input files:</p>
+<ul class="simple">
+<li><p>The model <strong>assumes</strong> the dimension order to be (time, Y, X), as per CF Conventions.</p></li>
+<li><p>The time axes of the files are <strong>assumed</strong> to align exactly.</p></li>
+<li><p>Input file spatial extents are <strong>assumed</strong> to align exactly.</p></li>
+<li><p>The model <strong>expects</strong> inputs in NetCDF format.</p></li>
+<li><p>The variables names are <strong>expected</strong> to exactly match the names as shown in the
+table below.</p></li>
+</ul>
+<p>While there is full support for geo-referenced files, this is not a requirement.
+Internally, the model requires the latitude for only a single calculation.
+The geo-referencing information is simply passed along to the output files. It
+is not used internally and is primarily for provenance and to enable pre and post
+processing steps. In the event that the file(s) are projected and or geo-referenced,
+they should contain extra variables and attributes for projection coordinate data,
+unprojected coordinate data, and grid mapping strings.</p>
+<p>The complete list of required TEM input variables is shown below.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>file</p></td>
+<td><p>variable name</p></td>
+<td><p>dimensions</p></td>
+<td><p>units</p></td>
+</tr>
+<tr class="row-even"><td><p>run-mask.nc</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>run</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>drainage.nc</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>drainage_class</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>vegetation.nc</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>veg_class</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>topo.nc</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>slope</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>aspect</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>elevation</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>soil-texture.nc</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>pct_sand</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>pct_silt</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>pct_clay</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>co2.nc</p>
+<p>projected-co2.nc</p>
+</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>co2</p></td>
+<td><p>year</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>historic-climate.n
+c</p>
+<p>projected-climate.
+nc</p>
+</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>tair</p></td>
+<td><p>time Y X</p></td>
+<td><p>celcius</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>precip</p></td>
+<td><p>time Y X</p></td>
+<td><p>mm month-1</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>nirr</p></td>
+<td><p>time Y X</p></td>
+<td><p>W m-2</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>vapor_press</p></td>
+<td><p>time Y X</p></td>
+<td><p>hPa</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>time</p></td>
+<td><p>time</p></td>
+<td><p>days since
+YYYY-MM-DD
+HH:MM:SS</p></td>
+</tr>
+<tr class="row-even"><td><p>fri-fire.nc</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>fri</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>fri_severity</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>fri_jday_of_bur
+n</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>fri_area_of_bur
+n</p></td>
+<td><p>Y X</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>historic-explicit-
+fire.nc</p>
+<p>projected-explicit
+-fire.nc</p>
+</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>exp_burn_mask</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>exp_jday_of_bur
+n</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>exp_fire_severit
+y</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>exp_area_of_bur
+n</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>time</p></td>
+<td><p>time</p></td>
+<td><p>days since
+YYYY-MM-DD
+HH:MM:SS</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Example code to generate the above table.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="p">;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">netCDF4</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nc</span>
+<span class="n">indir_path</span> <span class="o">=</span> <span class="s2">&quot;demo-data/cru-ts40_ar5_rcp85_ncar-ccsm4_toolik_field_station_10x10&quot;</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s1">&#39;.nc&#39;</span> <span class="ow">in</span> <span class="n">x</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">indir_path</span><span class="p">)):</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">nc</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">indir_path</span><span class="p">,</span> <span class="n">f</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">vname</span><span class="p">,</span> <span class="n">info</span>  <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="s1">&#39;units&#39;</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">ncattrs</span><span class="p">():</span>
+            <span class="n">us</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">units</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">us</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  </span><span class="si">{:25s}</span><span class="s2">,</span><span class="si">{:15s}</span><span class="s2">,</span><span class="si">{:25s}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span> <span class="n">vname</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">dimensions</span><span class="p">),</span><span class="n">us</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="outputs">
+<h3><span class="section-number">1.2.2. </span>Outputs<a class="headerlink" href="#outputs" title="Permalink to this heading"></a></h3>
+<p>There are approximately 110 different variables available for output from
+<cite>DVMDOSTEM</cite>. One file will be produced per requested output variable. Users can
+specify the temporal and structural resolutions at which model outputs are
+produced. This functionality allows users to consider their computational
+resources and information needs when setting up a model run.</p>
+<p>The outputs that are available for DVM-DOS-TEM are listed in the
+<code class="docutils literal notranslate"><span class="pre">config/output_spec.csv</span></code> file that is shipped with the repo. The following
+table is built from that csv file:</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Wide table, scroll right to see all columns!</p>
+</div>
+<table class="docutils align-default" id="id27">
+<caption><span class="caption-number">Table 1.1 </span><span class="caption-text">output_spec.csv</span><a class="headerlink" href="#id27" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Units</p></th>
+<th class="head"><p>Yearly</p></th>
+<th class="head"><p>Monthly</p></th>
+<th class="head"><p>Daily</p></th>
+<th class="head"><p>PFT</p></th>
+<th class="head"><p>Compartments</p></th>
+<th class="head"><p>Layers</p></th>
+<th class="head"><p>Data Type</p></th>
+<th class="head"><p>Placeholder</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ALD</p></td>
+<td><p>Soil active layer depth</p></td>
+<td><p>m</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>AVLN</p></td>
+<td><p>Soil available nitrogen</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>BURNAIR2SOILN</p></td>
+<td><p>Nitrogen deposit from fire emission</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>BURNSOIL2AIRC</p></td>
+<td><p>Burned soil carbon emissions</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>BURNSOIL2AIRN</p></td>
+<td><p>Burned soil nitrogen emissions</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>BURNTHICK</p></td>
+<td><p>Soil depth of burn</p></td>
+<td><p>m</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>BURNVEG2AIRC</p></td>
+<td><p>Burned vegetation carbon emissions</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>BURNVEG2AIRN</p></td>
+<td><p>Burned vegetation nitrogen emissions</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>BURNVEG2DEADC</p></td>
+<td><p>Burned vegetation carbon to standing dead</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>BURNVEG2DEADN</p></td>
+<td><p>Burned vegetation nitrogen to standing dead</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>BURNVEG2SOILABVC</p></td>
+<td><p>Burned aboveground vegetation carbon flux into the soil surface</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>BURNVEG2SOILABVN</p></td>
+<td><p>Burned aboveground vegetation nitrogen flux into the soil surface</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>BURNVEG2SOILBLWC</p></td>
+<td><p>Burned below-ground (root) vegetation carbon flux into the soil column</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>BURNVEG2SOILBLWN</p></td>
+<td><p>Burned below-ground (root) vegetation nitrogen flux into the soil column</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>CMTNUM</p></td>
+<td><p>Community Type Number</p></td>
+<td><p>m</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DEADC</p></td>
+<td><p>Standing dead carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DEADN</p></td>
+<td><p>Standing dead nitrogen</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DEEPC</p></td>
+<td><p>Amorphous (humic) horizon carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DEEPDZ</p></td>
+<td><p>Amorphous (humic) horizon thickness</p></td>
+<td><p>m</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DRIVINGNIRR</p></td>
+<td><p>[FOR DEBUGGING]Near-infrared radiation driving input</p></td>
+<td><p>W/m2</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>float</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DRIVINGRAINFALL</p></td>
+<td><p>[FOR DEBUGGING]Rain driving input after precipitation partitioning</p></td>
+<td><p>mm</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>float</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DRIVINGSNOWFALL</p></td>
+<td><p>[FOR DEBUGGING]Snow driving input after precipitation partitioning</p></td>
+<td><p>mm</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>float</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DRIVINGTAIR</p></td>
+<td><p>[FOR DEBUGGING]Air temperature driving input</p></td>
+<td><p>degree_C</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>float</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DRIVINGVAPO</p></td>
+<td><p>[FOR DEBUGGING]Vapor pressure driving input</p></td>
+<td><p>hPa</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>float</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DWDC</p></td>
+<td><p>Dead woody debris carbon</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DWDN</p></td>
+<td><p>Dead woody debris nitrogen</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>EET</p></td>
+<td><p>Estimated evapotranspiration</p></td>
+<td><p>mm/m2/time</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>FRONTSDEPTH</p></td>
+<td><p>Freezing and thawing front depths</p></td>
+<td><p>mm</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>FRONTSTYPE</p></td>
+<td><p>1:freezing -1:thawing</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>GPP</p></td>
+<td><p>Gross primary productivity (positive value)</p></td>
+<td><p>g/m2/time</p></td>
+<td><p>y</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>GROWEND</p></td>
+<td><p>Growing season end day</p></td>
+<td><p>DOY</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>GROWSTART</p></td>
+<td><p>Growing season start day</p></td>
+<td><p>DOY</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>HKDEEP</p></td>
+<td><p>Hydraulic conductivity in amorphous (humic) horizon</p></td>
+<td><p>mm/day</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>HKLAYER</p></td>
+<td><p>Hydraulic conductivity by layer</p></td>
+<td><p>mm/day</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>HKMINEA</p></td>
+<td><p>Hydraulic conductivity for mineral zone A</p></td>
+<td><p>mm/day</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>HKMINEB</p></td>
+<td><p>Hydraulic conductivity for mineral zone B</p></td>
+<td><p>mm/day</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>HKMINEC</p></td>
+<td><p>Hydraulic conductivity for mineral zone C</p></td>
+<td><p>mm/day</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>HKSHLW</p></td>
+<td><p>Hydraulic conductivity in fibric horizon</p></td>
+<td><p>mm/day</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>INGPP</p></td>
+<td><p>Gross primary productivity without nitrogen limitation</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>INNPP</p></td>
+<td><p>Net primary productivity without nitrogen limitation</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>INNUPTAKE</p></td>
+<td><p>Nitrogen uptake without limitation</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>IWCLAYER</p></td>
+<td><p>Ice water content by layer</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>LAI</p></td>
+<td><p>Leaf area index</p></td>
+<td><p>m2/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>LAYERDEPTH</p></td>
+<td><p>Depth from soil surface to top of layer</p></td>
+<td><p>m</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>LAYERDZ</p></td>
+<td><p>Soil layer thickness</p></td>
+<td><p>m</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>LAYERTYPE</p></td>
+<td><p>0:moss 1:shlw 2:deep 3:mineral</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>LFNVC</p></td>
+<td><p>Carbon litterfall from non-vascular plant functional types</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>LFNVN</p></td>
+<td><p>Nitrogen litterfall from non-vascular plant functional types</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>LFVC</p></td>
+<td><p>Carbon litterfall from vascular plant functional types</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>LFVN</p></td>
+<td><p>Nitrogen litterfall from vascular plant functional types</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>LWCLAYER</p></td>
+<td><p>Liquid water content by layer</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>MINEC</p></td>
+<td><p>Mineral horizon carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>MOSSDZ</p></td>
+<td><p>Moss thickness</p></td>
+<td><p>m</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>NDRAIN</p></td>
+<td><p>[UNIMPLEMENTED]Available nitrogen loss from drainage</p></td>
+<td><p>g/m2/time</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>NETNMIN</p></td>
+<td><p>Net soil nitrogen mineralization</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>NIMMOB</p></td>
+<td><p>Soil nitrogen immobilization</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>NINPUT</p></td>
+<td><p>Soil nitrogen inputs</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>NLOST</p></td>
+<td><p>Soil nitrogen losses</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>NPP</p></td>
+<td><p>Net primary productivity</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>NRESORPTION</p></td>
+<td><p>Nitrogen resorption</p></td>
+<td><p>??</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>NUPTAKELAB</p></td>
+<td><p>Labile nitrogen uptake by vegetation</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>NUPTAKEST</p></td>
+<td><p>Structural nitrogen uptake by vegetation</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>ORGN</p></td>
+<td><p>Soil organic nitrogen</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>PERCOLATION</p></td>
+<td><p>Water percolation by layer</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>PERMAFROST</p></td>
+<td><p>Soil continuously frozen for two or more years 1:true 0:false</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>PET</p></td>
+<td><p>Potential evapotranspiration</p></td>
+<td><p>mm/m2/time</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>QDRAINAGE</p></td>
+<td><p>Total drainage</p></td>
+<td><p>mm/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>QDRAINLAYER</p></td>
+<td><p>Drainage per soil layer</p></td>
+<td><p>mm/time</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>QINFILTRATION</p></td>
+<td><p>Infiltration into the soil column</p></td>
+<td><p>mm/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>QRUNOFF</p></td>
+<td><p>Runoff loss from overland flow</p></td>
+<td><p>mm/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RAINFALL</p></td>
+<td><p>Total rainfall</p></td>
+<td><p>mm</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RECO</p></td>
+<td><p>Summed ecosystem respiration</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RG</p></td>
+<td><p>Growth respiration</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RHDWD</p></td>
+<td><p>Dead woody debris heterotrophic respiration</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RHSOM</p></td>
+<td><p>Heterotrophic respiration</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>RM</p></td>
+<td><p>Maintenance respiration</p></td>
+<td><p>g/m2/time</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>ROLB</p></td>
+<td><p>[CAUTION]Relative organic horizon burned ratio C</p></td>
+<td><p>g/g</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>ROOTWATERUPTAKE</p></td>
+<td><p>Water uptake by roots per layer</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SHLWC</p></td>
+<td><p>Fibric horizon carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SHLWDZ</p></td>
+<td><p>Fibric horizon thickness</p></td>
+<td><p>m</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SNOWEND</p></td>
+<td><p>Day of year of last snow fall</p></td>
+<td><p>DOY</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SNOWFALL</p></td>
+<td><p>Total snowfall</p></td>
+<td><p>mm</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SNOWLAYERDZ</p></td>
+<td><p>Snow pack thickness by layer</p></td>
+<td><p>m</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SNOWLAYERTEMP</p></td>
+<td><p>Snow temperature by layer</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SNOWSTART</p></td>
+<td><p>Day of year of first snow fall</p></td>
+<td><p>DOY</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SNOWTHICK</p></td>
+<td><p>Snow pack thickness</p></td>
+<td><p>m</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SOC</p></td>
+<td><p>Total soil organic carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SOC0TO30CM</p></td>
+<td><p>Soil organic carbon between 0cm and 30cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SOC0TO100CM</p></td>
+<td><p>Soil organic carbon between 0cm and 100cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SOC0TO200CM</p></td>
+<td><p>Soil organic carbon between 0cm and 200cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SOC0TO300CM</p></td>
+<td><p>Soil organic carbon between 0cm and 300cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SOCFROZEN</p></td>
+<td><p>Frozen soil organic carbon (if yearly Dec. only)</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SOCUNFROZEN</p></td>
+<td><p>Unfrozen soil organic carbon (if yearly Dec. only)</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SOMA</p></td>
+<td><p>Active soil organic carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SOMCR</p></td>
+<td><p>Chemically resistant soil organic carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SOMPR</p></td>
+<td><p>Physically resistant soil organic carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>SOMRAWC</p></td>
+<td><p>Raw soil organic carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SWE</p></td>
+<td><p>Snow water equivalent</p></td>
+<td><p>kg/m2</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TCDEEP</p></td>
+<td><p>Thermal conductivity of amorphous (humic) horizon</p></td>
+<td><p>W/m/K</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TCLAYER</p></td>
+<td><p>Thermal conductivity by layer</p></td>
+<td><p>W/m/K</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TCMINEA</p></td>
+<td><p>Thermal conductivity of mineral zone A</p></td>
+<td><p>W/m/K</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TCMINEB</p></td>
+<td><p>Thermal conductivity of mineral zone B</p></td>
+<td><p>W/m/K</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TCMINEC</p></td>
+<td><p>Thermal conductivity of mineral zone C</p></td>
+<td><p>W/m/K</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TCSHLW</p></td>
+<td><p>Thermal conductivity of the fibric horizon</p></td>
+<td><p>W/m/K</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TDEEP</p></td>
+<td><p>Temperature in amorphous (humic) horizon</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TLAYER</p></td>
+<td><p>Temperature by layer</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TMINEA</p></td>
+<td><p>Temperature of mineral zone A</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TMINEB</p></td>
+<td><p>Temperature of mineral zone B</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TMINEC</p></td>
+<td><p>Temperature of mineral zone C</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TRANSPIRATION</p></td>
+<td><p>Transpiration</p></td>
+<td><p>mm/day</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TSHLW</p></td>
+<td><p>Temperature in the fibric horizon</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TSOIL30CM</p></td>
+<td><p>Soil temperature at 30cm</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TSOIL100CM</p></td>
+<td><p>Soil temperature at 100cm</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>TSOIL200CM</p></td>
+<td><p>Soil temperature at 200cm</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>TSOIL300CM</p></td>
+<td><p>Soil temperature at 300cm</p></td>
+<td><p>degree_C</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>VEGC</p></td>
+<td><p>Total vegetation biomass carbon</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>VEGNTOT</p></td>
+<td><p>Total vegetation biomass nitrogen (structural and labile)</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>VEGNLAB</p></td>
+<td><p>Vegetation biomass labile nitrogen</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>VEGNSTR</p></td>
+<td><p>Vegetation biomass structural nitrogen</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>VWC30CM</p></td>
+<td><p>Volumetric water (ice and liquid) at 30cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>VWC100CM</p></td>
+<td><p>Volumetric water (ice and liquid) at 100cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>VWC200CM</p></td>
+<td><p>Volumetric water (ice and liquid) at 200cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>VWC300CM</p></td>
+<td><p>Volumetric water (ice and liquid) at 300cm</p></td>
+<td><p>g/m2</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>VWCDEEP</p></td>
+<td><p>Volumetric water (ice and liquid) content in amorphous (humic) horizon</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>VWCLAYER</p></td>
+<td><p>Volumetric water (ice and liquid) content by layer</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>forced</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>VWCMINEA</p></td>
+<td><p>Volumetric water (ice and liquid) content in mineral zone A</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>VWCMINEB</p></td>
+<td><p>Volumetric water (ice and liquid) content in mineral zone B</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>VWCMINEC</p></td>
+<td><p>Volumetric water (ice and liquid) content in mineral zone C</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>VWCSHLW</p></td>
+<td><p>Volumetric water (ice and liquid) content in fibric horizon</p></td>
+<td><p>m3/m3</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>WATERTAB</p></td>
+<td><p>Water table depth below surface</p></td>
+<td><p>m</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>double</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>YSD</p></td>
+<td><p>Years since last disturbance</p></td>
+<td><p>Years</p></td>
+<td></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>invalid</p></td>
+<td><p>int</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="parameterization">
+<h2><span class="section-number">1.3. </span>Parameterization<a class="headerlink" href="#parameterization" title="Permalink to this heading"></a></h2>
+<p><cite>DVMDOSTEM</cite> parameterization sets are developed for each CMT. Each CMT is
+defined by more than 200 parameters. Parameter values are estimated directly
+from field, lab or remote sensing observations, literature review or
+site-specific calibration. Calibration is required when (1) parameter values
+cannot be determined directly from available data or published information, and
+(2) model sensitivity to the parameter is substantial. The calibration process
+consists of adjusting parameter values until there is acceptable agreement
+between measured field data and model prediction on the state variables most
+influenced by the parameter to be calibrated. Due to the large number of
+parameters requiring calibration, and the non-linear nature of the relationships
+between parameters and state variables, model calibration can be
+labor-intensive. We are actively developing a calibration process that allows
+automation <span id="id25">[<a class="reference internal" href="references.html#id19" title="Elchin E. Jafarov, Hélène Genet Genet, Velimir V. (Monty) Vesselinov, Valeria Briones, Aiza Kabeer, Andrew L. Mullen, Benjamin Maglio, Tobey Carman, Ruth Rutter, Joy Clein, Chu-Chun Chang, Dogukan Teber, Trevor Smith, Joshua Rady, Christina Schädel, Jennifer D. Watts, Brendan M. Rogers, and Susan Natali. Estimation of above- and below-ground ecosystem parameters for the DVM-DOS-TEM model using MADS: a synthetic case study. Manuscript submitted for publication, 2024.">Jafarov <em>et al.</em>, 2024</a>]</span>.</p>
+</section>
+<section id="software-design">
+<h2><span class="section-number">1.4. </span>Software Design<a class="headerlink" href="#software-design" title="Permalink to this heading"></a></h2>
+<p>The <cite>DVMDOSTEM</cite> software repository is a combination of tightly coupled
+sub-components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>the <cite>DVMDOSTEM</cite> model,</p></li>
+<li><p>supporting tools, and</p></li>
+<li><p>development environment specifications.</p></li>
+</ul>
+</div></blockquote>
+<p>The core <cite>DVMDOSTEM</cite> model is written in C++ and uses some object-oriented concepts.
+The model exposes a command line interface that allows users to start simulations
+manually or use a scripting language to drive the command line interface.</p>
+<p>Surrounding the core model is a large body of supporting tools to assist the
+user with preparing inputs, setting up and monitoring model runs and analyzing
+model outputs. This collection of tools is primarily written in Python and shell
+scripts, with some of the demonstration and exploratory analysis using Jupyter
+Notebooks. The supporting tooling is partially exposed via command line
+interfaces and a Python API which are documented in the User Guide.</p>
+<p>The model and tools target a UNIX-like operating system environment. The
+combination of the core <cite>DVMDOSTEM</cite> model and the supporting tools result in the
+need for a complex computing environment with many dependencies. Docker images
+are used to manage this complexity, providing consistent environments
+for development and production, <span id="id26">[<a class="reference internal" href="references.html#id29" title="Dirk Merkel. Docker: lightweight Linux containers for consistent development and deployment. Linux J., 3 2014.">Merkel, 2014</a>]</span>.</p>
+<p>Software updates are ongoing, stemming from the organic growth spanning 30+ years
+of development by research scientists, graduate students and programmers. Recent
+years have seen an increased effort to apply professional software development
+practices such as version control, automated documentation, containerization,
+and testing.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Welcome to dvmdostem’s documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="running_dvmdostem.html" class="btn btn-neutral float-right" title="2. Running" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

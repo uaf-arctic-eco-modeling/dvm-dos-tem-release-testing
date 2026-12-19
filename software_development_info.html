@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Dev Info &mdash; dvmdostem v0.8.6 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/jupyter-sphinx.css" type="text/css" />
+      <link rel="stylesheet" href="_static/thebelab.css" type="text/css" />
+      <link rel="stylesheet" href="_static/custom_styles.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/thebelab-helper.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="4. Testing" href="testing.html" />
+    <link rel="prev" title="2. Running" href="running_dvmdostem.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> dvmdostem
+          </a>
+              <div class="version">
+                v0.8.6
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="model_overview.html">1. Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_dvmdostem.html">2. Running</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. Dev Info</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#languages-software-structure">3.1. Languages, Software Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#coding-conventions">3.2. Coding Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#documentation">3.3. Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#preview-editing-contributing">3.3.1. Preview -&gt; Editing -&gt; Contributing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#previewing">Previewing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#editing">Editing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#contributing">Contributing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#publishing">3.3.2. Publishing</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#release-automation">Release automation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#note-about-images">3.3.3. Note about images</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#version-management">3.4. Version Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#source-code-hosting">3.4.1. Source Code Hosting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#branching-model">3.4.2. Branching Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#branching-and-integration-lifecycle">3.4.3. Branching and Integration Lifecycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#branch-protection-rules">3.4.4. Branch Protection Rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#releases-and-version-numbering">3.4.5. Releases and Version Numbering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">3.4.6. Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#keeping-your-repo-up-to-date-with-upstream">3.4.7. Keeping your repo up to date with <code class="docutils literal notranslate"><span class="pre">upstream</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#testing-and-deployment">3.5. Testing and Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#continuous-integration-and-deployment">3.5.1. Continuous Integration and Deployment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#branch-triggers-and-automation">Branch Triggers and Automation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#testing">3.5.2. Testing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#setting-up-a-dev-environment">3.6. Setting up a dev environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-with-vagrant">3.6.1. Setting up with Vagrant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-with-docker">3.6.2. Setting up with Docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-with-ubuntu">3.6.3. Setting up with Ubuntu</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#debugging-strategies">3.7. Debugging strategies</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">4. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SA_UQ.html">5. SA and UQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="command_cheat_sheet.html">6. Command Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="common_acronyms.html">7. Common Project Acronyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">8. Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">9. References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="prelude.html">1. Prelude</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/basic_model_run.html">2. Basic Model Setup and Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/example_experiment_0.html">3. EE 0 - Single Site Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/sensitivity_analysis.html">4. Sensitivity Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/data_summary_processing.html">5. Data Summary and Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/plotting_discussion.html">6. Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/manual_calibration.html">7. Manual Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/mads_assisted_calibration.html">8. MADS Assisted Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/make_contribution.html">9. Contributing to the Codebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials/using_github_features.html">10. Using Github’s Features</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Line Interfaces</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/SA_setup_and_run.html">SA_setup_and_run.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/param.html">pyddt-param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/runmask.html">pyddt-runmask</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/input.html">pyddt-input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/qcal.html">pyddt-qcal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/outspec.html">pyddt-outspec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/output.html">pyddt-output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CLI_tools/netcdf.html">NetCDF utilities</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python Scripts API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html">drivers.basedriver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.drivers.sensitivity">drivers.sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.drivers.madstem">drivers.madstem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-SA_post_hoc_analysis">mads_calibration.SA_post_hoc_analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.param">util.param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.output">util.output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.input">util.input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.metrics">util.metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts_API.html#module-pyddt.util.general">util.general</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">dvmdostem</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>Dev Info</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/software_development_info.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dev-info">
+<h1><span class="section-number">3. </span>Dev Info<a class="headerlink" href="#dev-info" title="Permalink to this heading"></a></h1>
+<p>This chapter should include all the useful information that you will need to
+make contributions to the <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> project.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Model-level tests use the immutable Test-data bundle pinned in
+<code class="docutils literal notranslate"><span class="pre">testing-data/bundle-lock.json</span></code>. Fetch and verify it with
+<code class="docutils literal notranslate"><span class="pre">PYTHONPATH=pyddt/src</span> <span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pyddt.util.test_data</span>
+<span class="pre">testing-data/bundle-lock.json</span></code>. The shared test commands perform this setup
+automatically in CI; documentation rendering does not execute model runs.</p>
+</div>
+<section id="languages-software-structure">
+<h2><span class="section-number">3.1. </span>Languages, Software Structure<a class="headerlink" href="#languages-software-structure" title="Permalink to this heading"></a></h2>
+<p>The core model (<code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code>) is written in C++, while most of the supporting
+tooling is written in Python. There are also an assortment of bash scripts, R
+code, and IPython Notebooks floating around for various tasks.</p>
+<p>The core code is compiled with a basic Makefile. This documentation is written
+in reStrutured Text and Sphinx and is also compiled with a Makefile.</p>
+</section>
+<section id="coding-conventions">
+<h2><span class="section-number">3.2. </span>Coding Conventions<a class="headerlink" href="#coding-conventions" title="Permalink to this heading"></a></h2>
+<p>Table? List? Subsections?</p>
+<p>Here are some first things off the top of my head.</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Indent with spaces, use 2 spaces for the tab width.</p></li>
+<li><p>Aim for lines to be &lt;80 chars long,</p></li>
+<li><p>For Python write docstrings in <code class="docutils literal notranslate"><span class="pre">numpydoc</span></code> (Link?) format.</p></li>
+<li><p>For C++ write comments in Doxygen format.</p></li>
+<li><p>Favor verbose descriptive variable names.</p></li>
+</ul>
+</div></blockquote>
+<p>For documentation (<code class="docutils literal notranslate"><span class="pre">*.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">*.md</span></code> files, <code class="docutils literal notranslate"><span class="pre">docstring</span></code> s, etc), please
+hard wrap lines at 80 charachters before comitting. Many text editors have
+settings or extensions that can help with this tedium. With VSCode, try the
+Rewrap extension. For Sublime, try “Select -&gt; Edit -&gt; Wrap”.</p>
+</section>
+<section id="documentation">
+<h2><span class="section-number">3.3. </span>Documentation<a class="headerlink" href="#documentation" title="Permalink to this heading"></a></h2>
+<p>There are several places that you will find information about <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code>,
+each with a different type of info:</p>
+<blockquote>
+<div><ul>
+<li><p>README file(s) - overviews of a repository or project. Used as a rough
+introduction, installation instructions and links to other resources.</p></li>
+<li><p>This document (which is the formatted output of the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> source files).
+The document is split into several chapters:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="model_overview.html#structure"><span class="std std-ref">“Model Overview”</span></a> - narrative, scientific
+description of the <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> model.</p></li>
+<li><p><a class="reference internal" href="running_dvmdostem.html#practical"><span class="std std-ref">“Running”</span></a>- info and examples for hands
+on use of the model.</p></li>
+<li><p><a class="reference internal" href="#documentation"><span class="std std-ref">“Dev Info”</span></a> - (this
+chapter) which contains all the other programming, usage and workflow
+information for hands on work with the model.</p></li>
+<li><p>Several other chapters, available in the table of contents.</p></li>
+</ul>
+</div></blockquote>
+<p>It is likely that you are reading this document where it has been published
+online; if you build the documentation locally, then by default, the output
+ends up in <code class="docutils literal notranslate"><span class="pre">docs_src/sphinx/build/html</span></code>.</p>
+</li>
+<li><p>Doxygen output. Similar to Sphinx, Doxygen is a documentation processing tool
+that scans source files and can create a variety of output formats. Doxygen
+for this project is configured to analyze the C++ source files and generate
+an interactive html page with detailed call graphs and text parsed from the
+C++ files.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">--help</span></code> flag for <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> and many of the scripts in the
+<code class="docutils literal notranslate"><span class="pre">scripts/</span></code> directory. This info is generally specific usage information for
+the given tool.</p></li>
+<li><p>Comments in the code are helpful for implementation details.</p></li>
+<li><p>Github wiki (hopefully deprecated soon). This may end up being a home for
+assorted tutorials and examples.</p></li>
+</ul>
+</div></blockquote>
+<p>In a perfect world most of the comments in the code will eventually be
+formatted in such a way that they can be picked up by tools such as Doxygen
+(for C++) and Sphinx (for Python). But because that is a work in progress it is
+still helpful to browse the code especially for implementation details about
+the code.</p>
+<p>We used the Github Wiki for several years, but we are trying to move away
+from it towards a more robust, fully featured platform that integrates better
+with CI/CD tooling. Github Wiki might be a good place to keep certain
+tutorial-like information.</p>
+<p>To build the Sphinx documentation (this document) locally, then do the following:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>docs_src/sphinx
+$<span class="w"> </span>make<span class="w"> </span>clean<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>html
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Note that we need to set the <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> in order for the <code class="docutils literal notranslate"><span class="pre">qcal.py</span></code> to
+be imported and documented during this build process. Not sure the best way
+/place to set this yet, so showing an example here:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>make<span class="w"> </span>clean
+$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">&quot;/work:/work/scripts:/work/scripts/util:/work/calibration:</span><span class="nv">$PYTHONPATH</span><span class="s2">&quot;</span>
+$<span class="w"> </span>make<span class="w"> </span>html
+</pre></div>
+</div>
+</div>
+<p>The resulting files are in the <code class="docutils literal notranslate"><span class="pre">docs_src/sphinx/build/html</span></code> directory and can
+be viewed locally with a web browser.</p>
+<p>To build the Doxygen documentation locally, then do the following:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>docs_src/doxygen
+$<span class="w"> </span>doxygen
+</pre></div>
+</div>
+<p>The resulting files are in the <code class="docutils literal notranslate"><span class="pre">docs_src/doxygen/doxygen_build</span></code> directory and
+can be viewed locally with a web browser.</p>
+<section id="preview-editing-contributing">
+<h3><span class="section-number">3.3.1. </span>Preview -&gt; Editing -&gt; Contributing<a class="headerlink" href="#preview-editing-contributing" title="Permalink to this heading"></a></h3>
+<section id="previewing">
+<h4>Previewing<a class="headerlink" href="#previewing" title="Permalink to this heading"></a></h4>
+<p>Here are the steps to preview documentation changes (perhaps made by someone
+else) in your local environment. Assuming you have a development environment, a
+cloned copy of the repo, and a “clean” working state:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Checkout the branch you are interested in previewing. For example someone
+else has pushed to the <code class="docutils literal notranslate"><span class="pre">upstream/&lt;BRANCH-NAME&gt;</span></code> branch and you’d like to
+see what they have written or how it all looks: <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">git</span> <span class="pre">remote</span> <span class="pre">update</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span>
+<span class="pre">checkout</span> <span class="pre">&lt;BRANCH-NAME&gt;</span></code>.</p></li>
+<li><p>Clean the existing docs and build them: <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">cd</span> <span class="pre">docs_src/sphinx</span> <span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">clean</span>
+<span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">html</span></code></p></li>
+<li><p>Preview the results in your browser
+(<code class="docutils literal notranslate"><span class="pre">file:///path/to/your/repo/docs_src/sphinx/build/html</span></code>).</p></li>
+</ol>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is generally easiest to run the documentation build using the
+<code class="docutils literal notranslate"><span class="pre">dvmdostem-dev</span></code> Docker container so that the build environment (Sphinx
+version, etc) match the environment used to publish.</p>
+</div>
+</section>
+<section id="editing">
+<h4>Editing<a class="headerlink" href="#editing" title="Permalink to this heading"></a></h4>
+<p>The writing and editing process for the docuemtation ends up looking essentially
+like the general coding or programing process:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>setup a development environment of your choice</p></li>
+<li><p>clone the repository to your development environment</p></li>
+<li><p>checkout a new or existing topic branc to work on</p></li>
+<li><p>edit the source files (<code class="docutils literal notranslate"><span class="pre">docs_src/sphinx/*.rst</span></code>)</p></li>
+<li><p>process the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files: <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">docs_src/sphinx</span> <span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">clean</span> <span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">html</span></code></p></li>
+<li><p>preview the results in your browser</p></li>
+<li><p>(<code class="docutils literal notranslate"><span class="pre">file:///path/to/your/repo/docs_src/sphinx/build/html</span></code>)</p></li>
+<li><p>commit your changes</p></li>
+</ol>
+</div></blockquote>
+<p>For more details about the coding process see the <a class="reference internal" href="#workflow">Workflow</a> section.</p>
+</section>
+<section id="contributing">
+<h4>Contributing<a class="headerlink" href="#contributing" title="Permalink to this heading"></a></h4>
+<p>If you would like to contribute your edits use a Pull Request.</p>
+<p>To make a Pull Request, you must push your commits to Github (either your fork)
+or the <code class="docutils literal notranslate"><span class="pre">uaf-arctic-eco-modeling/dvm-dos-tem</span></code>, depending on your choice of
+workflow and your status as a collaborator.</p>
+</section>
+</section>
+<section id="publishing">
+<h3><span class="section-number">3.3.2. </span>Publishing<a class="headerlink" href="#publishing" title="Permalink to this heading"></a></h3>
+<p>Publishing (updating the live website at github.io) is reserved for the
+maintainers, <code class="docutils literal notranslate"><span class="pre">tcarman2</span></code> and <code class="docutils literal notranslate"><span class="pre">rarutter</span></code>.</p>
+<p>In the current implementation with Sphinx (used to format this document), we
+have a <code class="docutils literal notranslate"><span class="pre">docs_src</span></code> folder within which is a subdirectory for each documentation
+tool (presently Doxygen and Sphinx). Each tool is setup to put its outputs in
+its own directory. To publish outputs, the contents are copied to the <code class="docutils literal notranslate"><span class="pre">docs/</span></code>
+directory in the root of the repo and then pushed to the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch of
+the upstream repo. Pushing to the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch leverages the free
+publishing available from Github and is a simple way to make the documentation
+publicly available. The release workflow publishes the tagged Sphinx output automatically. The
+legacy <code class="docutils literal notranslate"><span class="pre">publish_github_pages.sh</span></code> script remains available for local
+preview/debugging, but it is not used by CI.</p>
+<section id="release-automation">
+<h4>Release automation<a class="headerlink" href="#release-automation" title="Permalink to this heading"></a></h4>
+<p>Releases are prepared from <code class="docutils literal notranslate"><span class="pre">develop</span></code> and published on <code class="docutils literal notranslate"><span class="pre">master</span></code>. The
+scheduled preparation workflow runs on the first Monday of every other month
+(January, March, May, July, September, and November). It creates no release
+unless at least five pull requests have merged into <code class="docutils literal notranslate"><span class="pre">develop</span></code> since the
+previous release. Maintainers can run it manually with a version override and
+the threshold override when a release is needed sooner.</p>
+<p>Preparation creates or updates a branch named
+<code class="docutils literal notranslate"><span class="pre">release/vMAJOR.MINOR.PATCH</span></code> and opens one pull request into <code class="docutils literal notranslate"><span class="pre">master</span></code>. The
+pull request contains <code class="docutils literal notranslate"><span class="pre">.github/release-manifest.yml</span></code>, generated release
+notes, and synchronized version metadata in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> and <code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code>.
+Every included pull request must have one of the controlled <code class="docutils literal notranslate"><span class="pre">Added</span></code>, <code class="docutils literal notranslate"><span class="pre">Changed</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Fixed</span></code>, <code class="docutils literal notranslate"><span class="pre">Removed</span></code>, <code class="docutils literal notranslate"><span class="pre">Scientific</span></code>, <code class="docutils literal notranslate"><span class="pre">Documentation</span></code>, or <code class="docutils literal notranslate"><span class="pre">Maintenance</span></code>
+labels. Reviewers, including the scientific owners when model outputs are
+intentionally changed, edit and approve the release pull request as needed.</p>
+<p>After the release pull request merges, <code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>validates the manifest and creates an annotated immutable
+<code class="docutils literal notranslate"><span class="pre">vMAJOR.MINOR.PATCH</span></code> tag;</p></li>
+<li><p>runs the Mechanical, Integration, and Scientific-objective suites against
+that exact tag;</p></li>
+<li><p>publishes versioned binary and Docker artifacts, release notes, and the
+<code class="docutils literal notranslate"><span class="pre">latest</span></code> Docker aliases;</p></li>
+<li><p>publishes the tagged Sphinx documentation to the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch; and</p></li>
+<li><p>opens a synchronization pull request from <code class="docutils literal notranslate"><span class="pre">master</span></code> back into <code class="docutils literal notranslate"><span class="pre">develop</span></code>.</p></li>
+</ul>
+</div></blockquote>
+<p>Versioned tags and artifacts are never overwritten. A retry may complete
+missing assets for the same commit, but a conflicting tag or artifact fails.
+Corrections are released as a new patch version rather than moving a tag.
+Scientific-subjective comparisons remain a human review step and should be
+attached to the release pull request when intentional output changes are
+included.</p>
+<p>The policy is kept in <code class="docutils literal notranslate"><span class="pre">.github/release-policy.yml</span></code>. The manifest is the
+reviewed release input; the finalization workflow is the only workflow that
+creates tags or publishes release artifacts. Documentation rendering itself
+does not execute model runs.</p>
+<p>The preparation workflow uses a repository secret named <code class="docutils literal notranslate"><span class="pre">RELEASE_PAT</span></code> because
+some organizations prohibit the default <code class="docutils literal notranslate"><span class="pre">GITHUB_TOKEN</span></code> from creating pull
+requests. The fine-grained token should be restricted to this repository with
+<code class="docutils literal notranslate"><span class="pre">Contents:</span> <span class="pre">Read</span> <span class="pre">and</span> <span class="pre">write</span></code> and <code class="docutils literal notranslate"><span class="pre">Pull</span> <span class="pre">requests:</span> <span class="pre">Read</span> <span class="pre">and</span> <span class="pre">write</span></code> permissions.
+It should have the shortest practical expiration, and must be rotated when it
+expires. <code class="docutils literal notranslate"><span class="pre">Workflows:</span> <span class="pre">Read</span> <span class="pre">and</span> <span class="pre">write</span></code> is not required unless the preparation
+workflow itself will modify files under <code class="docutils literal notranslate"><span class="pre">.github/workflows</span></code>.</p>
+<p>Currently the Sphinx documentation is designed to be published to Github
+Pagesand the Doxygen documentation is only intended for local use.</p>
+</section>
+</section>
+<section id="note-about-images">
+<h3><span class="section-number">3.3.3. </span>Note about images<a class="headerlink" href="#note-about-images" title="Permalink to this heading"></a></h3>
+<p>Including images in documentation presents similar challenges for raw,
+rendered, and word processing systems. One choice is whether to embed the
+image directly or provide a link to it. And another choice has to do with how
+to version control the image and make it easy to update in the future.</p>
+<p>The simplest solution is to simply not worry about it and commit the <code class="docutils literal notranslate"><span class="pre">.png</span></code>
+or <code class="docutils literal notranslate"><span class="pre">.jpg</span></code> files directly to the repo. This certainly works, but imagine a
+scenario where you need to update the image, say to fix a typo. If you were
+the original creator, then you open the drawing file (e.g. Photoshop, Visio,
+Open Office Draw; whatever you used to create the image) edit the image,
+export it, move it into the documentation structure, overwriting the original,
+and commit the result to version control. This assumes that you have the
+original image. If you don’t (either because you lost it, or perhaps you were
+not the original creator, then you must completely redraw the image from
+scratch, which is ridiculous in many cases.</p>
+<p>One way to solve this is to commit the original image file to version
+control (e.g. the <code class="docutils literal notranslate"><span class="pre">.ps</span></code> or <code class="docutils literal notranslate"><span class="pre">.dwg</span></code> file) alongside the exported image that
+will be included in the documentation. This is essentially the same dilemma
+as with the raw → generated text documentation. However drawing files
+typically don’t read well with file diffs, so it is hard to tell what changed
+with the images, making it important to have good commit messages and keep
+the exported files as well. And keeping all these binary files uses quite a
+bit more space than plain text files, so it is easy for the size of the
+repository to get out of control.</p>
+<p>A novel solution that we discovered for this problem is to use linked
+Google Drawing documents roughly as follows:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Make a Google Drawing and save it (with a name)</p></li>
+<li><p>Click the Share button</p></li>
+<li><p>Edit the preferences so that the drawing is viewable to anybody with
+the link</p></li>
+<li><p>Under File menu select “Publish to Web”</p></li>
+<li><p>Select “Embed”</p></li>
+<li><p>Copy the embed link</p></li>
+<li><p>Paste the link into the appropriate place in your document</p></li>
+</ol>
+</div></blockquote>
+<p>For each type of document there might be a different way to render the link,
+and this may not be possible in all languages/environments. In the Github
+wiki, which uses, Markdown, including something like this will allow the
+image to render, directly from Google Docs when someone loads the page:</p>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- From Shared Drive &gt; &quot;Documentation Embed Images, dvmdostem-general-idea-science&quot;--&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;https://docs.google.com/drawings/d/e/2PACX-1vT8BiV8S8_oCTOghlwsSkdyoxY7bm1sArD6y_JVx8PEBQF5OF3KYEonCH1v5T0bDbqsGw8zMDaZvoSh/pub?w=966&amp;amp;h=519&quot;</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>If the original Google Drawing is updated, then the drawing seen in the wiki
+will be updated too. Take caution with the permissions granted for editing
+on the original drawing!</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>When you are editing an image that is embedded, the edits are automatically
+live on the published website! This is fine for quick edits such as fixing a
+typo, but for anything more substantial, it is recommended that you make a
+duplicate of the Google Drawing, edit the duplicate and then copy it back
+over the original. This will keep your edits from showing up on the live site
+until you are done with them!</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Source drawings for this document should probably be stored in the
+Shared Google Drive so that they are not tied to an individual’s account.</p>
+</div>
+<p>In Google Docs, there is a way to insert a Google Drawing from a menu:
+Insert &gt; Drawing &gt; From Drive.</p>
+<p>With Sphinx, use the <code class="docutils literal notranslate"><span class="pre">:raw::</span> <span class="pre">html</span></code> directive. The Sphinx documentation warns
+against abusing the <code class="docutils literal notranslate"><span class="pre">:raw::</span></code> directive, so this might not be a good long
+term solution but it could be useful for creating a bunch of the drawings
+while they are in draft stages.</p>
+<p>We have not tested this approach with a system such as Doxygen but assume it
+should work. This solution is not perfect, downsides include:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Drawing is not strictly version controlled along with other content
+(Google Drawings offers some version control but this would not be
+linked to the <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> git repository).</p></li>
+<li><p>The end user must have web connectivity to see the drawings.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="version-management">
+<h2><span class="section-number">3.4. </span>Version Management<a class="headerlink" href="#version-management" title="Permalink to this heading"></a></h2>
+<p>The primary reasons for using a version management system for  <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code>
+are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>To maintain a meaningful history of the codebase so that the provenance
+of the code is not in question.</p></li>
+<li><p>To facilitate the addition or modification of code by many developers.</p></li>
+<li><p>To maintain the ability to revert to or recover specific points in the
+history of the codebase. This may be for the purpose of duplicating prior
+work, or to recover a lost behavior of the software, or both.</p></li>
+</ul>
+</div></blockquote>
+<p>There are two (related) parts to fulfilling the above goals:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Making the commits (file diffs) easy to read and understand.</p></li>
+<li><p>Having a strategy or pattern for bringing different lines of development
+together.</p></li>
+</ul>
+</div></blockquote>
+<p>If the file diffs are unreadable or the lines of development are not brought
+together in an organized fashion, then the project history is harder to trust
+which brings into question the provenance of the code, and makes it harder for
+people to contribute.</p>
+<section id="source-code-hosting">
+<h3><span class="section-number">3.4.1. </span>Source Code Hosting<a class="headerlink" href="#source-code-hosting" title="Permalink to this heading"></a></h3>
+<p>This project is using Git for version control and Github for hosting. The
+primary fork of the code (referred to as “upstream”) is currently hosted under
+the uaf-arctic-eco-modeling organization, so the primary (upstream)
+repository address is: <a class="reference external" href="https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem">https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The Source Control Management (SCM) or Version Control software is
+named <code class="docutils literal notranslate"><span class="pre">git</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span></code> is really a general tool for managing a certain type of data
+structure (Directed Acyclic Graph or DAG for the curious). As such, there
+are many ways it can be used correctly and it is up to each group to find
+a pattern that works for the project.</p></li>
+<li><p>Github is a website that uses git and provides web hosting as well as other
+features such as access management, wikis, issue tracking, and support for
+automated workflow and actions.</p></li>
+</ul>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> code is open source and the repository is publicly available
+and can be cloned by any interested party. However write access to the
+upstream repository is only granted to trusted collaborators. We gladly
+accept contributions to the code via pull request from anyone, but the pull
+request will have to be merged by a collaborator with write access to the
+upstream repo. See the branching and workflow sections below for more details.</p>
+</section>
+<section id="branching-model">
+<h3><span class="section-number">3.4.2. </span>Branching Model<a class="headerlink" href="#branching-model" title="Permalink to this heading"></a></h3>
+<p>The project uses a two-branch workflow based on two long-running branches:
+<code class="docutils literal notranslate"><span class="pre">develop</span></code> and <code class="docutils literal notranslate"><span class="pre">master</span></code>, supplemented by topic branches and experiment
+branches.</p>
+<p>A generalized view of our branching model can be seen in the diagram:</p>
+<!--From Google Drawing in
+Shared Drive > DVM-DOS-TEM Documentation > drawings > branching_model
+-->
+<!-- New version is stored in Google Drawings version history. Restore when
+publishing!
+-->
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vRnnwNqLaMeWfcvUPI1BK47KVBAYJSGnOWoD_0fqoBwx27oRM1idQvZ0sS1Yaebr6bl7AcmNB1oAAjw/pub?w=960&amp;h=720"><p>The image shows two long-running branches (blue commits; <code class="docutils literal notranslate"><span class="pre">develop</span></code>, yellow
+commits; <code class="docutils literal notranslate"><span class="pre">master</span></code>), three topic branches (green commits; <code class="docutils literal notranslate"><span class="pre">issue-47</span></code>,
+<code class="docutils literal notranslate"><span class="pre">modify-dvm</span></code>, and <code class="docutils literal notranslate"><span class="pre">bugfix-4</span></code>) and three “experiment branches’’ (gray
+commits; <code class="docutils literal notranslate"><span class="pre">exp-iem-0</span></code>, <code class="docutils literal notranslate"><span class="pre">exp-akyrb-0</span></code>, <code class="docutils literal notranslate"><span class="pre">exp-QCF-SA</span></code>). Two of the topic
+branches have been merged to develop. One of the topic branches (<code class="docutils literal notranslate"><span class="pre">modify-dvm</span></code>)
+will be merged in the future (dotted blue arrow). A user who clones the
+repository will get the latest release snapshot of the code, which in this case
+is <code class="docutils literal notranslate"><span class="pre">v0.5.2</span></code>. If the user needs feature or fixes that are not yet in the latest
+release they will need to wait for the next official release or checkout the
+<code class="docutils literal notranslate"><span class="pre">develop</span></code> branch. In general commits made on experiment branches (gray
+commits) are not merged into the main development branches. These changes might
+be to configuration files or experimental code that is not yet ready for
+integration into the main development branches.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">develop</span></code>: The primary integration branch for ongoing development.</dt><dd><p>All topic branches (features, bug fixes, enhancements) branch off
+<code class="docutils literal notranslate"><span class="pre">develop</span></code> and are merged back into <code class="docutils literal notranslate"><span class="pre">develop</span></code> via GitHub Pull Requests.
+It reflects the latest fully tested integration state.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">master</span></code>: The stable production release branch. Direct commits are disallowed.</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">master</span></code> branch only receives merges from <code class="docutils literal notranslate"><span class="pre">develop</span></code> (via
+release Pull Requests) when cutting an official release. Every commit
+intended for publication on <code class="docutils literal notranslate"><span class="pre">master</span></code> is finalized as an official release
+and receives an immutable version tag after the exact-tag gates pass. A
+merge can remain temporarily untagged if finalization or its release gates
+fail.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="branching-and-integration-lifecycle">
+<h3><span class="section-number">3.4.3. </span>Branching and Integration Lifecycle<a class="headerlink" href="#branching-and-integration-lifecycle" title="Permalink to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>Topic branches</strong>: When beginning work on a bugfix, feature, or
+refactoring, checkout a new topic branch from the latest
+<code class="docutils literal notranslate"><span class="pre">upstream/develop</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">feature-foo</span> <span class="pre">upstream/develop</span></code>).</p></li>
+<li><p><strong>Pull Requests</strong>: Once changes are committed and validated locally, push
+the topic branch to GitHub and open a Pull Request targeting the
+<code class="docutils literal notranslate"><span class="pre">develop</span></code> branch. Automated GitHub Actions CI workflows execute on the PR
+to ensure nothing is broken.</p></li>
+<li><p><strong>Review and Merge</strong>: Collaborators review and discuss the code on GitHub.
+Once approved and all CI checks are green, the PR is merged into
+<code class="docutils literal notranslate"><span class="pre">develop</span></code>.</p></li>
+<li><p><strong>Release preparation</strong>: On the configured schedule, or when manually
+requested, <code class="docutils literal notranslate"><span class="pre">release-preparation.yml</span></code> counts merged pull requests into
+<code class="docutils literal notranslate"><span class="pre">develop</span></code>. If the threshold is met, it creates or updates a
+<code class="docutils literal notranslate"><span class="pre">release/vMAJOR.MINOR.PATCH</span></code> branch, writes
+<code class="docutils literal notranslate"><span class="pre">.github/release-manifest.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">.github/release-notes.md</span></code>, updates
+<code class="docutils literal notranslate"><span class="pre">conf.py</span></code> and <code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code>, and opens or updates a pull request into
+<code class="docutils literal notranslate"><span class="pre">master</span></code>. Manual preparation can select a patch, minor, or major bump;
+the default is patch.</p></li>
+<li><p><strong>Release review and merge</strong>: The release pull request is reviewed,
+including scientific review when model outputs intentionally change.
+Required CI runs against the release branch. Merging the pull request into
+<code class="docutils literal notranslate"><span class="pre">master</span></code> creates the release commit, but does not by itself publish a
+release until finalization succeeds.</p></li>
+<li><p><strong>Tagging and publication</strong>: The push of the merged manifest to <code class="docutils literal notranslate"><span class="pre">master</span></code>
+starts <code class="docutils literal notranslate"><span class="pre">release.yml</span></code>. It validates the manifest, creates an annotated
+immutable version tag (for example <code class="docutils literal notranslate"><span class="pre">v0.8.5</span></code>), runs the Mechanical,
+Integration, and Scientific-objective suites against that exact tag, then
+publishes the GitHub Release, binary assets, Docker images, and tagged
+Sphinx documentation.</p></li>
+<li><p><strong>Back-merge</strong>: After publication, <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> opens a synchronization
+pull request from <code class="docutils literal notranslate"><span class="pre">master</span></code> into <code class="docutils literal notranslate"><span class="pre">develop</span></code> so the release metadata and
+history are synchronized across both branches.</p></li>
+<li><p><strong>Experiment branches</strong>: Researchers may maintain experiment branches
+(e.g., <code class="docutils literal notranslate"><span class="pre">exp-iem-0</span></code>, <code class="docutils literal notranslate"><span class="pre">exp-akyrb-0</span></code>) to track specific simulation runs,
+custom configurations, or parameter sets.</p></li>
+</ol>
+</section>
+<section id="branch-protection-rules">
+<h3><span class="section-number">3.4.4. </span>Branch Protection Rules<a class="headerlink" href="#branch-protection-rules" title="Permalink to this heading"></a></h3>
+<p>To protect the integrity of the codebase:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">master</span></code> branch is protected: direct pushes are disabled. Merges into
+<code class="docutils literal notranslate"><span class="pre">master</span></code> require a Pull Request, code review approval, and passing CI
+status checks.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch is also protected: direct pushes are restricted.
+All contributions must be submitted via Pull Requests and pass automated CI
+checks before merging.</p></li>
+</ul>
+<p>In the event that you need recent work from <code class="docutils literal notranslate"><span class="pre">upstream/develop</span></code> in order to
+continue working on your topic branch, prefer rebasing your topic branch onto
+<code class="docutils literal notranslate"><span class="pre">upstream/develop</span></code> (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">upstream</span> <span class="pre">develop</span></code>) or merge only
+when necessary to keep the commit history linear and clear.</p>
+<div class="admonition note" id="merge-or-rebase">
+<p class="admonition-title">Note</p>
+<p>One problem with casually using merges in a workflow as opposed to using
+rebase is that the default merge messages can:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Clutter the history.</p></li>
+<li><p>Be very confusing if you end up changing a branch name at a later date.</p></li>
+</ul>
+</div></blockquote>
+<p>For instance if you have a long-running branch with a large feature you are
+working on and you need to get updates from upstream, if you choose to merge
+into your “long-running-branch”:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>long-running-branch
+<span class="o">(</span>long-running-branch<span class="o">)</span>$<span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>upstream<span class="w"> </span>develop
+</pre></div>
+</div>
+<p>Then you will get a merge message by default that starts with something like this:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Merge<span class="w"> </span>branch<span class="w"> </span><span class="s1">&#39;develop&#39;</span><span class="w"> </span>from<span class="w"> </span>github.com:uaf-arctic-eco-modeling/dvm-dos-tem<span class="w"> </span>into<span class="w"> </span><span class="s1">&#39;long-running-branch&#39;</span>
+</pre></div>
+</div>
+<p>All well and good, but later, once your work has evolved, you may decide to
+change the name of long-running-branch to something more relevant:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>long-running-branch<span class="o">)</span>$<span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>more-descriptive-name
+<span class="o">(</span>more-descriptive-name<span class="o">)</span>$<span class="w"> </span>git<span class="w"> </span>branch<span class="w"> </span>-D<span class="w"> </span>long-running-branch
+</pre></div>
+</div>
+<p>While renaming the branch is not a problem in and of itself, the merge commit
+title will contain “…into ‘long-running-branch’”. The long- running-branch no
+longer exists! So the merge commit message will be confusing to anyone who was
+not involved with long-running-branch or forgot about it. Without good commit
+messages, it is harder to understand the history and without a good
+understanding of the history it is easy to lose control of the project. So
+please learn to use rebase and merge appropriately!</p>
+</div>
+</section>
+<section id="releases-and-version-numbering">
+<h3><span class="section-number">3.4.5. </span>Releases and Version Numbering<a class="headerlink" href="#releases-and-version-numbering" title="Permalink to this heading"></a></h3>
+<p>We use the “Releases” feature of GitHub to package and distribute official
+versions of <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code>. Releases are made on the <code class="docutils literal notranslate"><span class="pre">master</span></code> branch after
+merging completed and tested changes from <code class="docutils literal notranslate"><span class="pre">develop</span></code> via a release Pull
+Request.</p>
+<p>The project uses a three part version number: <code class="docutils literal notranslate"><span class="pre">vMAJOR.MINOR.PATCH</span></code>.</p>
+<dl class="simple">
+<dt>We use the following rules for incrementing the version number:</dt><dd><ul class="simple">
+<li><p>The PATCH number (farthest right) will be incremented for changes
+that do not affect the general scientific concepts in the
+software.</p></li>
+<li><p>The MINOR number (middle) will be updated when changes have been made
+to science concepts, major implementation changes for scientific aspects
+of the code calibration numbers are updated, or large new features are added.</p></li>
+<li><p>The MAJOR (left) number will be updated for major milestones. This will
+likely be points where the model is run for “production” or major testing and
+validation steps are completed and documented.</p></li>
+</ul>
+</dd>
+</dl>
+<p>This project is not using traditional <a class="reference external" href="https://semver.org">Semantic Versioning</a>, however we have
+borrowed some concepts.</p>
+<p>Until the project reaches <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code>, we will not make any guarantees about
+backwards compatibility. Once the project reaches <code class="docutils literal notranslate"><span class="pre">v1.0.0</span></code>, we may decide to
+handle the rules for incrementing version numbers differently.</p>
+<p>Releases are prepared by <code class="docutils literal notranslate"><span class="pre">.github/workflows/release-preparation.yml</span></code> and
+finalized by <code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code>. The preparation policy is
+stored in <code class="docutils literal notranslate"><span class="pre">.github/release-policy.yml</span></code>. It uses the first Monday of January,
+March, May, July, September, and November as the normal cadence and requires
+five merged pull requests since the previous release. A maintainer can run
+preparation manually and override the cadence or threshold.</p>
+<p>The default bump is patch. A maintainer should select <code class="docutils literal notranslate"><span class="pre">minor</span></code> for scientific
+concept changes, major implementation changes, calibration changes, or large
+features, and <code class="docutils literal notranslate"><span class="pre">major</span></code> for major production milestones. If a version is
+provided explicitly, it must correspond to the selected bump relative to the
+latest release.</p>
+<p>Every included merged pull request must have one of the controlled release
+labels: <code class="docutils literal notranslate"><span class="pre">Added</span></code>, <code class="docutils literal notranslate"><span class="pre">Changed</span></code>, <code class="docutils literal notranslate"><span class="pre">Fixed</span></code>, <code class="docutils literal notranslate"><span class="pre">Removed</span></code>, <code class="docutils literal notranslate"><span class="pre">Scientific</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Documentation</span></code>, or <code class="docutils literal notranslate"><span class="pre">Maintenance</span></code>. Unlabeled pull requests block
+preparation until reviewed.</p>
+<p>Finalization is idempotent for the same merge commit: it can complete missing
+release assets, but it never moves an existing tag or overwrites a conflicting
+versioned artifact. Corrections require a new patch release. Zenodo archiving
+is external to these workflows and should be verified in the repository’s
+Zenodo integration separately.</p>
+<p>Published releases are visible at:
+<a class="reference external" href="https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases">https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases</a></p>
+</section>
+<section id="workflow">
+<h3><span class="section-number">3.4.6. </span>Workflow<a class="headerlink" href="#workflow" title="Permalink to this heading"></a></h3>
+<p>We are primarily using the “Centralized Workflow” described in the Git Book
+<a class="reference external" href="https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows">Distributed Workflows</a>. We have
+a number of trusted developers at collaborating institutions and we grant them
+write (push) access to the upstream repository. With this model, each developer
+can push directly from their local repository to the upstream repository -
+developers do not need to maintain their personal forks on Github (but are free
+to do so if they wish).</p>
+<p>If you are not one of our trusted collaborators and have contributions to make,
+then you will need to follow the Git Book “Integration Manager Workflow”. You
+will simply fork the upstream repository on Github, clone to your computer and
+push changes back to your fork. You can then make a pull request from your fork
+into <code class="docutils literal notranslate"><span class="pre">upstream/develop</span></code>.</p>
+<p>When two or more developers want or need to work contemporaneously on a topic
+branch, it is up to the developers to communicate and make sure that they do not
+step on each other’s toes. In practice this simply amounts to communicating with
+other folks via email, the <a class="reference external" href="https://arctic-eco-modeling.slack.com">Arctic Eco Modeling Slack</a>, or <a class="reference external" href="https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/issues">Github Issues</a> and
+remembering to run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span></code>. Using <code class="docutils literal notranslate"><span class="pre">--rebase</span></code> prevents
+unnecessary merge commits that can make the history confusing and harder to
+trust.</p>
+<div class="admonition note" id="what-not-to-track">
+<p class="admonition-title">Note</p>
+<p>A big part of maintaining a low friction workflow revolves around
+understanding what types of files or information should not be included in
+version control and figuring out how to exclude these files. The general
+idea is that you don’t want to keep generated files (e.g.: <code class="docutils literal notranslate"><span class="pre">*.o</span></code>, or
+Doxygen output), but you do want to track code that can generate certain
+outputs. If you need the outputs, then you run the generating code to
+produce it. The general rule is don’t track files that you can generate,
+track the code to generate them.</p>
+</div>
+<div class="admonition note" id="personal-settings">
+<p class="admonition-title">Note</p>
+<p>Another common sticking point is figuring out how to track host specific
+settings, such as specific environment variables, build settings, or the
+project settings files generated by many IDEs. You may need to devise your
+own way to track these settings locally on an individual developer or
+workstation level without pushing them to the central shared repository.</p>
+</div>
+<div class="admonition note" id="git-stash">
+<p class="admonition-title">Note</p>
+<p>Learn to use <code class="docutils literal notranslate"><span class="pre">git-stash</span></code>, it is very handy for setting aside work before
+pulling or rebasing from upstream so as to prevent unnecessary merge
+commits!</p>
+</div>
+<div class="admonition note" id="git-pull-with-rebase">
+<p class="admonition-title">Note</p>
+<p>See the following helpful discussions:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://stackoverflow.com/questions/13193787/why-would-i-want-to-do-git-rebase">https://stackoverflow.com/questions/13193787/why-would-i-want-to-do-git-rebase</a></p></li>
+<li><p><a class="reference external" href="https://blog.sourcetreeapp.com/2012/08/21/merge-or-rebase/">https://blog.sourcetreeapp.com/2012/08/21/merge-or-rebase/</a></p></li>
+</ul>
+</div></blockquote>
+</div>
+</section>
+<section id="keeping-your-repo-up-to-date-with-upstream">
+<h3><span class="section-number">3.4.7. </span>Keeping your repo up to date with <code class="docutils literal notranslate"><span class="pre">upstream</span></code><a class="headerlink" href="#keeping-your-repo-up-to-date-with-upstream" title="Permalink to this heading"></a></h3>
+<p>See the <a class="reference internal" href="command_cheat_sheet.html#staying-udpated"><span class="std std-ref">“Command Cheat Sheet”</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A common developer issue is that you may have installed custom libraries that
+are not available yet inside the <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code> Docker image. When you shutdown
+your Docker containers, then any custom libraries you have installed will be
+lost. When you start your containers again, you will have to re-install these
+libraries. This can be somewhat tedious. One solution for this is that you
+keep a custom requirements file and ask pip to install packages from that when
+you start up your Docker containers. For example if you need the Python
+package <code class="docutils literal notranslate"><span class="pre">BeautifulSoup</span></code>, and <code class="docutils literal notranslate"><span class="pre">PyDemux</span></code> (don’t ask why) you might make a
+file in your repository <code class="docutils literal notranslate"><span class="pre">requirements_custom.txt</span></code> with the following lines:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">BeautifulSoup</span><span class="o">==</span><span class="mf">4.8.1</span>
+<span class="n">PyDemux</span><span class="o">=</span><span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>And then when you start up your Docker container, you can run the following to
+install your custom packages:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>develop@263004fd19aa:/work$ pip install -r requirements_custom.txt
+</pre></div>
+</div>
+<p>Your <code class="docutils literal notranslate"><span class="pre">requirements_custom.txt</span></code> should not be tracked with Git. If you have
+further customizations beyond this there is likely a way to inject your
+specific environment needs into the Docker container using custom <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code>
+files or the docker compose <code class="docutils literal notranslate"><span class="pre">.env</span></code> file or some combination thereof.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A common issue that comes up when you have multiple branches that you are
+working on is that you checkout a different branch and try to run something in
+your docker container and it fails because a library is not installed. For
+example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">compose</span> <span class="n">exec</span> <span class="n">dvmdostem</span><span class="o">-</span><span class="n">dev</span> <span class="n">bokeh</span> <span class="n">serve</span> <span class="n">scripts</span><span class="o">/</span><span class="n">bk_timeslider</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">port</span> <span class="mi">7001</span>
+<span class="mi">2023</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">09</span> <span class="mi">23</span><span class="p">:</span><span class="mi">16</span><span class="p">:</span><span class="mi">41</span><span class="p">,</span><span class="mi">834</span> <span class="n">Starting</span> <span class="n">Bokeh</span> <span class="n">server</span> <span class="n">version</span> <span class="mf">2.4.2</span> <span class="p">(</span><span class="n">running</span> <span class="n">on</span> <span class="n">Tornado</span> <span class="mf">6.2</span><span class="p">)</span>
+<span class="mi">2023</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">09</span> <span class="mi">23</span><span class="p">:</span><span class="mi">16</span><span class="p">:</span><span class="mi">41</span><span class="p">,</span><span class="mi">835</span> <span class="n">User</span> <span class="n">authentication</span> <span class="n">hooks</span> <span class="n">NOT</span> <span class="n">provided</span> <span class="p">(</span><span class="n">default</span> <span class="n">user</span> <span class="n">enabled</span><span class="p">)</span>
+<span class="mi">2023</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">09</span> <span class="mi">23</span><span class="p">:</span><span class="mi">16</span><span class="p">:</span><span class="mi">41</span><span class="p">,</span><span class="mi">838</span> <span class="n">Bokeh</span> <span class="n">app</span> <span class="n">running</span> <span class="n">at</span><span class="p">:</span> <span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">localhost</span><span class="p">:</span><span class="mi">7001</span><span class="o">/</span><span class="n">bk_timeslider</span>
+<span class="mi">2023</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">09</span> <span class="mi">23</span><span class="p">:</span><span class="mi">16</span><span class="p">:</span><span class="mi">41</span><span class="p">,</span><span class="mi">838</span> <span class="n">Starting</span> <span class="n">Bokeh</span> <span class="n">server</span> <span class="k">with</span> <span class="n">process</span> <span class="nb">id</span><span class="p">:</span> <span class="mi">5351</span>
+<span class="mi">2023</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">09</span> <span class="mi">23</span><span class="p">:</span><span class="mi">16</span><span class="p">:</span><span class="mi">48</span><span class="p">,</span><span class="mi">986</span> <span class="n">Error</span> <span class="n">running</span> <span class="n">application</span> <span class="n">handler</span> <span class="o">&lt;</span><span class="n">bokeh</span><span class="o">.</span><span class="n">application</span><span class="o">.</span><span class="n">handlers</span><span class="o">.</span><span class="n">script</span><span class="o">.</span><span class="n">ScriptHandler</span> <span class="nb">object</span> <span class="n">at</span> <span class="mh">0x7fdd8517b910</span><span class="o">&gt;</span><span class="p">:</span> <span class="n">No</span> <span class="n">module</span> <span class="n">named</span> <span class="s1">&#39;xarray&#39;</span>
+<span class="n">File</span> <span class="s1">&#39;bk_timeslider.py&#39;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">7</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span><span class="p">:</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span> <span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="s2">&quot;/home/develop/.pyenv/versions/3.8.6/lib/python3.8/site-packages/bokeh/application/handlers/code_runner.py&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">231</span><span class="p">,</span> <span class="ow">in</span> <span class="n">run</span>
+    <span class="n">exec</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_code</span><span class="p">,</span> <span class="n">module</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+  <span class="n">File</span> <span class="s2">&quot;/work/scripts/bk_timeslider.py&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">7</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="ne">ModuleNotFoundError</span><span class="p">:</span> <span class="n">No</span> <span class="n">module</span> <span class="n">named</span> <span class="s1">&#39;xarray&#39;</span>
+</pre></div>
+</div>
+<p>This happens when one of the branches introduces a library requirement that is
+not yet in the upstream codebase. Ideally the library has been added to the
+requirements file, but this is an easy step to forget. If the library is in
+the requirements file, then all you usually need to do is ask pip to install
+everything again:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>develop@a2d3e3cb5a55:/work$ pip install --upgrade -r requirements_general_dev.txt
+</pre></div>
+</div>
+<p>If the offending library is not yet in the requirements file, then it is
+usually a good idea to add it and make a commit first.</p>
+</div>
+</section>
+</section>
+<section id="testing-and-deployment">
+<h2><span class="section-number">3.5. </span>Testing and Deployment<a class="headerlink" href="#testing-and-deployment" title="Permalink to this heading"></a></h2>
+<p>Continuous integration and automated testing are managed through GitHub Actions
+workflows located in <code class="docutils literal notranslate"><span class="pre">.github/workflows/</span></code>.</p>
+<section id="continuous-integration-and-deployment">
+<h3><span class="section-number">3.5.1. </span>Continuous Integration and Deployment<a class="headerlink" href="#continuous-integration-and-deployment" title="Permalink to this heading"></a></h3>
+<p>The project uses a composable, multi-job GitHub Actions CI/CD setup:</p>
+<ul class="simple">
+<li><p><strong>Build Images</strong> (<code class="docutils literal notranslate"><span class="pre">build_images.yml</span></code>): Manages development container
+images. To avoid slow rebuilds on every run, images are cached in GitHub
+Container Registry (GHCR) and keyed by a content hash of files affecting
+the image (<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>, requirements files, host UID/GID) using the
+<code class="docutils literal notranslate"><span class="pre">scripts/ci/ensure-dev-image.sh</span></code> script.</p></li>
+<li><p><strong>Compile</strong> (<code class="docutils literal notranslate"><span class="pre">compile.yml</span></code>): Compiles the C++ model binary (<code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code>)
+inside the development container. It caches the binary by source file hash
+and publishes it as a workflow artifact named <code class="docutils literal notranslate"><span class="pre">dvmdostem-binary</span></code>.</p></li>
+<li><p><strong>Smoke Test</strong> (<code class="docutils literal notranslate"><span class="pre">smoke_test.yml</span></code>): Downloads the compiled binary and dev
+container, starts the container via Docker Compose, runs <code class="docutils literal notranslate"><span class="pre">dvmdostem</span></code>
+against demo data, and verifies model completion and output generation.</p></li>
+<li><p><strong>Mechanical tests</strong> (<code class="docutils literal notranslate"><span class="pre">mechanical.yml</span></code>): Executes the shared Mechanical
+harness inside the running container, including focused pytest utility tests
+and the C++ build tests.</p></li>
+<li><p><strong>Release preparation</strong> (<code class="docutils literal notranslate"><span class="pre">release-preparation.yml</span></code>): Runs on the
+configured bimonthly schedule or by manual dispatch. It creates or updates
+a reviewable release pull request and never publishes artifacts.</p></li>
+<li><p><strong>Release finalization</strong> (<code class="docutils literal notranslate"><span class="pre">release.yml</span></code>): Runs after the release manifest
+reaches <code class="docutils literal notranslate"><span class="pre">master</span></code> or by manual recovery dispatch. It creates the immutable
+tag, runs the exact-tag release gates, publishes release assets and Docker
+images, publishes tagged documentation, and opens the synchronization PR.</p></li>
+<li><p><strong>Draft PDF</strong> (<code class="docutils literal notranslate"><span class="pre">draft-joss-pdf.yml</span></code>): Compiles draft paper PDFs for JOSS
+manuscript submissions when paper sources change.</p></li>
+</ul>
+<section id="branch-triggers-and-automation">
+<h4>Branch Triggers and Automation<a class="headerlink" href="#branch-triggers-and-automation" title="Permalink to this heading"></a></h4>
+<p>CI workflows run automatically on:</p>
+<ul class="simple">
+<li><p><strong>Pull Requests targeting ``develop``</strong>: Every PR from a topic branch
+triggers smoke tests and Mechanical tests to verify changes before merging.</p></li>
+<li><p><strong>Pull Requests targeting ``master``</strong>: Release candidate PRs from
+<code class="docutils literal notranslate"><span class="pre">develop</span></code> (or release branches) run the full test suite to guarantee
+stability before a release is merged.</p></li>
+<li><p><strong>Pushes to ``develop`` and ``master``</strong>: Verifies the integrated post-merge
+state on both branches.</p></li>
+<li><p><strong>Release preparation</strong>: Runs on the configured schedule or by manual
+dispatch; it creates a reviewable release pull request.</p></li>
+<li><p><strong>Release finalization</strong>: Runs after a release manifest reaches <code class="docutils literal notranslate"><span class="pre">master</span></code>
+and publishes only after exact-tag gates pass.</p></li>
+</ul>
+</section>
+</section>
+<section id="testing">
+<h3><span class="section-number">3.5.2. </span>Testing<a class="headerlink" href="#testing" title="Permalink to this heading"></a></h3>
+<p>The required test workflow is organized into Mechanical, Integration,
+Scientific-objective, and Scientific-subjective tiers. Python utility behavior
+is tested with pytest; model-level scenarios run through the shared
+Docker-backed harness. The authoritative model inputs come from the immutable,
+SHA-256-pinned bundle described in <code class="docutils literal notranslate"><span class="pre">testing-data/bundle-lock.json</span></code>.</p>
+<p>The complete testing arrangement, including labels, suites, discovery,
+registration, data bundles, and local commands, is documented in
+<code class="docutils literal notranslate"><span class="pre">testing.rst</span></code>. The shared harness is invoked with commands such as
+<code class="docutils literal notranslate"><span class="pre">./scripts/test.sh</span> <span class="pre">mechanical</span> <span class="pre">--size</span> <span class="pre">fast</span></code> and
+<code class="docutils literal notranslate"><span class="pre">./scripts/test.sh</span> <span class="pre">integration</span> <span class="pre">--size</span> <span class="pre">medium</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">./scripts/test.sh</span> <span class="pre">coverage</span></code> for non-blocking Python coverage evidence.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not add new tests under <code class="docutils literal notranslate"><span class="pre">pyddt/tests/doctests/</span></code> or rely on the retired
+in-repository test-data paths. The former doctest archives have been
+retired; migrate useful behavior to the supported harness.</p>
+</div>
+</section>
+</section>
+<section id="setting-up-a-dev-environment">
+<h2><span class="section-number">3.6. </span>Setting up a dev environment<a class="headerlink" href="#setting-up-a-dev-environment" title="Permalink to this heading"></a></h2>
+<p>There are many paths to setting up a development environment and the specific
+path you choose will depend on your experience and needs. Over the years we have
+tried all of the following:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Local installation.</p></li>
+<li><p>Hand managed Virtual Box VM.</p></li>
+<li><p>Vagrant managed VM.</p></li>
+<li><p>Docker container stack.</p></li>
+</ul>
+</div></blockquote>
+<p>The current (2025) preference is generally for the Docker container stack,
+although on some systems a local installation may be preferable.</p>
+<section id="setting-up-with-vagrant">
+<h3><span class="section-number">3.6.1. </span>Setting up with Vagrant<a class="headerlink" href="#setting-up-with-vagrant" title="Permalink to this heading"></a></h3>
+<p>The Vagrant approach is not actively maintained, but there are some legacy files
+in the <cite>virtualmachines/</cite> directory that would be a start.</p>
+</section>
+<section id="setting-up-with-docker">
+<h3><span class="section-number">3.6.2. </span>Setting up with Docker<a class="headerlink" href="#setting-up-with-docker" title="Permalink to this heading"></a></h3>
+<p>See the quick start instructions on the main <a class="reference external" href="https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem?tab=readme-ov-file#">README</a>.
+For a more comprehensive walkthrough, see the <a class="reference internal" href="examples_and_tutorials/basic_model_run.html#basic-model-setup-and-run"><span class="std std-ref">Basic Model Setup and
+Run</span></a> page.</p>
+</section>
+<section id="setting-up-with-ubuntu">
+<h3><span class="section-number">3.6.3. </span>Setting up with Ubuntu<a class="headerlink" href="#setting-up-with-ubuntu" title="Permalink to this heading"></a></h3>
+<p>We don’t maintain explicit documentation for this, however the Docker stack is
+built using an Ubuntu base image, so it would be easy to simply use the
+Dockerfile for a guide to setting up an installation directly on an Ubuntu host.</p>
+</section>
+</section>
+<section id="debugging-strategies">
+<h2><span class="section-number">3.7. </span>Debugging strategies<a class="headerlink" href="#debugging-strategies" title="Permalink to this heading"></a></h2>
+<p>For problems with running <cite>dvmdostem</cite> itself, the first thing to do is generally
+run with a higher log level. This is available as a command line flag with both
+long and short forms (<code class="docutils literal notranslate"><span class="pre">--log-level</span></code>, <code class="docutils literal notranslate"><span class="pre">-l</span></code>).</p>
+<p>You will imediately notice that with the more verbose levels the amount of stuff
+printed to your console will be overwhelming and likely saturate your scrollback
+buffer, making it impossible to read messages from the beginning of the run,
+which is where you usually want to look to diagnose initialization errors. One
+trick to overcome this is to redirect the standard output (<code class="docutils literal notranslate"><span class="pre">stdout</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code>)
+and standard error (<code class="docutils literal notranslate"><span class="pre">stderr</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>) streams to a file which you can search
+thru post-hoc using <code class="docutils literal notranslate"><span class="pre">less</span></code> or a text editor. For example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>dvmdostem<span class="w"> </span>--log-level<span class="w"> </span>debug<span class="w"> </span>&gt;<span class="w"> </span>MY_OUTPUT.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Nothing will be output to your console and you should have a file that you
+can search through when the run is done. See the <code class="docutils literal notranslate"><span class="pre">tee</span></code> command if you want to
+see the output on your console as well as save it to a file.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="running_dvmdostem.html" class="btn btn-neutral float-left" title="2. Running" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="testing.html" class="btn btn-neutral float-right" title="4. Testing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

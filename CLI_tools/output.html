@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyddt-output &mdash; dvmdostem v0.8.6 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/jupyter-sphinx.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/thebelab.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/custom_styles.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/thebelab-helper.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="NetCDF utilities" href="netcdf.html" />
+    <link rel="prev" title="pyddt-outspec" href="outspec.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> dvmdostem
+          </a>
+              <div class="version">
+                v0.8.6
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../model_overview.html">1. Model Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_dvmdostem.html">2. Running</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../software_development_info.html">3. Dev Info</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">4. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SA_UQ.html">5. SA and UQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_cheat_sheet.html">6. Command Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../common_acronyms.html">7. Common Project Acronyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../calibration.html">8. Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">9. References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../prelude.html">1. Prelude</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/basic_model_run.html">2. Basic Model Setup and Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/example_experiment_0.html">3. EE 0 - Single Site Run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/sensitivity_analysis.html">4. Sensitivity Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/data_summary_processing.html">5. Data Summary and Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/plotting_discussion.html">6. Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/manual_calibration.html">7. Manual Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/mads_assisted_calibration.html">8. MADS Assisted Calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/make_contribution.html">9. Contributing to the Codebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples_and_tutorials/using_github_features.html">10. Using Github’s Features</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Line Interfaces</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="SA_setup_and_run.html">SA_setup_and_run.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="param.html">pyddt-param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="runmask.html">pyddt-runmask</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">pyddt-input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qcal.html">pyddt-qcal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="outspec.html">pyddt-outspec</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">pyddt-output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#comparing-output-sets">Comparing output sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-interface">Python interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#command-line-reference">Command-line reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#named-arguments">Named Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Sub-commands">Sub-commands</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#compare-output-sets">compare-output-sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#soil-profiles">soil-profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fronts">fronts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#site-compare">site-compare</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#basic-ts">basic-ts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spatial-summaries">spatial-summaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="netcdf.html">NetCDF utilities</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python Scripts API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html">drivers.basedriver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.drivers.sensitivity">drivers.sensitivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.drivers.madstem">drivers.madstem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-SA_post_hoc_analysis">mads_calibration.SA_post_hoc_analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.param">util.param</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.output">util.output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.input">util.input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.metrics">util.metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scripts_API.html#module-pyddt.util.general">util.general</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">dvmdostem</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a></li>
+      <li class="breadcrumb-item active">pyddt-output</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/CLI_tools/output.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyddt-output">
+<h1>pyddt-output<a class="headerlink" href="#pyddt-output" title="Permalink to this heading"></a></h1>
+<section id="comparing-output-sets">
+<h2>Comparing output sets<a class="headerlink" href="#comparing-output-sets" title="Permalink to this heading"></a></h2>
+<p>Compare dvmdostem outputs in two directories:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="n">compare</span><span class="o">-</span><span class="n">output</span><span class="o">-</span><span class="n">sets</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">output</span><span class="o">-</span><span class="n">a</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">output</span><span class="o">-</span><span class="n">b</span>
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">--verbose</span></code> to include successful file comparisons. Files are matched
+by variable, time resolution, and stage using the model output filename
+convention. The comparison uses <code class="docutils literal notranslate"><span class="pre">compare_nc_with_python</span></code> for the variable
+named in each filename, with exact values and matching missing-value locations.
+Other variables’ data, attributes, and nested groups are not compared.</p>
+<p>The report lists common variable names, names exclusive to either directory,
+and names with differing data. Findings identify individual missing files,
+comparison failures, differences, and matches. A variable can occur in both
+directories while some of its stages or time resolutions lack counterparts.
+NetCDF files outside the standard naming scheme, including restart and
+run-status files, are ignored with warnings. Subdirectories are not scanned.</p>
+<p>Exit status is zero when there are no warnings or errors, one when findings
+include warnings or errors, and two when an input directory cannot be read.</p>
+</section>
+<section id="python-interface">
+<h2>Python interface<a class="headerlink" href="#python-interface" title="Permalink to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pyddt.util.output.compare_output_sets(dirA,</span> <span class="pre">dirB)</span></code> returns an
+<code class="docutils literal notranslate"><span class="pre">OutputSetComparison</span></code> with <code class="docutils literal notranslate"><span class="pre">common_variables</span></code>, <code class="docutils literal notranslate"><span class="pre">only_in_a</span></code>, <code class="docutils literal notranslate"><span class="pre">only_in_b</span></code>,
+<code class="docutils literal notranslate"><span class="pre">different_variables</span></code>, and <code class="docutils literal notranslate"><span class="pre">findings</span></code> attributes. Variable lists are sorted
+and contain no duplicates. Failed comparisons appear in findings; they do not
+populate <code class="docutils literal notranslate"><span class="pre">different_variables</span></code> because data equality could not be determined.</p>
+</section>
+<section id="command-line-reference">
+<h2>Command-line reference<a class="headerlink" href="#command-line-reference" title="Permalink to this heading"></a></h2>
+<p><p>Command line interface for utility functions that work on 
+dvmdostem outputs. This script may also be imported and used
+from other scripts (if you wish to import functions without 
+using this command line interface).</p>
+<p>The command line interface contains (or will in the future)
+different sub-commands for different types of operations.</p>
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">yx</span> <span class="n">YX</span> <span class="n">YX</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">timestep</span> <span class="n">TIMESTEP</span><span class="p">]</span>
+                    <span class="p">[</span><span class="o">--</span><span class="n">timeres</span> <span class="p">{</span><span class="n">yearly</span><span class="p">,</span><span class="n">monthly</span><span class="p">,</span><span class="n">daily</span><span class="p">}]</span>
+                    <span class="p">[</span><span class="o">--</span><span class="n">stage</span> <span class="p">{</span><span class="n">pr</span><span class="p">,</span><span class="n">eq</span><span class="p">,</span><span class="n">sp</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">sc</span><span class="p">}]</span>
+                    <span class="p">{</span><span class="n">compare</span><span class="o">-</span><span class="n">output</span><span class="o">-</span><span class="n">sets</span><span class="p">,</span><span class="n">soil</span><span class="o">-</span><span class="n">profiles</span><span class="p">,</span><span class="n">fronts</span><span class="p">,</span><span class="n">site</span><span class="o">-</span><span class="n">compare</span><span class="p">,</span><span class="n">basic</span><span class="o">-</span><span class="n">ts</span><span class="p">,</span><span class="n">spatial</span><span class="o">-</span><span class="n">summaries</span><span class="p">}</span>
+                    <span class="o">...</span>
+</pre></div>
+</div>
+<section id="positional-arguments">
+<h3>Positional Arguments<a class="headerlink" href="#positional-arguments" title="Permalink to this heading"></a></h3>
+<dl class="option-list">
+<dt><kbd>command</kbd></dt>
+<dd><p>Possible choices: compare-output-sets, soil-profiles, fronts, site-compare, basic-ts, spatial-summaries</p>
+<p>sub commands</p>
+</dd>
+</dl>
+</section>
+<section id="named-arguments">
+<h3>Named Arguments<a class="headerlink" href="#named-arguments" title="Permalink to this heading"></a></h3>
+<dl class="option-list">
+<dt><kbd>--yx</kbd></dt>
+<dd><p>The (Y,X) pixel coordinates to plot</p>
+<p>Default: [0, 0]</p>
+</dd>
+<dt><kbd>--timestep</kbd></dt>
+<dd><p>The timestep for which to make the profile</p>
+<p>Default: 0</p>
+</dd>
+<dt><kbd>--timeres</kbd></dt>
+<dd><p>Possible choices: yearly, monthly, daily</p>
+<p>The time resolution: monthly or yearly</p>
+<p>Default: “monthly”</p>
+</dd>
+<dt><kbd>--stage</kbd></dt>
+<dd><p>Possible choices: pr, eq, sp, tr, sc</p>
+<p>The stage to plot</p>
+<p>Default: “tr”</p>
+</dd>
+</dl>
+</section>
+<section id="Sub-commands">
+<h3>Sub-commands<a class="headerlink" href="#Sub-commands" title="Permalink to this heading"></a></h3>
+<section id="compare-output-sets">
+<h4>compare-output-sets<a class="headerlink" href="#compare-output-sets" title="Permalink to this heading"></a></h4>
+<p>Compare matching model outputs in two directories.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="n">compare</span><span class="o">-</span><span class="n">output</span><span class="o">-</span><span class="n">sets</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">v</span><span class="p">]</span> <span class="n">dirA</span> <span class="n">dirB</span>
+</pre></div>
+</div>
+<section id="positional-arguments_repeat1">
+<h5>Positional Arguments<a class="headerlink" href="#positional-arguments_repeat1" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>dirA</kbd></dt>
+<dd><p>First output directory.</p>
+</dd>
+<dt><kbd>dirB</kbd></dt>
+<dd><p>Second output directory.</p>
+</dd>
+</dl>
+</section>
+<section id="named-arguments_repeat1">
+<h5>Named Arguments<a class="headerlink" href="#named-arguments_repeat1" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>-v, --verbose</kbd></dt>
+<dd><p>Show matching files as SUCCESS findings.</p>
+<p>Default: False</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="soil-profiles">
+<h4>soil-profiles<a class="headerlink" href="#soil-profiles" title="Permalink to this heading"></a></h4>
+<p>Make plots of soil profiles variables (i.e. outputs that are specified
+to be by layer). NOTE: you must have outputs for the variables
+LAYERDZ and LAYERTYPE in addition to the variables you’d like to
+plot for these panles to work!</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="n">soil</span><span class="o">-</span><span class="n">profiles</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">vars</span> <span class="p">[</span><span class="n">VARS</span> <span class="p">[</span><span class="n">VARS</span> <span class="o">...</span><span class="p">]]]</span>
+                           <span class="p">[</span><span class="o">--</span><span class="nb">print</span><span class="o">-</span><span class="n">full</span><span class="o">-</span><span class="n">table</span><span class="p">]</span>
+                           <span class="n">outfolder</span>
+</pre></div>
+</div>
+<section id="positional-arguments_repeat2">
+<h5>Positional Arguments<a class="headerlink" href="#positional-arguments_repeat2" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>outfolder</kbd></dt>
+<dd><p>Path to a folder containing a set of dvmdostem outputs</p>
+</dd>
+</dl>
+</section>
+<section id="named-arguments_repeat2">
+<h5>Named Arguments<a class="headerlink" href="#named-arguments_repeat2" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>--vars</kbd></dt>
+<dd><p>The soil layer variables to plot</p>
+<p>Default: [‘SOC’]</p>
+</dd>
+<dt><kbd>--print-full-table</kbd></dt>
+<dd><p>Prints a full table of all soil/layer variables to the console.</p>
+<p>Default: False</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="fronts">
+<h4>fronts<a class="headerlink" href="#fronts" title="Permalink to this heading"></a></h4>
+<p>Make a plot of the fronts. Y axis depth with 0 at the surface, X axis is
+time (tested with monthly data).</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="n">fronts</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">show</span><span class="o">-</span><span class="n">layers</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">layer</span><span class="o">-</span><span class="n">colors</span><span class="p">]</span> <span class="n">outfolder</span>
+</pre></div>
+</div>
+<section id="positional-arguments_repeat3">
+<h5>Positional Arguments<a class="headerlink" href="#positional-arguments_repeat3" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>outfolder</kbd></dt>
+<dd><p>“Path to a folder containing a set of dvmdostem outputs, presumably with
+files for FRONTSDEPTH and FRONTSTYPE</p>
+</dd>
+</dl>
+</section>
+<section id="named-arguments_repeat3">
+<h5>Named Arguments<a class="headerlink" href="#named-arguments_repeat3" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>--show-layers</kbd></dt>
+<dd><dl class="simple">
+<dt>Plot the layers. Assumes that file for LAYERDEPTH</dt><dd><p>is available in the outfolder.</p>
+</dd>
+</dl>
+<p>Default: False</p>
+</dd>
+<dt><kbd>--layer-colors</kbd></dt>
+<dd><dl class="simple">
+<dt>Try to color the layers based on the LAYERTYPE.</dt><dd><p>Green for moss, sand for shallow soil, dark brown for deep soil, and gray
+for mineral.</p>
+</dd>
+</dl>
+<p>Default: False</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="site-compare">
+<h4>site-compare<a class="headerlink" href="#site-compare" title="Permalink to this heading"></a></h4>
+<p>Make time-series plots of various variables, with a line for each site.
+Note that the different “sites” don’t have to be geographic sites, but
+could be the same site, but differnet model runs with outputs stored
+in different folders. Basically each positional argument supplied
+is treated as a “site”. This command may result in many plots which
+will be saved in a single pdf, with the name (and path) specified by the
+–savename option.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="n">site</span><span class="o">-</span><span class="n">compare</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">vars</span> <span class="p">[</span><span class="n">VARS</span> <span class="p">[</span><span class="n">VARS</span> <span class="o">...</span><span class="p">]]]</span>
+                          <span class="p">[</span><span class="o">--</span><span class="n">savename</span> <span class="n">SAVENAME</span><span class="p">]</span>
+                          <span class="n">FOLDER</span> <span class="p">[</span><span class="n">FOLDER</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="positional-arguments_repeat4">
+<h5>Positional Arguments<a class="headerlink" href="#positional-arguments_repeat4" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>FOLDER</kbd></dt>
+<dd><p>Path to a folder containing dvmdostem outputs.</p>
+</dd>
+</dl>
+</section>
+<section id="named-arguments_repeat4">
+<h5>Named Arguments<a class="headerlink" href="#named-arguments_repeat4" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>--vars</kbd></dt>
+<dd></dd>
+<dt><kbd>--savename</kbd></dt>
+<dd><p>Default: “dvmdostem-outpututils-sitecompare.pdf”</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="basic-ts">
+<h4>basic-ts<a class="headerlink" href="#basic-ts" title="Permalink to this heading"></a></h4>
+<p>Make time-series of one or more various variables. Each variable gets
+its own subplot. X axes will be linked.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="n">basic</span><span class="o">-</span><span class="n">ts</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">stitch</span> <span class="n">STITCH</span> <span class="p">[</span><span class="n">STITCH</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">yx</span> <span class="n">YX</span> <span class="n">YX</span><span class="p">]</span>
+                      <span class="p">[</span><span class="o">--</span><span class="nb">vars</span> <span class="n">VARS</span> <span class="p">[</span><span class="n">VARS</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">savename</span> <span class="n">SAVENAME</span><span class="p">]</span>
+                      <span class="n">FOLDER</span> <span class="p">[</span><span class="n">FOLDER</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="positional-arguments_repeat5">
+<h5>Positional Arguments<a class="headerlink" href="#positional-arguments_repeat5" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>FOLDER</kbd></dt>
+<dd><p>Path to a folder containing dvmdostem outputs.</p>
+</dd>
+</dl>
+</section>
+<section id="named-arguments_repeat5">
+<h5>Named Arguments<a class="headerlink" href="#named-arguments_repeat5" title="Permalink to this heading"></a></h5>
+<dl class="option-list">
+<dt><kbd>--stitch</kbd></dt>
+<dd><p>comma separated list of stages to attempt to stitch together</p>
+</dd>
+<dt><kbd>--yx</kbd></dt>
+<dd><p>The (Y,X) pixel coordinates to plot</p>
+<p>Default: [0, 0]</p>
+</dd>
+<dt><kbd>--vars</kbd></dt>
+<dd><p>comma or space separated list or variable names</p>
+</dd>
+<dt><kbd>--savename</kbd></dt>
+<dd><p>Default: “dvmdostem-outpututils-basicts.pdf”</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="spatial-summaries">
+<h4>spatial-summaries<a class="headerlink" href="#spatial-summaries" title="Permalink to this heading"></a></h4>
+<p>Make plots that are summaries over the spatial dimensions.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pyddt</span><span class="o">-</span><span class="n">output</span> <span class="n">spatial</span><span class="o">-</span><span class="n">summaries</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="outspec.html" class="btn btn-neutral float-left" title="pyddt-outspec" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="netcdf.html" class="btn btn-neutral float-right" title="NetCDF utilities" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
