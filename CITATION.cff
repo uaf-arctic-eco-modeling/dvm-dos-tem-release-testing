@@ -11,7 +11,7 @@ identifiers:
 
   - description: "The GitHub release URL."
     type: url
-    value: "https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases/tag/v0.8.5"
+    value: "https://github.com/uaf-arctic-eco-modeling/dvm-dos-tem/releases/tag/v0.8.6"
 
 repository-code: "https://uaf-arctic-eco-modeling/dvm-dos-tem"
 url: >-

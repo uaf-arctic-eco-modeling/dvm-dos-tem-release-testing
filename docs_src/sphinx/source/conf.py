@@ -17,6 +17,7 @@ import sys
 # reading of our scripts directory...
 sys.path.insert(0, os.path.abspath("../../../mads_calibration"))
 sys.path.insert(0, os.path.abspath("../../../scripts"))
+sys.path.insert(0, os.path.abspath("../_ext"))
 
 # -- Project information -----------------------------------------------------
 
@@ -25,8 +26,8 @@ copyright = '2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen'
 author = 'Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen'
 
 # The full version, including alpha/beta/rc tags
-release = 'v0.8.5'
-version = 'v0.8.5'
+release = 'v0.8.6'
+version = 'v0.8.6'
 
 
 # -- General configuration ---------------------------------------------------
@@ -39,6 +40,7 @@ numfig = True # auto-numbering for figures, reference by name
 # ones.
 extensions = [
   'sphinx.ext.autosectionlabel',
+  'example_assets',
   'sphinx_toolbox.collapse',
   'jupyter_sphinx', # executes inline ipython/jupyter notebook code...
   'sphinx.ext.autodoc',

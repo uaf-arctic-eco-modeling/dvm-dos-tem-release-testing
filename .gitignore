@@ -49,3 +49,6 @@ Debug/*
 # Ignore hidden vagrant directory
 
 .vagrant/*
+.scratch/*
+.vscode/*
+site_list_files/*

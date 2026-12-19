@@ -6,9 +6,9 @@
     "description": "Small one-pixel stage output check."
   },
   "test_data": {
-    "bundle_id": "dvmdostem-standard",
-    "release": "v0.1.0",
-    "sha256": "baf24a515e432f9eb6b9c133a04be893487f1018ab8272be056597d8f9628f64"
+    "bundle_id": "dvmdostem-demonstration",
+    "release": "v0.0.0",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   "provenance": {
     "model_revision": "git:0123456789abcdef",
