@@ -21,7 +21,9 @@ from pyddt.util.scientific_objective import (
 )
 
 
-BUNDLE_LOCK = Path(__file__).parents[2] / "testing-data/bundle-lock.json"
+BUNDLE_LOCK = (
+    Path(__file__).parent / "fixtures/scientific_objective/bundle-lock.json"
+)
 
 
 def _write_fixture(tmp_path, carbon_values, nitrogen_values):
@@ -103,7 +105,7 @@ def test_comparison_report_is_canonical_and_does_not_modify_manifest(tmp_path):
         report
     )
     assert report["comparison_type"] == "scientific-subjective"
-    assert report["test_data"]["release"] == "v0.1.0"
+    assert report["test_data"]["release"] == "v0.0.0"
     assert report["provenance"]["executable"]["path"] == "dvmdostem"
     assert report["results"][0]["comparison"]["rule"] == "absolute_tolerance"
     assert report["failures"][0]["worst_deviation"] == 0.2502
