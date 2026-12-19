@@ -209,6 +209,15 @@
       "size": "medium"
     },
     {
+      "id": "example-experiment-0-workflow",
+      "kind": "pytest",
+      "path": "pyddt/tests/test_example_experiment_0.py",
+      "suites": ["integration"],
+      "category": "mechanical",
+      "scope": "workflow",
+      "size": "medium"
+    },
+    {
       "id": "make-calendar-googletest",
       "kind": "target",
       "target": "make-calendar-googletest",

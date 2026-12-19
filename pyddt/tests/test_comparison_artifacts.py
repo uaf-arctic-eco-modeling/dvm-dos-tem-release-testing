@@ -27,7 +27,7 @@ def test_write_comparison_artifacts_creates_markdown_and_plot(tmp_path):
     assert artifacts["plot"].is_file()
     assert "# Scientific-subjective comparison" in markdown
     assert "restart-stage-workflow" in markdown
-    assert "dvmdostem-standard" in markdown
+    assert "dvmdostem-demonstration" in markdown
     assert "git:0123456789abcdef" in markdown
     assert "absolute_tolerance" in markdown
     assert "0.2502" in markdown

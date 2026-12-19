@@ -249,6 +249,14 @@ reviewed release input; the finalization workflow is the only workflow that
 creates tags or publishes release artifacts. Documentation rendering itself
 does not execute model runs.
 
+The preparation workflow uses a repository secret named ``RELEASE_PAT`` because
+some organizations prohibit the default ``GITHUB_TOKEN`` from creating pull
+requests. The fine-grained token should be restricted to this repository with
+``Contents: Read and write`` and ``Pull requests: Read and write`` permissions.
+It should have the shortest practical expiration, and must be rotated when it
+expires. ``Workflows: Read and write`` is not required unless the preparation
+workflow itself will modify files under ``.github/workflows``.
+
 Currently the Sphinx documentation is designed to be published to Github
 Pagesand the Doxygen documentation is only intended for local use.
 
@@ -480,9 +488,10 @@ Branching and Integration Lifecycle
 7. **Back-merge**: After publication, ``release.yml`` opens a synchronization
    pull request from ``master`` into ``develop`` so the release metadata and
    history are synchronized across both branches.
-7. **Experiment branches**: Researchers may maintain experiment branches
+8. **Experiment branches**: Researchers may maintain experiment branches
    (e.g., ``exp-iem-0``, ``exp-akyrb-0``) to track specific simulation runs,
    custom configurations, or parameter sets.
+
 
 =====================================
 Branch Protection Rules

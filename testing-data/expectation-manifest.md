@@ -23,7 +23,7 @@ a different release than the repository's pinned test-data bundle.
   },
   "test_data": {
     "bundle_id": "dvmdostem-standard",
-    "release": "v0.1.0",
+    "release": "vN.N.N",
     "sha256": "<64 lowercase hexadecimal characters>"
   },
   "provenance": {

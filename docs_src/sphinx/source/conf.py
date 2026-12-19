@@ -17,6 +17,7 @@ import sys
 # reading of our scripts directory...
 sys.path.insert(0, os.path.abspath("../../../mads_calibration"))
 sys.path.insert(0, os.path.abspath("../../../scripts"))
+sys.path.insert(0, os.path.abspath("../_ext"))
 
 # -- Project information -----------------------------------------------------
 
@@ -39,6 +40,7 @@ numfig = True # auto-numbering for figures, reference by name
 # ones.
 extensions = [
   'sphinx.ext.autosectionlabel',
+  'example_assets',
   'sphinx_toolbox.collapse',
   'jupyter_sphinx', # executes inline ipython/jupyter notebook code...
   'sphinx.ext.autodoc',

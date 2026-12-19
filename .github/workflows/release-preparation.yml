@@ -36,8 +36,8 @@ on:
         type: boolean
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
 
 concurrency:
   group: release-preparation
@@ -52,10 +52,14 @@ jobs:
         with:
           fetch-depth: 0
           ref: develop
+          token: ${{ secrets.RELEASE_PAT }}
+          persist-credentials: true
 
       - name: Prepare or update release PR
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN may be prohibited from creating pull requests by
+          # organization policy. RELEASE_PAT is scoped to this repository.
+          GH_TOKEN: ${{ secrets.RELEASE_PAT }}
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_BUMP: ${{ inputs.bump }}
           RELEASE_FORCE: ${{ inputs.force && '1' || '0' }}

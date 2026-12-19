@@ -188,7 +188,18 @@ jobs:
           docker compose up -d dvmdostem-dev
           docker compose exec -T \
             --workdir /work/docs_src/sphinx \
-            dvmdostem-dev make clean html
+            dvmdostem-dev make clean
+          docker compose exec -T \
+            --workdir /work \
+            dvmdostem-dev mkdir -p /work/docs_src/sphinx/build/html
+          docker compose exec -T \
+            --workdir /work \
+            dvmdostem-dev python pyddt/examples/example_experiment_0.py \
+            --bundle-lock testing-data/bundle-lock.json \
+            --plot-dir /work/docs_src/sphinx/build/html/_generated/example_experiment_0
+          docker compose exec -T \
+            --workdir /work/docs_src/sphinx \
+            dvmdostem-dev make html
 
       - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

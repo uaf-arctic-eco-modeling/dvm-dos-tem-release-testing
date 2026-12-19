@@ -39,6 +39,9 @@ if [[ -n "$existing" ]]; then
   }
   echo "Tag $version already points at this release commit."
 else
+  git config user.name "${GIT_AUTHOR_NAME:-github-actions[bot]}"
+  git config user.email \
+    "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
   git tag -a "$version" "$(git rev-parse HEAD)" \
     -m "Release ${version}"
   git push origin "$version"
