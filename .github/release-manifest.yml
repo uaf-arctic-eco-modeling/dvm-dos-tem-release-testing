@@ -1,0 +1,5 @@
+version: v0.8.6
+date: 2026-12-19
+release_type: patch
+source_commit: 2dff95767db22f76c9d88ac03da1ee703cdf514c
+release_notes: .github/release-notes.md

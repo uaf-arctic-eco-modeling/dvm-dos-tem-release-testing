@@ -26,8 +26,8 @@ copyright = '2026, Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen'
 author = 'Tobey Carman, Ruth Rutter, Helene Genet, Eugenie Euskirchen'
 
 # The full version, including alpha/beta/rc tags
-release = 'v0.8.4'
-version = 'v0.8.4'
+release = 'v0.8.6'
+version = 'v0.8.6'
 
 
 # -- General configuration ---------------------------------------------------
